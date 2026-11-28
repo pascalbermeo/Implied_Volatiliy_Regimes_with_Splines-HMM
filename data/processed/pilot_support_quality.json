@@ -1,0 +1,128 @@
+{
+  "row_counts": {
+    "options": 62680,
+    "underlying": 3,
+    "forwards": 181,
+    "option_info": 1
+  },
+  "underlying_duplicate_key_excess": 0,
+  "forward_duplicate_key_excess": 0,
+  "forward_ambiguous_keys_without_settlement": 16,
+  "invalid_or_missing_close": 0,
+  "invalid_or_missing_forward": 0,
+  "option_info": [
+    {
+      "secid": "108105.0",
+      "div_convention": "I",
+      "exercise_style": "E",
+      "am_set_flag": ""
+    }
+  ],
+  "daily": {
+    "2024-01-02": {
+      "option_rows": 20600,
+      "forward_rows": 60,
+      "underlying_matches": {
+        "1": 20600
+      },
+      "forward_matches": {
+        "1": 20600
+      },
+      "iv_present_missing_forward": 0,
+      "forward_range": [
+        4742.8301,
+        5813.442383
+      ]
+    },
+    "2024-01-03": {
+      "option_rows": 21038,
+      "forward_rows": 61,
+      "underlying_matches": {
+        "1": 21038
+      },
+      "forward_matches": {
+        "1": 21038
+      },
+      "iv_present_missing_forward": 0,
+      "forward_range": [
+        4704.8101,
+        5762.054205
+      ]
+    },
+    "2024-01-04": {
+      "option_rows": 21042,
+      "forward_rows": 60,
+      "underlying_matches": {
+        "1": 21042
+      },
+      "forward_matches": {
+        "1": 21042
+      },
+      "iv_present_missing_forward": 0,
+      "forward_range": [
+        4688.6802,
+        5736.498669
+      ]
+    }
+  },
+  "forward_keys_unused_by_options": 1,
+  "underlying_prices": [
+    {
+      "secid": "108105.0",
+      "date": "2024-01-02",
+      "low": "4722.67",
+      "high": "4754.33",
+      "close": "4742.83",
+      "volume": "0.0",
+      "return": "-0.005661",
+      "cfadj": "1.0",
+      "open": "4745.2",
+      "cfret": "1.0",
+      "shrout": "0.0"
+    },
+    {
+      "secid": "108105.0",
+      "date": "2024-01-03",
+      "low": "4699.71",
+      "high": "4729.29",
+      "close": "4704.81",
+      "volume": "0.0",
+      "return": "-0.008016",
+      "cfadj": "1.0",
+      "open": "4725.07",
+      "cfret": "1.0",
+      "shrout": "0.0"
+    },
+    {
+      "secid": "108105.0",
+      "date": "2024-01-04",
+      "low": "4687.53",
+      "high": "4726.78",
+      "close": "4688.68",
+      "volume": "0.0",
+      "return": "-0.003428",
+      "cfadj": "1.0",
+      "open": "4697.42",
+      "cfret": "1.0",
+      "shrout": "0.0"
+    }
+  ],
+  "close_return_checks": [
+    {
+      "secid": "108105.0",
+      "date": "2024-01-03",
+      "prior_date": "2024-01-02",
+      "simple_close_return": -0.008016310936719062,
+      "supplied_return": -0.008016,
+      "difference": -3.109367190615858e-07
+    },
+    {
+      "secid": "108105.0",
+      "date": "2024-01-04",
+      "prior_date": "2024-01-03",
+      "simple_close_return": -0.003428406248073834,
+      "supplied_return": -0.003428,
+      "difference": -4.0624807383414854e-07
+    }
+  ]
+}
