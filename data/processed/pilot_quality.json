@@ -1,0 +1,326 @@
+{
+  "file": "data/raw/spx_pilot.csv",
+  "bytes": 10617482,
+  "rows": 62680,
+  "columns": [
+    "secid",
+    "date",
+    "symbol",
+    "symbol_flag",
+    "exdate",
+    "last_date",
+    "cp_flag",
+    "strike_price",
+    "best_bid",
+    "best_offer",
+    "volume",
+    "open_interest",
+    "impl_volatility",
+    "delta",
+    "gamma",
+    "vega",
+    "theta",
+    "optionid",
+    "cfadj",
+    "am_settlement",
+    "contract_size",
+    "ss_flag",
+    "forward_price",
+    "expiry_indicator",
+    "root",
+    "suffix"
+  ],
+  "missing": {
+    "secid": 0,
+    "date": 0,
+    "symbol": 0,
+    "symbol_flag": 0,
+    "exdate": 0,
+    "last_date": 14357,
+    "cp_flag": 0,
+    "strike_price": 0,
+    "best_bid": 0,
+    "best_offer": 0,
+    "volume": 0,
+    "open_interest": 0,
+    "impl_volatility": 4914,
+    "delta": 4914,
+    "gamma": 4914,
+    "vega": 4914,
+    "theta": 4914,
+    "optionid": 0,
+    "cfadj": 0,
+    "am_settlement": 0,
+    "contract_size": 0,
+    "ss_flag": 0,
+    "forward_price": 62680,
+    "expiry_indicator": 37166,
+    "root": 62680,
+    "suffix": 62680
+  },
+  "exact_duplicate_excess": 0,
+  "candidate_date_optionid_duplicate_excess": 0,
+  "missing_optionid": 0,
+  "categories": {
+    "secid": {
+      "108105.0": 62680
+    },
+    "cp_flag": {
+      "C": 31340,
+      "P": 31340
+    },
+    "symbol_flag": {
+      "1": 62680
+    },
+    "am_settlement": {
+      "0.0": 43012,
+      "1.0": 19668
+    },
+    "contract_size": {
+      "100.0": 62680
+    },
+    "cfadj": {
+      "1.0": 62680
+    },
+    "ss_flag": {
+      "0": 62680
+    },
+    "expiry_indicator": {
+      "<missing>": 37166,
+      "w": 13618,
+      "m": 11896
+    },
+    "root": {
+      "<missing>": 62680
+    },
+    "suffix": {
+      "<missing>": 62680
+    }
+  },
+  "numeric": {
+    "strike_price": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": 200000.0,
+        "0.01": 1000000.0,
+        "0.5": 4475000.0,
+        "0.99": 7000000.0,
+        "1": 12000000.0
+      }
+    },
+    "best_bid": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 3023,
+      "quantiles_nearest_rank": {
+        "0": 0.0,
+        "0.01": 0.0,
+        "0.5": 96.3,
+        "0.99": 3344.3,
+        "1": 6396.7
+      }
+    },
+    "best_offer": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": 0.05,
+        "0.01": 0.05,
+        "0.5": 98.7,
+        "0.99": 3361.0,
+        "1": 6485.0
+      }
+    },
+    "volume": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 39898,
+      "quantiles_nearest_rank": {
+        "0": 0.0,
+        "0.01": 0.0,
+        "0.5": 0.0,
+        "0.99": 2028.0,
+        "1": 144909.0
+      }
+    },
+    "open_interest": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 15429,
+      "quantiles_nearest_rank": {
+        "0": 0.0,
+        "0.01": 0.0,
+        "0.5": 39.0,
+        "0.99": 14855.0,
+        "1": 156694.0
+      }
+    },
+    "impl_volatility": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": 0.034395,
+        "0.01": 0.084114,
+        "0.5": 0.189526,
+        "0.99": 1.688481,
+        "1": 2.998633
+      }
+    },
+    "delta": {
+      "invalid_or_nonfinite": 0,
+      "negative": 27064,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": -0.998705,
+        "0.01": -0.945149,
+        "0.5": 0.003887,
+        "0.99": 0.993186,
+        "1": 0.998321
+      }
+    },
+    "gamma": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 822,
+      "quantiles_nearest_rank": {
+        "0": 0.0,
+        "0.01": 0.0,
+        "0.5": 0.000342,
+        "0.99": 0.004932,
+        "1": 0.016129
+      }
+    },
+    "vega": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": 0.111773,
+        "0.01": 0.37975,
+        "0.5": 255.8632,
+        "0.99": 2554.934,
+        "1": 4251.489
+      }
+    },
+    "theta": {
+      "invalid_or_nonfinite": 0,
+      "negative": 55020,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": -3263.708,
+        "0.01": -1410.035,
+        "0.5": -167.0163,
+        "0.99": 166.2356,
+        "1": 357.1324
+      }
+    },
+    "forward_price": {
+      "invalid_or_nonfinite": 0,
+      "negative": 0,
+      "zero": 0,
+      "quantiles_nearest_rank": {
+        "0": null,
+        "0.01": null,
+        "0.5": null,
+        "0.99": null,
+        "1": null
+      }
+    }
+  },
+  "daily": {
+    "2024-01-02": {
+      "rows": 20600,
+      "put_call": {
+        "C": 10300,
+        "P": 10300
+      },
+      "unique_expirations": 55,
+      "unique_strikes_raw_units": 457,
+      "iv_present": 19029,
+      "iv_missing": 1571,
+      "iv_present_by_put_call": {
+        "C": 10083,
+        "P": 8946
+      },
+      "iv_present_expirations": 54,
+      "calendar_days_to_expiry_range": [
+        0,
+        2180
+      ],
+      "expired_rows": 0,
+      "same_day_expiry": 332,
+      "crossed_quotes": 0,
+      "locked_quotes": 0,
+      "zero_bid": 960,
+      "last_date_after_observation": 0,
+      "symbol_prefix": {
+        "SPXW": 14044,
+        "SPX": 6556
+      }
+    },
+    "2024-01-03": {
+      "rows": 21038,
+      "put_call": {
+        "C": 10519,
+        "P": 10519
+      },
+      "unique_expirations": 55,
+      "unique_strikes_raw_units": 457,
+      "iv_present": 19393,
+      "iv_missing": 1645,
+      "iv_present_by_put_call": {
+        "C": 10304,
+        "P": 9089
+      },
+      "iv_present_expirations": 54,
+      "calendar_days_to_expiry_range": [
+        0,
+        2179
+      ],
+      "expired_rows": 0,
+      "same_day_expiry": 332,
+      "crossed_quotes": 0,
+      "locked_quotes": 0,
+      "zero_bid": 1043,
+      "last_date_after_observation": 0,
+      "symbol_prefix": {
+        "SPXW": 14482,
+        "SPX": 6556
+      }
+    },
+    "2024-01-04": {
+      "rows": 21042,
+      "put_call": {
+        "C": 10521,
+        "P": 10521
+      },
+      "unique_expirations": 55,
+      "unique_strikes_raw_units": 457,
+      "iv_present": 19344,
+      "iv_missing": 1698,
+      "iv_present_by_put_call": {
+        "C": 10315,
+        "P": 9029
+      },
+      "iv_present_expirations": 54,
+      "calendar_days_to_expiry_range": [
+        0,
+        2178
+      ],
+      "expired_rows": 0,
+      "same_day_expiry": 332,
+      "crossed_quotes": 0,
+      "locked_quotes": 0,
+      "zero_bid": 1020,
+      "last_date_after_observation": 0,
+      "symbol_prefix": {
+        "SPXW": 14486,
+        "SPX": 6556
+      }
+    }
+  }
+}

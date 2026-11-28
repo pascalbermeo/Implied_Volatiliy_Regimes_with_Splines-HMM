@@ -1,0 +1,40 @@
+{
+  "checksum_verified_files": 363,
+  "totals": {
+    "underlying": {
+      "files": 123,
+      "rows": 2579,
+      "bytes": 74305,
+      "dates": 2579,
+      "first": "2015-06-01",
+      "last": "2025-08-29"
+    },
+    "forwards": {
+      "files": 120,
+      "rows": 116699,
+      "bytes": 1083681,
+      "dates": 2514,
+      "first": "2015-09-01",
+      "last": "2025-08-29"
+    },
+    "options": {
+      "files": 120,
+      "rows": 40950221,
+      "bytes": 1585469977,
+      "dates": 2514,
+      "first": "2015-09-01",
+      "last": "2025-08-29"
+    }
+  },
+  "warnings": [],
+  "date_comparison": {
+    "options": {
+      "missing_underlying_dates": [],
+      "dates_without_underlying": []
+    },
+    "forwards": {
+      "missing_underlying_dates": [],
+      "dates_without_underlying": []
+    }
+  }
+}
