@@ -47,6 +47,8 @@ outputs and decisions that still need agreement.
 | [results/hmm/](results/hmm/README.md) | Planned fitted models and dated regime outputs. |
 | [results/evaluation/](results/evaluation/README.md) | Planned comparison tables and figures. |
 | [docs/pipeline.md](docs/pipeline.md) | Shared input/output definitions and open decisions. |
+| [Project proposal](docs/project_proposal.pdf) | Project motivation, data sources, and proposed methodology. |
+| [Project guidelines](docs/project_guidelines.pdf) | Instructor's proposal and final-report requirements. |
 | [requirements.txt](requirements.txt) | One shared list of Python package versions. |
 | [run_pipeline.py](run_pipeline.py) | Placeholder for coordinating splines, HMM, and evaluation from prepared data. |
 
