@@ -17,6 +17,7 @@ modeling stages; the preprocessing scripts do not fit those models.
 
 | Location | Purpose |
 |---|---|
+| [Shared requirements](requirements.txt) | Python package versions used by the project; add dependencies here as components are implemented. |
 | [Data guide](data/README.md) | Dataset layout, cleaning rules, column definitions, and fitting-sample selection. |
 | [Processed data](data/processed/) | Verified Parquet tables and quality reports, about 959 MB in total. |
 | [Raw-data source](data/raw/README.md) | Shared OneDrive link and required source files for reproduction. |

@@ -19,7 +19,9 @@ exports and their folder layout. Each script also supports `--help`.
 
 ## Environment setup
 
-Use **Python 3.12** with the versions pinned in [requirements.txt](requirements.txt).
+Use **Python 3.12** with the versions pinned in the repository-root
+[requirements.txt](../../requirements.txt). This is the shared dependency list
+for the project; add new Python packages there as other components are implemented.
 NumPy and Pandas handle the numerical tables; PyArrow reads and writes Parquet.
 Keep all four scripts together because they import functions from each other.
 
@@ -30,7 +32,7 @@ Windows PowerShell, with Python 3.12 installed through the Python Install Manage
 
 ```powershell
 pymanager exec -V:3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\data\preprocessing\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
 ```
 
 With the legacy Windows launcher and Python 3.12 installed, the first command can
@@ -41,7 +43,7 @@ On Linux or macOS with Python 3.12 installed:
 
 ```bash
 python3.12 -m venv .venv
-./.venv/bin/python -m pip install -r data/preprocessing/requirements.txt
+./.venv/bin/python -m pip install -r requirements.txt
 ```
 
 ## Verify the committed processed data
@@ -87,8 +89,9 @@ This processes all 363 source batches and creates the monthly option tables,
 underlying table, and four quality files. Raw and output directories must be
 separate and must not be nested inside each other.
 
-To keep the original standalone workflow, you can instead copy the four `.py`
-files and `requirements.txt` into your external working folder beside `raw/`.
+To keep the original standalone workflow, copy the four `.py` files from
+`data/preprocessing/` and `requirements.txt` from the repository root into your
+external working folder beside `raw/`.
 Using a Python environment with the pinned dependencies, run
 `python run_preprocessing.py --output-dir processed_rebuilt` from that folder.
 Without arguments, the scripts use `raw/` and `processed/` relative to the

@@ -9,11 +9,14 @@ Raw exports are stored outside the repository. See [raw-data access](raw/README.
 for the shared source and [preprocessing instructions](preprocessing/README.md)
 to verify the committed data or reproduce it locally.
 
+Python dependencies are managed in the repository's shared
+[requirements.txt](../requirements.txt).
+
 ## Contents and coverage
 
 | Path relative to `data/` | Contents |
 |---|---|
-| `preprocessing/` | Four preprocessing scripts, pinned dependencies, and execution instructions. |
+| `preprocessing/` | Four preprocessing scripts and execution instructions. |
 | `processed/options/YYYY-MM.parquet` | 120 monthly cleaned option tables, September 2015–August 2025. |
 | `processed/underlying_daily.parquet` | Combined SPX underlying history, including June–August 2015 lookback data. |
 | `processed/quality/source_manifest.csv` | Relative source filenames, SHA-256 hashes, compressed sizes, and expected row counts. |
