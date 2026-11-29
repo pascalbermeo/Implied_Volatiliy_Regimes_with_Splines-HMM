@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Keep raw datasets local; retain the source/reproduction instructions.
+/data/raw/*
+!/data/raw/README.md
+
