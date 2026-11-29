@@ -1,0 +1,914 @@
+{
+  "status": "verified",
+  "settings": {
+    "study_start": "2015-09-01",
+    "study_stop_exclusive": "2025-09-01",
+    "underlying_start": "2015-06-01",
+    "validation_start": "2024-01-01",
+    "evaluation_start": "2025-01-01",
+    "strike_divisor": 1000.0,
+    "am_maturity_adjustment_days": 1,
+    "days_per_year": 365,
+    "min_days_to_expiry": 7,
+    "max_days_to_expiry": 365,
+    "max_abs_log_moneyness": 0.3,
+    "moneyness_tolerance": 1e-12,
+    "fit_selection": "OTM puts K<F; calls K>=F",
+    "rv_window": 21,
+    "rv_ddof": 1,
+    "trading_days_per_year": 252
+  },
+  "source_manifest_sha256": "a98aefd965339aaefb7c8990ecbe59eceddbef19e7c4630d98fd9c2fca26e19c",
+  "expected_months": [
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-01",
+    "2017-02",
+    "2017-03",
+    "2017-04",
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08"
+  ],
+  "totals": {
+    "raw_rows": 40950221,
+    "retained_rows": 34911805,
+    "fit_eligible_rows": 13364055,
+    "removed": {
+      "duplicate_identical": 0,
+      "invalid_required_fields": 0,
+      "nonstandard_contract": 0,
+      "invalid_iv": 4256335,
+      "invalid_quotes": 1782081,
+      "invalid_maturity": 0,
+      "missing_forward": 0
+    }
+  },
+  "files": [
+    {
+      "path": "underlying_daily.parquet",
+      "sha256": "7d2512c836fcda00a5283f06a534deb14f0d79a7f2b9068293e0948f3cebdead",
+      "bytes": 104690,
+      "rows": 2579
+    },
+    {
+      "path": "options/2015-09.parquet",
+      "sha256": "ff33830d82643d845f766646f1d2c1bd6cdd29f3c0ac221687404ed2f90b5cff",
+      "bytes": 4483776,
+      "rows": 160723
+    },
+    {
+      "path": "options/2015-10.parquet",
+      "sha256": "85e9dc39cabccfe9581d815ce5dc501a0aa42d2e6c58ff55daa99791e01e252c",
+      "bytes": 3822595,
+      "rows": 138899
+    },
+    {
+      "path": "options/2015-11.parquet",
+      "sha256": "432158a3c7c6b11d571c29a22b4c853fa363b176f9a9eddfe0efb4e1a130647b",
+      "bytes": 3538396,
+      "rows": 128405
+    },
+    {
+      "path": "options/2015-12.parquet",
+      "sha256": "42b413a20c18c668f1021cd651bfb375faf776d29836843719d5445a05078d6c",
+      "bytes": 3780087,
+      "rows": 138565
+    },
+    {
+      "path": "options/2016-01.parquet",
+      "sha256": "028465961735cbbb4b98c200bfc15316889aa63fba58d7cd3a21999ae1e2b41c",
+      "bytes": 3140557,
+      "rows": 112873
+    },
+    {
+      "path": "options/2016-02.parquet",
+      "sha256": "c765381a2593fc8b812bbff7a991b755d546d883435b3f78a1132db1c2ac6805",
+      "bytes": 3250292,
+      "rows": 115428
+    },
+    {
+      "path": "options/2016-03.parquet",
+      "sha256": "a59127244788bd8bd483dc100c39dbcef76eb2a06452fd5ffbfe82c95a81a5c6",
+      "bytes": 3716050,
+      "rows": 136080
+    },
+    {
+      "path": "options/2016-04.parquet",
+      "sha256": "d00354cae867a14474ba7c8a5730778999a34a12d5f7bfc687da9a0c11c9c877",
+      "bytes": 3443783,
+      "rows": 123959
+    },
+    {
+      "path": "options/2016-05.parquet",
+      "sha256": "63bf21d2be32e57d82ef63fb851d44a439f10afb7c4f5513f32ca33839835bd0",
+      "bytes": 3089777,
+      "rows": 112471
+    },
+    {
+      "path": "options/2016-06.parquet",
+      "sha256": "54f59e9ee1fef821a4fb532e97dbe1a15f245ce907658c32a4c29b4e13bb3034",
+      "bytes": 3478093,
+      "rows": 123223
+    },
+    {
+      "path": "options/2016-07.parquet",
+      "sha256": "f9a6ce8be3b008e7610089474465d686649448e7bc3590e7fb3f3451440c9adc",
+      "bytes": 3178276,
+      "rows": 116029
+    },
+    {
+      "path": "options/2016-08.parquet",
+      "sha256": "92fed5e4b3529b48fdec6618cedf8dcb6db41143b6b176ff2dc217640f72f02c",
+      "bytes": 3484684,
+      "rows": 124742
+    },
+    {
+      "path": "options/2016-09.parquet",
+      "sha256": "8ad41084acd6863838615fff52d4a5d47486ebc8bc82b3553eead2869641b249",
+      "bytes": 3588933,
+      "rows": 128172
+    },
+    {
+      "path": "options/2016-10.parquet",
+      "sha256": "2ec3174284925db38986aa28a09d228eecc2532cb399b5c0493bf3326acc3dea",
+      "bytes": 3692274,
+      "rows": 133397
+    },
+    {
+      "path": "options/2016-11.parquet",
+      "sha256": "421541cc96bca2e6004cc43d273683081bc984a4d884c65908871be4456191c9",
+      "bytes": 3694303,
+      "rows": 131580
+    },
+    {
+      "path": "options/2016-12.parquet",
+      "sha256": "3e958479e11bdb9ca49d5b72cb480dbe129313f78800d634721f820eebf4f9a7",
+      "bytes": 3951032,
+      "rows": 144383
+    },
+    {
+      "path": "options/2017-01.parquet",
+      "sha256": "07ec49a0eabaffd3c0c7089057603d14e0e1e0d1a914952f9a59e1da9865a788",
+      "bytes": 3548832,
+      "rows": 129699
+    },
+    {
+      "path": "options/2017-02.parquet",
+      "sha256": "fc595af95525fb0053fda24975babc027f3f01a67fd8523cdf2379b58fe59991",
+      "bytes": 3230296,
+      "rows": 116783
+    },
+    {
+      "path": "options/2017-03.parquet",
+      "sha256": "21cece887a5c83af7a1eed17a6356e1a2cafead90f4db8ddac33d18bbb7362d9",
+      "bytes": 4233083,
+      "rows": 152840
+    },
+    {
+      "path": "options/2017-04.parquet",
+      "sha256": "53be0c7d1c9abe925ca3ea5eb4e773764576bb0b8662e64be766f6fa83204e89",
+      "bytes": 3398823,
+      "rows": 122983
+    },
+    {
+      "path": "options/2017-05.parquet",
+      "sha256": "31f953863e847974b64521dd577da284f3cfde585bc29af1c4bbec0694192677",
+      "bytes": 4351818,
+      "rows": 164084
+    },
+    {
+      "path": "options/2017-06.parquet",
+      "sha256": "ab7ab64e15fad650fc259c997857206eb2da716ca2d9aeb259ab5e676ae8bb1e",
+      "bytes": 4604355,
+      "rows": 174144
+    },
+    {
+      "path": "options/2017-07.parquet",
+      "sha256": "c9a40f25ed8359bf3bab86be80b142c1f0cb60ce750455a24088a984e483de8a",
+      "bytes": 4112844,
+      "rows": 155583
+    },
+    {
+      "path": "options/2017-08.parquet",
+      "sha256": "48c3c99221a4d17662f65677185160a1dd94a7eec9dfadb43402e05dc0649967",
+      "bytes": 4668699,
+      "rows": 174089
+    },
+    {
+      "path": "options/2017-09.parquet",
+      "sha256": "e40387ce5a1428be7679f22f0b04b71a4c506915b49d978e6c041a0205f28591",
+      "bytes": 4435088,
+      "rows": 165572
+    },
+    {
+      "path": "options/2017-10.parquet",
+      "sha256": "df45df93eb545627cf5db13c6e303f58ed905076c07bbb709791158db2edd11e",
+      "bytes": 4744257,
+      "rows": 180318
+    },
+    {
+      "path": "options/2017-11.parquet",
+      "sha256": "3a00d6d7aae895ce39087eb5818b212a05d9c7f77333b769de47bdf20037bcb1",
+      "bytes": 4637471,
+      "rows": 171592
+    },
+    {
+      "path": "options/2017-12.parquet",
+      "sha256": "1dc7bddd64414c4c46e93a8dd97de4e4698a57325b40fdb592f8aed97d7f325e",
+      "bytes": 4820712,
+      "rows": 174780
+    },
+    {
+      "path": "options/2018-01.parquet",
+      "sha256": "41253c18eb39d9591cba00161b0e81df78e2fcba7ea8b386807fd8185b02fb04",
+      "bytes": 5182073,
+      "rows": 189650
+    },
+    {
+      "path": "options/2018-02.parquet",
+      "sha256": "d81e9f4e36e1a7ab68b134b1d2b1e49af338ddc660093759421ab1c9a7f6fa8c",
+      "bytes": 5688858,
+      "rows": 199205
+    },
+    {
+      "path": "options/2018-03.parquet",
+      "sha256": "c407fda2a830852ab247607edcf3c5acd90abd428cd3e0049997e5da06ed7971",
+      "bytes": 6419728,
+      "rows": 227303
+    },
+    {
+      "path": "options/2018-04.parquet",
+      "sha256": "46136e7032d9057d491fb02872ec4bac724bb9676767e74314e3e3e77c9780bc",
+      "bytes": 6378004,
+      "rows": 229934
+    },
+    {
+      "path": "options/2018-05.parquet",
+      "sha256": "799771d06906931b7d42112e8c99bb88cb26277b05c088008584a6e13400779c",
+      "bytes": 5725795,
+      "rows": 218784
+    },
+    {
+      "path": "options/2018-06.parquet",
+      "sha256": "d8b1057263785b164a0593965f188e84a624ffbde2496975223b466d359f5f0c",
+      "bytes": 5993922,
+      "rows": 225341
+    },
+    {
+      "path": "options/2018-07.parquet",
+      "sha256": "35d22abed89ea417caa906d2535f9deaeabd037c91c9f3d63ab79be265fd89f8",
+      "bytes": 6123881,
+      "rows": 230089
+    },
+    {
+      "path": "options/2018-08.parquet",
+      "sha256": "bf280fe738e6dc0e6427bd0e610d2f4d36da2533dcf3f14e9787ed5a6d2f241d",
+      "bytes": 6650339,
+      "rows": 254262
+    },
+    {
+      "path": "options/2018-09.parquet",
+      "sha256": "e72b63ac4ce377b4a15d6a99bf6738a717eea2665699382a97698b06bb9b2e7b",
+      "bytes": 5821884,
+      "rows": 215263
+    },
+    {
+      "path": "options/2018-10.parquet",
+      "sha256": "f4b530d648fae7130dd26e61334c4ad915597e7640d07808da697b96f793fa0d",
+      "bytes": 7363265,
+      "rows": 270366
+    },
+    {
+      "path": "options/2018-11.parquet",
+      "sha256": "98395760fb635ba48d9cfe47b84df0df1cf5c8b65060f6cad6722e001d819ce7",
+      "bytes": 6582531,
+      "rows": 243309
+    },
+    {
+      "path": "options/2018-12.parquet",
+      "sha256": "523789d32f9323d8fafe67f4e39d76f33b95e6938168cd689964efd2249cddc9",
+      "bytes": 6156163,
+      "rows": 220187
+    },
+    {
+      "path": "options/2019-01.parquet",
+      "sha256": "579b25aab4ebabe5d24c74e3883badb8c76658dbdcc7dcc7d62e9e3ecc3b7d81",
+      "bytes": 6320198,
+      "rows": 236155
+    },
+    {
+      "path": "options/2019-02.parquet",
+      "sha256": "15225ddf88d146390a8a35af479c14fa69a927ac0941f87c3bf7c9756d9ee044",
+      "bytes": 5389789,
+      "rows": 202906
+    },
+    {
+      "path": "options/2019-03.parquet",
+      "sha256": "a26a0452d340f5e3e17c11d8c378f13aa1fa7ff06469bd2ad6f41bab792ab9ed",
+      "bytes": 6227635,
+      "rows": 233472
+    },
+    {
+      "path": "options/2019-04.parquet",
+      "sha256": "7ef6425481be47fcceabe157974cd0e301f1e3eec1348d6abde839962d610e8e",
+      "bytes": 5995847,
+      "rows": 227582
+    },
+    {
+      "path": "options/2019-05.parquet",
+      "sha256": "59fc2e17f146ec0b3758895d303d8356dda1feb224fa63049bfe8bd0799a3637",
+      "bytes": 6678223,
+      "rows": 248267
+    },
+    {
+      "path": "options/2019-06.parquet",
+      "sha256": "4c5380b0054775e2d814c367763dec7e432fc274a1c57d4674daeb775ba3f67e",
+      "bytes": 6688120,
+      "rows": 244647
+    },
+    {
+      "path": "options/2019-07.parquet",
+      "sha256": "6d74ee0a7c43bd6beec7b423de7d8c6794b06bd70b36b076d4f7990edb633c47",
+      "bytes": 6890961,
+      "rows": 253834
+    },
+    {
+      "path": "options/2019-08.parquet",
+      "sha256": "1833a2385d5157cb7f095eda8f7f83706ae7f756b841751f2d5edae341253d3a",
+      "bytes": 6969273,
+      "rows": 253310
+    },
+    {
+      "path": "options/2019-09.parquet",
+      "sha256": "d70a47eb183aa90edc48f3f687371ddc14838d94eb765c0eb76eb72cf08ba3f5",
+      "bytes": 6116719,
+      "rows": 226331
+    },
+    {
+      "path": "options/2019-10.parquet",
+      "sha256": "df2fa30634a1749caf38ace0850c8e7ba0dbffefab84917d62d89f27b463b07a",
+      "bytes": 7111782,
+      "rows": 262597
+    },
+    {
+      "path": "options/2019-11.parquet",
+      "sha256": "bf5c8bc93c52b77abd4956a544319ef7e5cf556eecede57fe05b1964f4e61df2",
+      "bytes": 6500852,
+      "rows": 242857
+    },
+    {
+      "path": "options/2019-12.parquet",
+      "sha256": "303deed636220199fdfafb13a956ec5b18e605142bae68ab1a0ed275827cdc6b",
+      "bytes": 7721292,
+      "rows": 287030
+    },
+    {
+      "path": "options/2020-01.parquet",
+      "sha256": "b87764898526ad988fdc1786019abfe98feefd51eb3247945f99260728e0bf9c",
+      "bytes": 7813421,
+      "rows": 289622
+    },
+    {
+      "path": "options/2020-02.parquet",
+      "sha256": "5895f6b808d27f00df7bf11830434644045fb156ddcb1d706569138733f74922",
+      "bytes": 7347436,
+      "rows": 264193
+    },
+    {
+      "path": "options/2020-03.parquet",
+      "sha256": "3bc5d29081ca78ec18d58c51e4ffee77a721a2b053da68c85feeacb8c7fcc1e5",
+      "bytes": 11052191,
+      "rows": 377770
+    },
+    {
+      "path": "options/2020-04.parquet",
+      "sha256": "618716a8bc3f607b37c80a363fc41bf4da142f25cf9ed36f5420bc91e7827be8",
+      "bytes": 8617442,
+      "rows": 303815
+    },
+    {
+      "path": "options/2020-05.parquet",
+      "sha256": "182eddb0118274ca867bddac19c84da9de711c375bd074eab5d72801f4b50f16",
+      "bytes": 7039164,
+      "rows": 248705
+    },
+    {
+      "path": "options/2020-06.parquet",
+      "sha256": "33de0489c2b0758e94a8c6b5fe8bcebd339aa11c8f0bf1cf2fa2777b86cb1aa2",
+      "bytes": 8689092,
+      "rows": 306073
+    },
+    {
+      "path": "options/2020-07.parquet",
+      "sha256": "afe55d27271b1186f791e477e07de05f581823f4fad9cf38442883fb37eb5353",
+      "bytes": 8514880,
+      "rows": 306836
+    },
+    {
+      "path": "options/2020-08.parquet",
+      "sha256": "4439cdccf065f8fa584f2d9d8428d4f174eaa82661b9243c59c5fbcd5632d241",
+      "bytes": 8150734,
+      "rows": 294774
+    },
+    {
+      "path": "options/2020-09.parquet",
+      "sha256": "90770f413c6d89930a8bdf570fd90bbdb180ebac9ad5169145c4aa62cda24add",
+      "bytes": 9324585,
+      "rows": 331905
+    },
+    {
+      "path": "options/2020-10.parquet",
+      "sha256": "9f9a026a5784ab955a6b4bde27699bfe56f0301234ec551c194f96aa1ae3c097",
+      "bytes": 9032264,
+      "rows": 328912
+    },
+    {
+      "path": "options/2020-11.parquet",
+      "sha256": "5d1a9cfcb4c10f828ba11bb3bb5f580486ffcb633d9a20600eb9e48de6f3e479",
+      "bytes": 8238368,
+      "rows": 294817
+    },
+    {
+      "path": "options/2020-12.parquet",
+      "sha256": "4c129c5db8a732e10e2372356f9eb36b5545a85c3da71b6f68c8dd59618f6c51",
+      "bytes": 9253640,
+      "rows": 337236
+    },
+    {
+      "path": "options/2021-01.parquet",
+      "sha256": "f627a21713196f5f9078725535cca4b7ac1ddbfa094a0127634e096d8a428d15",
+      "bytes": 8804868,
+      "rows": 311121
+    },
+    {
+      "path": "options/2021-02.parquet",
+      "sha256": "2142183e5c195416e8e56f7d9828f5e4fd27d07003b868e40a3e7e68b78d0ad0",
+      "bytes": 8709663,
+      "rows": 309417
+    },
+    {
+      "path": "options/2021-03.parquet",
+      "sha256": "a0c2993de37af2d6b58b192364fee03594d50d7847f6b11d18e6de83ac4626d2",
+      "bytes": 10099462,
+      "rows": 371321
+    },
+    {
+      "path": "options/2021-04.parquet",
+      "sha256": "5bc18fd9e49a3ac9bcab4662e49ef035a97829e23c5a0d30b588539c31652bf0",
+      "bytes": 9898380,
+      "rows": 360496
+    },
+    {
+      "path": "options/2021-05.parquet",
+      "sha256": "6cf2e8b9559f2a3013441e1995b7d29d083a251e5ef8861fe6ccb68ed74ef410",
+      "bytes": 9083882,
+      "rows": 328343
+    },
+    {
+      "path": "options/2021-06.parquet",
+      "sha256": "78beecd644908f70248aad298d0d7ce5fd38c362814bc3b0165cd703cae3a118",
+      "bytes": 9471205,
+      "rows": 349136
+    },
+    {
+      "path": "options/2021-07.parquet",
+      "sha256": "5deb20827d84c6c59c0aa45e0275a3d10509d3978bdb4b6ee387c9f2f58dea4c",
+      "bytes": 9783291,
+      "rows": 359038
+    },
+    {
+      "path": "options/2021-08.parquet",
+      "sha256": "41793af2b97e4def8910483cf0ff4d2136b04a91263e79961feac2d2d6126183",
+      "bytes": 10603903,
+      "rows": 393495
+    },
+    {
+      "path": "options/2021-09.parquet",
+      "sha256": "b5615bca1d3b40da95e87b2c834d6246f0102cf9b3ba4c5212b9c0238ce53cb0",
+      "bytes": 10496085,
+      "rows": 379133
+    },
+    {
+      "path": "options/2021-10.parquet",
+      "sha256": "84e2f8bb579aec7ddae671055d577fc34090efcde3ee69f7ef9e787accf67403",
+      "bytes": 10589113,
+      "rows": 387381
+    },
+    {
+      "path": "options/2021-11.parquet",
+      "sha256": "912e4b22086462b85b0fd1299010439ef17ff85f34d0ff0a23aaa5aefd6cdc5c",
+      "bytes": 11250225,
+      "rows": 410035
+    },
+    {
+      "path": "options/2021-12.parquet",
+      "sha256": "a59c86fb4f3f8b62c78aa9b1b336c589747c538dadd7771993173782d901d265",
+      "bytes": 12261638,
+      "rows": 437982
+    },
+    {
+      "path": "options/2022-01.parquet",
+      "sha256": "9d65516fad83f1febd1276540193440b39609808dea534589859f7635666349d",
+      "bytes": 10761372,
+      "rows": 378704
+    },
+    {
+      "path": "options/2022-02.parquet",
+      "sha256": "6a48e4f08e5dd6a14caf11b24d3d6cf1ff95785b7e08a0ec222773fa3352db3f",
+      "bytes": 9630623,
+      "rows": 336792
+    },
+    {
+      "path": "options/2022-03.parquet",
+      "sha256": "0f159ffdedd4433ac940c086d57a0d7e5b6a2395c2ef2d5fb9b945e4f43ff020",
+      "bytes": 11118239,
+      "rows": 393851
+    },
+    {
+      "path": "options/2022-04.parquet",
+      "sha256": "d0423ec2095aab7808378436622eae619f01f2cf61e15ae28d3ea545b785c0d6",
+      "bytes": 9243583,
+      "rows": 323674
+    },
+    {
+      "path": "options/2022-05.parquet",
+      "sha256": "17a54ee81105054804e1d55940b5b7f22a6c1ab869f4f3289150153dd084ad9a",
+      "bytes": 10441330,
+      "rows": 365321
+    },
+    {
+      "path": "options/2022-06.parquet",
+      "sha256": "246a4c93a1fae2887713946752d8f2abcc57ca66e64318a2beba0548b66d0511",
+      "bytes": 10254081,
+      "rows": 365001
+    },
+    {
+      "path": "options/2022-07.parquet",
+      "sha256": "133f182562033c1ee7f0e88e731e6488b5d016893d4eb180bcaaf908a5111dad",
+      "bytes": 9092721,
+      "rows": 329164
+    },
+    {
+      "path": "options/2022-08.parquet",
+      "sha256": "8fefac600e8ae1226f80870a5665f3456a6a32b4a57edb1797e8dfa6b28533fd",
+      "bytes": 10080799,
+      "rows": 366362
+    },
+    {
+      "path": "options/2022-09.parquet",
+      "sha256": "480a8bb6d602324a6f01aba9f048381cf096937af9ca8769053fbc5c4c6e6115",
+      "bytes": 9683252,
+      "rows": 351303
+    },
+    {
+      "path": "options/2022-10.parquet",
+      "sha256": "2b61da0824e3dda62961114f3517da3eb04039fdeba9b2ff634d86ffc588bab2",
+      "bytes": 10242559,
+      "rows": 367134
+    },
+    {
+      "path": "options/2022-11.parquet",
+      "sha256": "0bca97673349a114387938fa3e38ce743e14c76c6d4a2f02ab5e5a8eca3584ae",
+      "bytes": 9527129,
+      "rows": 346300
+    },
+    {
+      "path": "options/2022-12.parquet",
+      "sha256": "886aa94787afe8b4354ee91125254b7e654b363e4cb9782454609771a98ba54a",
+      "bytes": 9547102,
+      "rows": 347108
+    },
+    {
+      "path": "options/2023-01.parquet",
+      "sha256": "670e71414a41580eb929726e24741d0bf485789d09e3bffda1d24c63ecbdd775",
+      "bytes": 8487712,
+      "rows": 309530
+    },
+    {
+      "path": "options/2023-02.parquet",
+      "sha256": "77a3ea15e70632ee48a3f9992017846add4a7c20095e0838b8211a826fa3390e",
+      "bytes": 8340809,
+      "rows": 299299
+    },
+    {
+      "path": "options/2023-03.parquet",
+      "sha256": "c2f3a4dea8532b53d13506e1ad88c9ac8d4653efb757af35393be1863b32a142",
+      "bytes": 10120600,
+      "rows": 365053
+    },
+    {
+      "path": "options/2023-04.parquet",
+      "sha256": "807b73ed2a54d24c4415eac7e8be65ec408aee573a0493de6d2dc73179a3edb9",
+      "bytes": 8225688,
+      "rows": 296048
+    },
+    {
+      "path": "options/2023-05.parquet",
+      "sha256": "f23cd5b1d974ca4aeb8d9d5985f868a24de1d6cd09d820676d7a2bfaedadc5d4",
+      "bytes": 9209153,
+      "rows": 334277
+    },
+    {
+      "path": "options/2023-06.parquet",
+      "sha256": "c7ada9ccfdbe290f3322ce4221434f224b65d1bbd08c549806e45234921fd102",
+      "bytes": 9594747,
+      "rows": 342611
+    },
+    {
+      "path": "options/2023-07.parquet",
+      "sha256": "85e580f7a4080d0ebaa4bc68e5b8235bc3edd2e57cca0c24d17991868e4d6fb9",
+      "bytes": 9520205,
+      "rows": 342021
+    },
+    {
+      "path": "options/2023-08.parquet",
+      "sha256": "a8c8cc88834759b35483d3c3689775ec1ab8aefde0859bc3017785443de2247f",
+      "bytes": 10678063,
+      "rows": 385456
+    },
+    {
+      "path": "options/2023-09.parquet",
+      "sha256": "645b9e3c68958aabc8f4ed73e5a21ddf8a29e887eea4931da16d7699e58548cd",
+      "bytes": 9575631,
+      "rows": 340410
+    },
+    {
+      "path": "options/2023-10.parquet",
+      "sha256": "2b95f157a1dc1fb73d6c100eb9deb9bf18636b76484d3f1822c7effd33d7786e",
+      "bytes": 10468931,
+      "rows": 378713
+    },
+    {
+      "path": "options/2023-11.parquet",
+      "sha256": "62cc2d1574a7dae1b192aefa35247efd3df84952a47bcc01b1ed1bf4954e3e18",
+      "bytes": 10063996,
+      "rows": 366467
+    },
+    {
+      "path": "options/2023-12.parquet",
+      "sha256": "e7d44cc4163077cd1a6dabe134a2abbb29345632c213d2cb9f4e66a32c52b1af",
+      "bytes": 10255903,
+      "rows": 371653
+    },
+    {
+      "path": "options/2024-01.parquet",
+      "sha256": "a3a6fe88287e6e868b3208a675272b1c97a79998f84b83627afb2a17f11c2579",
+      "bytes": 10830637,
+      "rows": 389174
+    },
+    {
+      "path": "options/2024-02.parquet",
+      "sha256": "fb151c8a0ea6eb818456501fceea3fc2d0644a2622c12e8db54267d6b86266b2",
+      "bytes": 10348543,
+      "rows": 376154
+    },
+    {
+      "path": "options/2024-03.parquet",
+      "sha256": "572d9da353b38ec07f078f8096ec424e07a60e9f5a8eced07e14f0e8f1bbb7f8",
+      "bytes": 10963872,
+      "rows": 397386
+    },
+    {
+      "path": "options/2024-04.parquet",
+      "sha256": "e0faff117e7f2cf246a0a3bfd6b7ef49de17a6300d54536e354c3386dc43739f",
+      "bytes": 12246631,
+      "rows": 438947
+    },
+    {
+      "path": "options/2024-05.parquet",
+      "sha256": "e44011e83a71b3a4941be3ffd10eaa3952595c63e4b90dddebd6731475968b09",
+      "bytes": 11526683,
+      "rows": 424786
+    },
+    {
+      "path": "options/2024-06.parquet",
+      "sha256": "b7e648651af122781dd2824681a08c33ff7eebb450de9a3a9f1b5888e80f9f2b",
+      "bytes": 10643519,
+      "rows": 388697
+    },
+    {
+      "path": "options/2024-07.parquet",
+      "sha256": "4226793c1057bec9f1fbd3167968a311b3a34b8029bea7f6f720aa9f2ac53da3",
+      "bytes": 12519686,
+      "rows": 456593
+    },
+    {
+      "path": "options/2024-08.parquet",
+      "sha256": "79e60dd254e633d7b2e24b951e7ceb41d1f26f2839f0c953742cbab26a268c68",
+      "bytes": 13095572,
+      "rows": 488300
+    },
+    {
+      "path": "options/2024-09.parquet",
+      "sha256": "bf05deca6c7020a3eb45c7de98ff24d19e29b79c14e1a0cdb6ae53884ea524b0",
+      "bytes": 12301326,
+      "rows": 443371
+    },
+    {
+      "path": "options/2024-10.parquet",
+      "sha256": "61a12e2a9eaf89c62c09996cb2e22197f3c2384b362421241a7cb353a5099f7a",
+      "bytes": 13245356,
+      "rows": 503735
+    },
+    {
+      "path": "options/2024-11.parquet",
+      "sha256": "50ad75c8b75c9f670732b28bfb11ca3d804cc35bb0624e7a41c2d8963610eb4c",
+      "bytes": 12195762,
+      "rows": 447017
+    },
+    {
+      "path": "options/2024-12.parquet",
+      "sha256": "50915954d6ebde0c23b27cff9cd99ae2f2ff8ec5163f1081a497a925ec56cbc7",
+      "bytes": 12147118,
+      "rows": 460163
+    },
+    {
+      "path": "options/2025-01.parquet",
+      "sha256": "0d97cdd9523508d783f5b10fafea0e6f6732942b89424cc025a18fbb3a2b7d73",
+      "bytes": 11926248,
+      "rows": 435748
+    },
+    {
+      "path": "options/2025-02.parquet",
+      "sha256": "6402110f4993283498d1631a26076050f5286c0e57ca97475ae668b545e99041",
+      "bytes": 10709739,
+      "rows": 405379
+    },
+    {
+      "path": "options/2025-03.parquet",
+      "sha256": "5a9016b56e053ce07eaef2779cf74e5a6d98475513e83bb55bf7ab036f7b29c9",
+      "bytes": 12643883,
+      "rows": 477483
+    },
+    {
+      "path": "options/2025-04.parquet",
+      "sha256": "5c040b75928d2404e9e2ad2a481b956fef9acb56fda660431a088d94931380e0",
+      "bytes": 13535866,
+      "rows": 487034
+    },
+    {
+      "path": "options/2025-05.parquet",
+      "sha256": "d51ff36d10f7cbb07e9713062f2e88bf52d5600c938259752a52a060ec46831e",
+      "bytes": 12156797,
+      "rows": 453515
+    },
+    {
+      "path": "options/2025-06.parquet",
+      "sha256": "a9cad7432d1f1f86a3be0581ceae3a91f63fec672067c27ba21aebf82e5794c0",
+      "bytes": 11751460,
+      "rows": 420101
+    },
+    {
+      "path": "options/2025-07.parquet",
+      "sha256": "5d0430ac3242e500dd92ffd5db1212e5635b8c9e3a47b81a94dfab8e1f6c52a3",
+      "bytes": 12587340,
+      "rows": 479349
+    },
+    {
+      "path": "options/2025-08.parquet",
+      "sha256": "5a3d2a3949f140a34b792817de753f2f5dd28040ee8c159d5efff62e643a6451",
+      "bytes": 12103378,
+      "rows": 460988
+    },
+    {
+      "path": "quality/daily_summary.csv",
+      "sha256": "6790bc5dd2ba2d1263dfdc6fbe8175056faef050d8990c742528b11dcf27bc83",
+      "bytes": 352794,
+      "rows": 2514
+    }
+  ],
+  "versions": {
+    "python": "3.12.10",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "pyarrow": "19.0.1"
+  },
+  "verification": {
+    "checks_passed": [
+      "expected files and monthly coverage",
+      "file hashes and sizes",
+      "column schemas and types",
+      "unique contract/date keys",
+      "finite inputs and valid quotes",
+      "maturity, moneyness, and spread formulas",
+      "fitting eligibility and chronological splits",
+      "underlying returns and trailing volatility",
+      "daily and monthly row reconciliation",
+      "100 MiB output-file limit"
+    ],
+    "zero_fit_dates": [],
+    "zero_fit_date_count": 0
+  }
+}
