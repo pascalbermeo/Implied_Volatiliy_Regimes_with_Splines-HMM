@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "source_manifest_sha256": "a98aefd965339aaefb7c8990ecbe59eceddbef19e7c4630d98fd9c2fca26e19c",
+  "source_count": 363,
+  "expected_rows": {
+    "underlying": 2579,
+    "forwards": 116699,
+    "options": 40950221
+  }
+}
