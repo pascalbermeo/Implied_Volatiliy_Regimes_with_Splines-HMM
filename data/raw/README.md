@@ -37,6 +37,6 @@ OneDrive credentials. Supply the path to the external `raw/` folder through
 `--raw-dir`, and choose a separate new output folder with `--output-dir`.
 The scripts read the originals without changing them.
 
-Follow the [preprocessing instructions](../../scripts/preprocessing/README.md)
+Follow the [preprocessing instructions](../preprocessing/README.md)
 for the four-script workflow. The [data documentation](../README.md) describes
 the cleaning rules, saved columns, and verified study totals.

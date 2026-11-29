@@ -13,8 +13,8 @@ raw exports, upload results, or run Git commands.
 | `verify_processed.py` | Check saved file hashes, schemas, keys, values, formulas, fitting flags, splits, and daily/monthly counts. |
 | `run_preprocessing.py` | Run those three stages in order and stop on the first error. |
 
-The [data guide](../../data/README.md) defines the cleaning rules and output
-columns. The [raw-source guide](../../data/raw/README.md) identifies the required
+The [data guide](../README.md) defines the cleaning rules and output
+columns. The [raw-source guide](../raw/README.md) identifies the required
 exports and their folder layout. Each script also supports `--help`.
 
 ## Environment setup
@@ -30,7 +30,7 @@ Windows PowerShell, with Python 3.12 installed through the Python Install Manage
 
 ```powershell
 pymanager exec -V:3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r .\scripts\preprocessing\requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r .\data\preprocessing\requirements.txt
 ```
 
 With the legacy Windows launcher and Python 3.12 installed, the first command can
@@ -41,7 +41,7 @@ On Linux or macOS with Python 3.12 installed:
 
 ```bash
 python3.12 -m venv .venv
-./.venv/bin/python -m pip install -r scripts/preprocessing/requirements.txt
+./.venv/bin/python -m pip install -r data/preprocessing/requirements.txt
 ```
 
 ## Verify the committed processed data
@@ -49,7 +49,7 @@ python3.12 -m venv .venv
 No raw files are needed for this check. From the repository's top-level folder:
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\preprocessing\verify_processed.py --output-dir .\data\processed
+.\.venv\Scripts\python.exe .\data\preprocessing\verify_processed.py --output-dir .\data\processed
 ```
 
 On Linux/macOS, use `./.venv/bin/python` and forward slashes for the paths.
@@ -70,7 +70,7 @@ checksums, including the CSV reports.
 
 ## Reproduce preprocessing outside the repository
 
-Download the source files described in the [raw-source guide](../../data/raw/README.md).
+Download the source files described in the [raw-source guide](../raw/README.md).
 Keep the original `.csv.gz` files and matching `.csv.gz.json` files unchanged.
 For example, the chosen raw directory must contain
 `study_2016_2025/options/2015-09.csv.gz` and its JSON sidecar.
@@ -80,7 +80,7 @@ Windows paths below with your own paths; spaces are supported inside quotes.
 Run this command from the repository's top-level folder:
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\preprocessing\run_preprocessing.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
+.\.venv\Scripts\python.exe .\data\preprocessing\run_preprocessing.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
 ```
 
 This processes all 363 source batches and creates the monthly option tables,
@@ -101,9 +101,9 @@ output directory. These commands are an alternative to the runner, not extra
 steps to run after a successful complete run:
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\preprocessing\validate_raw.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
-.\.venv\Scripts\python.exe .\scripts\preprocessing\prepare_data.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
-.\.venv\Scripts\python.exe .\scripts\preprocessing\verify_processed.py --output-dir "D:\Project Data\processed_rebuilt"
+.\.venv\Scripts\python.exe .\data\preprocessing\validate_raw.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
+.\.venv\Scripts\python.exe .\data\preprocessing\prepare_data.py --raw-dir "D:\Project Data\raw" --output-dir "D:\Project Data\processed_rebuilt"
+.\.venv\Scripts\python.exe .\data\preprocessing\verify_processed.py --output-dir "D:\Project Data\processed_rebuilt"
 ```
 
 The runner checks the output directory before validation. It refuses to overwrite

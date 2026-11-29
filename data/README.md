@@ -6,13 +6,14 @@ observations and mark the baseline spline-fitting sample. Spline fitting, daily
 surface features, and HMM estimation are separate modeling steps.
 
 Raw exports are stored outside the repository. See [raw-data access](raw/README.md)
-for the shared source and [preprocessing instructions](../scripts/preprocessing/README.md)
+for the shared source and [preprocessing instructions](preprocessing/README.md)
 to verify the committed data or reproduce it locally.
 
 ## Contents and coverage
 
 | Path relative to `data/` | Contents |
 |---|---|
+| `preprocessing/` | Four preprocessing scripts, pinned dependencies, and execution instructions. |
 | `processed/options/YYYY-MM.parquet` | 120 monthly cleaned option tables, September 2015–August 2025. |
 | `processed/underlying_daily.parquet` | Combined SPX underlying history, including June–August 2015 lookback data. |
 | `processed/quality/source_manifest.csv` | Relative source filenames, SHA-256 hashes, compressed sizes, and expected row counts. |
@@ -162,7 +163,7 @@ processed-file bytes so CSV line-ending conversion does not invalidate hashes.
 
 Verification can run from the committed processed data without raw files.
 Rebuilding requires the raw exports and their JSON sidecars, and must use a
-separate output folder. See the [preprocessing instructions](../scripts/preprocessing/README.md)
+separate output folder. See the [preprocessing instructions](preprocessing/README.md)
 for commands and script responsibilities.
 
 Passing these checks establishes compliance with the preparation rules; spline
