@@ -3,17 +3,17 @@
 This document connects the four project parts. It is a reviewable starting point
 for the team, not a completed specification for unimplemented models.
 
-**Established:** the folder layout, the verified processed dataset, its existing
+**Established:** the folder layout, verified processed dataset, existing
 columns and split labels, and the responsibilities of the four stages.
-**Proposed:** the model-output names and fields described below.
-**Still open:** exact feature formulas, model settings, output serialization,
-and the evaluation protocols listed at the end. Confirm those choices before
-implementing or consuming the corresponding output.
+**Implemented:** daily spline fits, held-out predictions, feature extraction,
+and completed basis/penalty selection with separate confirmation and full 2024
+validation. The version 1 spline specification is frozen and has been applied
+to all 2,514 study dates, with a complete feature handoff.
+**Still open:** HMM settings,
+HMM output serialization, and consolidated evaluation protocols.
 
-Internal functions are left to each implementer. The placeholder scripts contain
-only a purpose/input/output description and an explicit error on direct
-execution. They produce no model results and do not define mandatory function
-signatures or working command-line options.
+The HMM, evaluation, and root runner scripts remain explicit placeholders.
+Internal helper design is left to each stage's implementer.
 
 ## Responsibilities
 
@@ -24,7 +24,7 @@ signatures or working command-line options.
 | HMM regime modeling | The agreed daily feature table. | Candidate fits, saved transformations, model summaries, and dated state outputs. | Surface fitting or raw cleaning. |
 | Evaluation and interpretation | Saved spline/HMM outputs and relevant processed underlying history. | Comparison tables, figures, and interpretation. | Training models merely to reproduce a figure. |
 
-Each implemented stage should have its own runner. The future root runner will
+The spline pilot runs through `splines/run_splines.py`. The future root runner will
 coordinate splines, HMM, and evaluation using the committed prepared data.
 Rebuilding raw-data preparation remains an explicit, separate operation.
 
@@ -59,21 +59,144 @@ settings without using the final evaluation outcomes. Any later refit policy
 must be explicit; a model refitted on more dates must remain distinguishable from
 the model used to report held-out performance.
 
+## Implemented first spline pilot
+
+Run `python splines/run_splines.py --month 2015-09` from the repository root.
+Only development months, September 2015 through December 2023, are accepted.
+The default destination is `results/splines/pilot_YYYY-MM/`; use a new
+`--output-dir` for repeat experiments. Existing nonempty output folders are
+never overwritten. The runner processes one monthly file and retains every
+date listed for that month in the prepared daily summary.
+
+The baseline uses cubic tensor-product B-splines with 9 moneyness bases and 7
+maturity bases, clamped boundaries and uniform interior knots on
+`[-0.30, 0.30] × [7/365, 1]`. Coordinates stay in their existing units. For the
+9-by-7 coefficient matrix C, the fitting objective is:
+
+```text
+mean((observed_iv - fitted_iv)^2)
+  + 1e-4 * ||D2_x C||_F^2
+  + 1e-4 * ||C D2_t.T||_F^2
+  + 1e-10 * ||C||_F^2
+```
+
+Observation weights are equal. D2 denotes second coefficient differences,
+not a derivative in physical coordinates. The small explicit ridge stabilizes
+the penalty nullspace; regularized-system condition numbers are saved.
+These penalty settings are fixed for the pilot, with no selection on its holdout.
+Later tuning needs inner training folds or separate development tuning dates,
+followed by validation before the final evaluation period is used.
+
+Approximately 20% of each day's distinct `(log_moneyness, maturity_years)`
+coordinates are held out, with duplicate coordinates kept together. Strata
+combine each exact maturity level with moneyness bins bounded by
+`[-0.30, -0.10, -0.025, 0.025, 0.10, 0.30]`. Date/seed-dependent hashes rank
+coordinate groups without using IV; the default seed is 6416. Each stratum
+keeps at least one training coordinate. Singletons stay in training, so the
+realized holdout fraction can differ from 20%.
+
+Two fits are saved per date: `score` excludes held-out observations and alone
+generates their predictions; `features` refits all eligible observations to
+summarize the day's surface. Both use the same fixed settings. The saved
+training-mean-IV predictor provides a simple constant surface comparison.
+Errors describe same-date option fitting, not forecasting performance.
+
+Each pilot folder contains:
+
+| File | Existing pilot contents |
+|---|---|
+| `run.json` | Run ID, settings, exact knots, coefficient order, feature version, seeds, source/input/artifact hashes, package versions, and completion status. |
+| `surface_fits.npz` | Dated scoring and feature coefficient matrices, knots, and degree; failed fits remain NaN. Load without pickle. |
+| `daily_features.parquet` | Partial feature table, with dates, original split, run ID, status, and four features. |
+| `fit_diagnostics.csv` | Sample sizes, fit errors, condition numbers, anchor-support flags, and explicit failure reasons. |
+| `heldout_predictions.parquet` | Contract/date IDs, coordinates, original split, observed IV, scoring-fit IV, training-mean baseline, local-support flag, run ID, and model role. |
+| `summary.json` | Status counts, pooled option errors, equal-date mean errors, and baseline comparison. |
+
+See the [spline guide](../splines/README.md) for the support policy and limitations.
+
+### Development diagnostic review completed
+
+The fixed baseline has now been run on September 2015 and eight additional
+months chosen by a calendar rule before inspecting their outputs: March 2016,
+June 2017, September 2018, December 2019, March 2020, June 2021, September 2022,
+and December 2023. The [review report](../results/splines/development_review/README.md)
+covers 190 dates, with valid feature rows on all dates. The pooled held-out
+RMSE is 0.0104657 decimal IV. Options with 7–30 effective days contribute
+79.45% of squared error while representing 33.94% of held-out observations.
+
+The review uses saved results and adds no model fits. Basis settings, penalties,
+feature formulas, and eligibility rules remain unchanged. It identifies
+short-maturity flexibility and separate axis penalties as candidates for the
+next controlled comparison, not as selected replacements. Inspect quote noise
+and feature sensitivity as part of that comparison. Use inner training folds
+or separate development tuning dates; then validate on 2024. Neither 2024 nor
+2025 option data were used in this review. The sampled months are development
+evidence for future changes, so their diagnostics cannot serve as independent
+performance estimates of a replacement selected using them.
+
+## Validated spline specification
+
+The [comparison report](../results/splines/comparison_v1/report/README.md)
+documents the completed 27-candidate experiment. Tuning used 170 dates in eight
+reviewed development months; confirmation used 81 dates in January, April,
+July, and October 2023; validation used all 252 dates of 2024. Grouped within-date
+holdouts and separate dates provide a hierarchical assessment, not repeated
+nested cross-validation. The development choice was locked before assessment.
+
+The [frozen specification](../results/splines/frozen_spec.json) replaces the
+historical pilot configuration for subsequent full-study work: cubic 9 × 9
+bases, maturity interior knots at 14, 30, 60, 90, and 180 days, both coefficient
+penalties 1e-6, ridge 1e-10. Domains, eligibility, equal weights, feature formulas,
+and support policy are unchanged. Validation pooled held-out RMSE is 0.327
+versus 0.785 volatility percentage points for the original baseline; equal-date
+mean RMSE improved 59.4%. Numerical and feature-sensitivity screens passed on
+all confirmation and validation dates. Negative March 2020 curvature persists.
+
+This is a finite-grid choice with penalties at its lower boundary, not a global
+optimum or an arbitrage-constrained model. The 2025 option period was untouched
+during selection; the completed full-study run now evaluates it without retuning. Future revisions require a distinct experiment; do not adaptively
+expand this grid and reuse 2024 as independent assessment. The monthly pilot
+runner still reproduces historical defaults. `splines/run_full_study.py` loads
+the frozen JSON explicitly and has generated the complete handoff.
+
 ## Proposed handoff: splines to HMM
 
-The proposed main handoff is `results/splines/daily_features.parquet`. It is a
-planned file, not an existing artifact. The intended unit is one row per study
-date, in chronological order, with `date` as the unique key.
+**Implemented:** [daily_features.parquet](../results/splines/daily_features.parquet)
+is the complete study handoff: one row per date, in chronological order, with
+`date` as the unique key. It covers all 2,514 dates and preserves the original
+split labels. Pilot and comparison subsets remain historical artifacts.
+
+The [full-study report](../results/splines/full_study_v1/README.md) records coverage,
+errors by split, and numerical diagnostics. The canonical
+[fit diagnostics](../results/splines/fit_diagnostics.csv) and
+[handoff manifest](../results/splines/daily_features_manifest.json) identify the
+fit conditions and provenance. The run folder retains dated scoring and
+feature coefficients and monthly held-out option predictions. Scoring fits
+exclude held-out coordinate groups; feature fits use all eligible same-date
+observations. Evaluation-year settings were fixed before loading those options.
+
+The table also stores `run_id` (monthly fit), `study_run_id`, `candidate_id`, and
+`feature_definition_version`. No scaling, imputation, or HMM fitting is applied.
+
+The frozen model implements these fields using h = 0.05, t1 = 30/365,
+t2 = 90/365, and the all-eligible fitted IV surface f(x, t):
 
 | Proposed field | Intended meaning | Status |
 |---|---|---|
 | `date` | Original observation date, retaining all study dates. | Reuse existing date convention. |
 | `split` | Original chronological split label. | Preserve the input label. |
-| `fit_status` | Whether feature extraction succeeded; failed dates remain explicit. | Values and failure handling to agree. |
-| `atm_level` | At-the-money surface level. | Column name, reference maturity, and formula to confirm. |
-| `downside_skew` | Downside shape of the fitted surface. | Column name, coordinates, formula, and units to confirm. |
-| `curvature` | Curvature of the fitted surface. | Column name, coordinates, formula, and units to confirm. |
-| `term_structure` | Change in surface level across maturity. | Column name, reference maturities, formula, and units to confirm. |
+| `fit_status` | Feature extraction result. | Pilot: `ok`, `no_eligible_data`, `fit_failed`, `unsupported_features`, or `invalid_feature_predictions`. |
+| `atm_level` | f(0, t1), decimal annualized IV. | Implemented pilot definition. |
+| `downside_skew` | [f(-h, t1) - f(0, t1)] / h, IV per unit log-moneyness; positive means higher downside IV. | Implemented finite-difference definition. |
+| `curvature` | [f(-h, t1) - 2f(0, t1) + f(h, t1)] / h², IV per squared log-moneyness. | Implemented finite-difference definition. |
+| `term_structure` | [f(0, t2) - f(0, t1)] / (t2 - t1), IV per maturity year. | Implemented pilot definition. |
+
+The pilot also saves `run_id`. It requires each feature anchor's moneyness to
+be inside the observed range at both neighboring maturity levels; an exact
+observed maturity uses its own range. Support uses the actual feature-fitting
+sample. All four features become missing if any anchor is unsupported or any
+anchor IV is nonpositive/nonfinite. This checks interpolation support, not
+local density or absence of arbitrage.
 
 Use consistent feature definitions across dates. Preserve failed or unsupported
 dates with an explicit status and missing feature values, rather than inventing
@@ -84,9 +207,11 @@ consecutive observations.
 Alongside the feature table, save enough information to reconstruct a surface:
 coefficients, basis definition (including knots and degrees), and fitting
 settings. Also save fit diagnostics and the identifiers, observed IVs, and
-predictions for held-out options needed by surface evaluation. Their filenames
-and storage formats remain open. Document how the held-out observations were
-selected and ensure their predictions come from fits that excluded them.
+predictions for held-out options needed by surface evaluation. The pilot uses
+the historical artifacts listed above; the full-study run additionally saves
+combined coefficient arrays and a manifest of monthly prediction files.
+Document how held-out observations were selected and ensure their predictions
+come from fits that excluded them.
 
 These are model-derived outputs, not additional raw-data cleaning. Keep them
 under `results/splines/` without copying the large cleaned option tables there.
@@ -136,16 +261,17 @@ rerun training when producing a plot.
 
 Save the settings and model/run identifiers needed to distinguish results from
 different experiments. Choose the detailed run-folder convention and which
-generated artifacts to commit before publishing results. The current result
-folders contain READMEs only, with no fabricated data, models, or metrics.
+generated artifacts to commit before publishing results. Spline pilot artifacts
+are available under their run folders; HMM and consolidated evaluation result
+folders still contain documentation only.
 
 ## Decisions to confirm before modeling
 
 | Decision | Discuss with |
 |---|---|
-| Task ownership and a minimal way to run each stage. | Whole team. |
-| Daily-feature column names, formulas, units, maturity anchors, and unsupported-domain policy. | Spline and HMM implementers. |
-| Surface basis, penalty selection, weighting, and within-date holdout design. | Spline and evaluation implementers. |
+| Task ownership and runners for the full-study spline stage, HMM, and evaluation. | Whole team. |
+| Implement the frozen feature formulas, units, anchors, and support policy in the full HMM handoff. | Spline and HMM implementers. |
+| Consume the completed frozen-spline handoff and preserve its provenance and split labels. | HMM and evaluation implementers. |
 | Feature scaling, sequence-gap handling, candidate state counts, emissions, and convergence checks. | HMM and evaluation implementers. |
 | Filtered versus retrospective inference, state interpretation, and any refit policy. | HMM and evaluation implementers. |
 | Output filenames/formats, run identifiers, scoring aggregation, and final plots. | Producers and consumers of each output. |
@@ -153,5 +279,9 @@ folders contain READMEs only, with no fabricated data, models, or metrics.
 Update this document when an interface decision is agreed, then keep the stage
 READMEs consistent with it. Internal helper functions need not be standardized.
 Changing an output column or its meaning should be discussed with its consumer
-before integration. No task ownership or open modeling choice is assigned by
-the placeholder files themselves.
+before integration. Pilot defaults do not assign task ownership or settle the
+remaining full-study modeling choices.
+
+The completed handoff has 2,513 valid feature rows; 2017-08-17 is retained with
+`unsupported_features` and four missing values. All 2,514 surface scoring fits
+succeeded. The HMM must handle that sequence gap explicitly.

@@ -1,0 +1,17 @@
+{
+  "comparison_run_sha256": "f81b140d28dece2b7d93da8a3b710fcbd840b655267134d1e0c4251ec4eb646c",
+  "report_code_sha256": "5949fbef2ae6f6d888597832a646d001422dee620ab9e0e0d6cb055c4740e50c",
+  "matplotlib_version": "3.10.7",
+  "artifacts": {
+    "README.md": "011341fc3d727106ed8f76a546178dd6d407af8dbe440749a20ad6cc64223f61",
+    "assessment_feature_sensitivity.csv": "3a2023212c1b81b22cfd6ee556029788e1e9107fed15a5e3eaed263f4c031c3a",
+    "assessment_metrics.csv": "b0cd2a071fc5f08c6e0384babb240eddf51eb38fe488f0041bd15defbb0e4caf",
+    "candidate_grid.pdf": "077050d63bea70c893911ff9cfceb6e6ac1d0e1a5b8626b5f47275692227351b",
+    "candidate_grid.png": "715e14460b90c0c21e77cb5b095af6b2c0fa2bfe36fbebc93152d1bf245667a5",
+    "confirmation_validation.pdf": "3355641ed0a3c83069d0b87852bd31ca969c6da0104960619475b80f83aa658a",
+    "confirmation_validation.png": "2e91932b665ae44b0d84a9a42d0d5f36cf232a99a52f217572b77ac4a54bd6ca",
+    "feature_shifts_from_baseline.csv": "ea8d8cee4b6c6f0aed984598427f62fbb15f89c0f4ddb1a501583a6ed4e82980",
+    "march2020_features.pdf": "ebbd0d5220a3042f676bdc7e0e359f33ea3c298108633dadc938065e5ecb9438",
+    "march2020_features.png": "ad74b8a033b46f5f4002ba769cd5bacac68fd023dbf57883b87e8708702877ce"
+  }
+}

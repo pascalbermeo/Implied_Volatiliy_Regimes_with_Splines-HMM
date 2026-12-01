@@ -1,9 +1,19 @@
 # HMM regime modeling
 
-**Status: placeholders only.** The daily-feature input and HMM outputs do not
-exist yet. Implementation details and internal functions remain the author's
-choice, subject to the shared interfaces in
-[docs/pipeline.md](../docs/pipeline.md).
+**Status: HMM implementation remains a placeholder; its input is ready.**
+The complete [daily feature table](../results/splines/daily_features.parquet)
+contains all 2,514 study dates under the
+[frozen spline specification](../results/splines/frozen_spec.json).
+See the [full-study report](../results/splines/full_study_v1/README.md) for coverage
+and the [pipeline guide](../docs/pipeline.md) for feature formulas and units.
+The 2025 spline results use fixed settings; reserve that period for final HMM
+assessment as well, without using its features to fit transformations or choose
+HMM settings.
+
+**Missing-date requirement:** 2017-08-17 has four missing features because the
+30-day upside anchor lacks observed support. Preserve this gap and choose an
+explicit sequence policy before HMM fitting. The other 2,513 dates have all four
+features.
 
 ## Responsibilities
 
@@ -15,7 +25,7 @@ choice, subject to the shared interfaces in
 
 ## Inputs and planned outputs
 
-The proposed input is `results/splines/daily_features.parquet`. Retain its dates,
+The existing input is `results/splines/daily_features.parquet`. Retain its dates,
 chronological split labels, and fit status. Use only the agreed surface features
 as HMM inputs. Underlying returns and realized volatility are available for
 interpretation; including them as model inputs would require a separate decision.

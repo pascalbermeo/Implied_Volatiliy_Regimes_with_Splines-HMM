@@ -1,0 +1,845 @@
+{
+  "study_run_id": "full_study_73624934ffb6",
+  "months": [
+    {
+      "month": "2015-09",
+      "split": "development",
+      "run_id": "study_2015-09_b08b590e",
+      "predictions": "months/2015-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "834523d6405b058b264ae62d7546c27428e7b0339a62a55ba26fcf60031cf9f3"
+    },
+    {
+      "month": "2015-10",
+      "split": "development",
+      "run_id": "study_2015-10_4ac38f49",
+      "predictions": "months/2015-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "ca46174389c9abc7ccee5942741440511b0eaf76998d206f0e94a583a9bfe9bf"
+    },
+    {
+      "month": "2015-11",
+      "split": "development",
+      "run_id": "study_2015-11_0f219924",
+      "predictions": "months/2015-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "4b9481657ec372657b04d5b557f0554b06df410c10bf89b66c16eb0ab170199c"
+    },
+    {
+      "month": "2015-12",
+      "split": "development",
+      "run_id": "study_2015-12_e6618d66",
+      "predictions": "months/2015-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "9e2a1889e4d23fe5b529b254fa5b8559a8fa1505d8ff18844ed73486927683be"
+    },
+    {
+      "month": "2016-01",
+      "split": "development",
+      "run_id": "study_2016-01_545cfdce",
+      "predictions": "months/2016-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "fde9c298174ccf492e61a191ad3ab234d633996cd2ddb5831d2de4cbeed1fe31"
+    },
+    {
+      "month": "2016-02",
+      "split": "development",
+      "run_id": "study_2016-02_c91ea547",
+      "predictions": "months/2016-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "59742daafcd466023b7df83f642818b966fd815dfd17a973005b1dc62925d1a4"
+    },
+    {
+      "month": "2016-03",
+      "split": "development",
+      "run_id": "study_2016-03_0fdc1f6f",
+      "predictions": "months/2016-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "4ee1497b1c5a0ef3eed3a674eca9ea507514fa52a62e4a6bddfd1317b5b5cc20"
+    },
+    {
+      "month": "2016-04",
+      "split": "development",
+      "run_id": "study_2016-04_6502adc5",
+      "predictions": "months/2016-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "4a45cca6b9e6449c7e22ab780fd5638acb5e3070210cd090569891d2f9d0ac99"
+    },
+    {
+      "month": "2016-05",
+      "split": "development",
+      "run_id": "study_2016-05_bb7832b5",
+      "predictions": "months/2016-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "3f0a427800ad4cd92104555aea1382dcc75c7ce30c14b2c2963452b3578c08c7"
+    },
+    {
+      "month": "2016-06",
+      "split": "development",
+      "run_id": "study_2016-06_49b32d7f",
+      "predictions": "months/2016-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "814c54ab4c084a2ff4cc44954a2534c2f2805799a41f97f203b030fa1bf69320"
+    },
+    {
+      "month": "2016-07",
+      "split": "development",
+      "run_id": "study_2016-07_02aeba5c",
+      "predictions": "months/2016-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "e976aa7495d58bb27d781f082254257e03b993b6bd358dd47b6cd89fd78170ed"
+    },
+    {
+      "month": "2016-08",
+      "split": "development",
+      "run_id": "study_2016-08_9316edd6",
+      "predictions": "months/2016-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "ce289ed5cf8657cdac06756b50b9cc032c967329aead761e18979b64872fc190"
+    },
+    {
+      "month": "2016-09",
+      "split": "development",
+      "run_id": "study_2016-09_88fb4623",
+      "predictions": "months/2016-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "07511774ed4b279be04f40145d4d4a0d1d78dac30a138c2f32e97a9700b3f2f0"
+    },
+    {
+      "month": "2016-10",
+      "split": "development",
+      "run_id": "study_2016-10_08fdc41f",
+      "predictions": "months/2016-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "a8714bf461d4dc9975b7462f4fbd26d6b984ba71e035276e868705bfe51f601e"
+    },
+    {
+      "month": "2016-11",
+      "split": "development",
+      "run_id": "study_2016-11_c4d272b3",
+      "predictions": "months/2016-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "5e1d9995e094bfa776ee4c02c686e363319ac8d614a6dd0725a24a126124fe15"
+    },
+    {
+      "month": "2016-12",
+      "split": "development",
+      "run_id": "study_2016-12_afbf60f1",
+      "predictions": "months/2016-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "8904dd49b4a20ac7cc49ba04bfe02359d0def161a03e687818a0588656426728"
+    },
+    {
+      "month": "2017-01",
+      "split": "development",
+      "run_id": "study_2017-01_86e57fac",
+      "predictions": "months/2017-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "1fdcc2d2739eedc76a88f35b86a2fcf1762264ba3e0650f73a4b0528d02c4c04"
+    },
+    {
+      "month": "2017-02",
+      "split": "development",
+      "run_id": "study_2017-02_8fe4f496",
+      "predictions": "months/2017-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "91e3021d64caf31b9d98ed15165713e5b3cd0b4c4fa2dfc75593b758473b04fc"
+    },
+    {
+      "month": "2017-03",
+      "split": "development",
+      "run_id": "study_2017-03_d4e29247",
+      "predictions": "months/2017-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "deef82a2373e249530c19fafc543a282350a5e6fc1a0e328cb4e6f9b2a3b1ceb"
+    },
+    {
+      "month": "2017-04",
+      "split": "development",
+      "run_id": "study_2017-04_28f5eff7",
+      "predictions": "months/2017-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "2cad36534b00278f626ec786dbc3a6860d905523b20fbe625b9f7d5a21395fba"
+    },
+    {
+      "month": "2017-05",
+      "split": "development",
+      "run_id": "study_2017-05_57851466",
+      "predictions": "months/2017-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "975a3e1d6012835f4f5777906f63f5ccd31ae6e345ab05cbb14d7a493b1e5449"
+    },
+    {
+      "month": "2017-06",
+      "split": "development",
+      "run_id": "study_2017-06_a459c224",
+      "predictions": "months/2017-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "bf4b0b67440f20c85202ee6c0be471f02cefd879bdb637ac441ab0b549b603a5"
+    },
+    {
+      "month": "2017-07",
+      "split": "development",
+      "run_id": "study_2017-07_498e868a",
+      "predictions": "months/2017-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "35955953b889b7dee6c5e4f198ba9efeee2783d4dbc6b92b2980bceb910331d1"
+    },
+    {
+      "month": "2017-08",
+      "split": "development",
+      "run_id": "study_2017-08_566a26af",
+      "predictions": "months/2017-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "e744c02681c37f4142f475ba533a1e517951074ee270bdeb14913bcb85da4a64"
+    },
+    {
+      "month": "2017-09",
+      "split": "development",
+      "run_id": "study_2017-09_9caf49f0",
+      "predictions": "months/2017-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "86ca0ba10baf14a89fa7dd6d8fba39d78c2bb23b32a92edf69694af3c8f6e4fc"
+    },
+    {
+      "month": "2017-10",
+      "split": "development",
+      "run_id": "study_2017-10_9f3cf10a",
+      "predictions": "months/2017-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "f9a6d8d4cc9b1cb5506b77786cd92aea72d740edcaeeec78f01f76bbc8bcd470"
+    },
+    {
+      "month": "2017-11",
+      "split": "development",
+      "run_id": "study_2017-11_3461946d",
+      "predictions": "months/2017-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "8d23122f1c4968237a5e49e43b13c547d7d0e430b7221298962f2408bdf0cee2"
+    },
+    {
+      "month": "2017-12",
+      "split": "development",
+      "run_id": "study_2017-12_4d1a5bb4",
+      "predictions": "months/2017-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "7d4f521d3a8dbb0c9e9cd7048945d776e598a30a047fb2e93caeb43042f5eec8"
+    },
+    {
+      "month": "2018-01",
+      "split": "development",
+      "run_id": "study_2018-01_4a036982",
+      "predictions": "months/2018-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "902b36fbfbd3381670b7362fcc1c4c4affbbac32986c93f8cc053b11c49a3445"
+    },
+    {
+      "month": "2018-02",
+      "split": "development",
+      "run_id": "study_2018-02_045c32fc",
+      "predictions": "months/2018-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "8114454e7d2dcbb4d7ea24cd523079685de22f4f2fcb60dfca98ec2522d90907"
+    },
+    {
+      "month": "2018-03",
+      "split": "development",
+      "run_id": "study_2018-03_30f542b9",
+      "predictions": "months/2018-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "b1bf6d954eb3bde1f002410fb2815be4cbc33f730560f9cb65fa1513ed7ce934"
+    },
+    {
+      "month": "2018-04",
+      "split": "development",
+      "run_id": "study_2018-04_0a4300e5",
+      "predictions": "months/2018-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "54cdce40014a61090715dcaca55841c3891c8f55274bc231fe6c9c5207f410bd"
+    },
+    {
+      "month": "2018-05",
+      "split": "development",
+      "run_id": "study_2018-05_f0a65d88",
+      "predictions": "months/2018-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "efe69070477b5470edfe3d9aecdea757572d13c780bdc9c47fb4d23dd6ef727b"
+    },
+    {
+      "month": "2018-06",
+      "split": "development",
+      "run_id": "study_2018-06_b99eb894",
+      "predictions": "months/2018-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "8d872517b15cb58593242ac23cfad2a02067f5e21e2fa5e6a0d89ebef1713288"
+    },
+    {
+      "month": "2018-07",
+      "split": "development",
+      "run_id": "study_2018-07_fb63c3a5",
+      "predictions": "months/2018-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "7269acb64867c52d3a2da1d876b70d03fabdd98c346b67b0113f54d70371214f"
+    },
+    {
+      "month": "2018-08",
+      "split": "development",
+      "run_id": "study_2018-08_403b597b",
+      "predictions": "months/2018-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "a605bb91e22788bdb6610c3fcae262434e3cfe310d60e076e5abf98b6127dece"
+    },
+    {
+      "month": "2018-09",
+      "split": "development",
+      "run_id": "study_2018-09_a0e48251",
+      "predictions": "months/2018-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "8fd6442697b5d216f8d5e686a07798f09ae15e5122b4c3680d98b4767d30a374"
+    },
+    {
+      "month": "2018-10",
+      "split": "development",
+      "run_id": "study_2018-10_4a64f2aa",
+      "predictions": "months/2018-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "ccfabc7fa4eb55a44ad1eb257cbaa2eb8b0fd9139f5eb7b255c5b867a570ce58"
+    },
+    {
+      "month": "2018-11",
+      "split": "development",
+      "run_id": "study_2018-11_771159d1",
+      "predictions": "months/2018-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "5babc2905c1914cb0acc014e9340da79c829b0c01bc8af6871e1d46218dc3459"
+    },
+    {
+      "month": "2018-12",
+      "split": "development",
+      "run_id": "study_2018-12_2e31178e",
+      "predictions": "months/2018-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "d3fb97bc6e408f043e85fc8847d53db624d93e8984a77501a9efab40403d06ec"
+    },
+    {
+      "month": "2019-01",
+      "split": "development",
+      "run_id": "study_2019-01_d638e19c",
+      "predictions": "months/2019-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "20f2b8fe6eaf8746660d7680a9c5b5a18d9c65d7653b9a14eb88f3b28989aedd"
+    },
+    {
+      "month": "2019-02",
+      "split": "development",
+      "run_id": "study_2019-02_38aa0794",
+      "predictions": "months/2019-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "ed5beb49608130ca404b75f15d901dd9ad6a88e0ef9634a0ff08837aa6675314"
+    },
+    {
+      "month": "2019-03",
+      "split": "development",
+      "run_id": "study_2019-03_fdfb7e20",
+      "predictions": "months/2019-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "4d755b9d83b4bbc5a279f666e3e21a852e6ccd3b9599b11e9c3ab5929721d6a9"
+    },
+    {
+      "month": "2019-04",
+      "split": "development",
+      "run_id": "study_2019-04_1e6b4708",
+      "predictions": "months/2019-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "a2b1f3fb5eaaa20f150a50ce21a499cb97ea1cb1251b1a0f64513abc9c88b98a"
+    },
+    {
+      "month": "2019-05",
+      "split": "development",
+      "run_id": "study_2019-05_f6931aff",
+      "predictions": "months/2019-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "68032136113353d9394331edc7e0204aec91d4d4977a3a12f87597e2267c9712"
+    },
+    {
+      "month": "2019-06",
+      "split": "development",
+      "run_id": "study_2019-06_acea07e7",
+      "predictions": "months/2019-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "41411016b7f7c3396698419be5fba11067dd350d6f4e60ad32cdf17615534474"
+    },
+    {
+      "month": "2019-07",
+      "split": "development",
+      "run_id": "study_2019-07_0b9cd353",
+      "predictions": "months/2019-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "05f3ff06bd88bac9f30519356d0cc6f47bc75582f62637787eda6f0d0c41ba05"
+    },
+    {
+      "month": "2019-08",
+      "split": "development",
+      "run_id": "study_2019-08_8a5f5c4e",
+      "predictions": "months/2019-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "7303c0396d7e0ed1a328a9455e6dfabc39bc6eb9a70155337e686e2bc83174e5"
+    },
+    {
+      "month": "2019-09",
+      "split": "development",
+      "run_id": "study_2019-09_b784d6da",
+      "predictions": "months/2019-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "d1171f23c4f487a1d2cc3a4aeed8ef664b91bd99ec07b6c5dcdbec806a64aebb"
+    },
+    {
+      "month": "2019-10",
+      "split": "development",
+      "run_id": "study_2019-10_0721effe",
+      "predictions": "months/2019-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "26e4b56f7dc832c7653a5a58b3e0c63b846bc136add0595efb911577a3836944"
+    },
+    {
+      "month": "2019-11",
+      "split": "development",
+      "run_id": "study_2019-11_1eb656ff",
+      "predictions": "months/2019-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "b674cb7343b7ad6e7c7e95c04e55006134edc5cd4d781b127655aa5da9ec1b38"
+    },
+    {
+      "month": "2019-12",
+      "split": "development",
+      "run_id": "study_2019-12_bd9c526b",
+      "predictions": "months/2019-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "c33c2e40ceb5699df78aad472882f34feaf27353f6d04289e2ebd4203a3e40a6"
+    },
+    {
+      "month": "2020-01",
+      "split": "development",
+      "run_id": "study_2020-01_63f04a3d",
+      "predictions": "months/2020-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "90c808556586b5cdbf22eb4d9510b0a3fa2b1efddd4c3ae65671f4b1aee1785e"
+    },
+    {
+      "month": "2020-02",
+      "split": "development",
+      "run_id": "study_2020-02_ed7e92ad",
+      "predictions": "months/2020-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "b75588d8c5ba30870ff273b50b3c3d4b8aaecd4d2a6c526c9d333d1da4c5275c"
+    },
+    {
+      "month": "2020-03",
+      "split": "development",
+      "run_id": "study_2020-03_55567648",
+      "predictions": "months/2020-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "b0fb820c0b73056dea2f1edf66c18d208f00090bcbecb52d7b6d55680bdd537b"
+    },
+    {
+      "month": "2020-04",
+      "split": "development",
+      "run_id": "study_2020-04_a80637ea",
+      "predictions": "months/2020-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "396760a7d83e7badd99e9b5540f75f55a662781aab1c1131eecfd011da7b80cb"
+    },
+    {
+      "month": "2020-05",
+      "split": "development",
+      "run_id": "study_2020-05_41962267",
+      "predictions": "months/2020-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "fb8fc33b782ddb7c4e58dc410d2f47d10a251f014e9109d0bdc26e2bd294d7be"
+    },
+    {
+      "month": "2020-06",
+      "split": "development",
+      "run_id": "study_2020-06_526b7d4f",
+      "predictions": "months/2020-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "949f607a5765decc25d5b4d42f97b00be92b75f85352665376615cd2b04f35b5"
+    },
+    {
+      "month": "2020-07",
+      "split": "development",
+      "run_id": "study_2020-07_a992da44",
+      "predictions": "months/2020-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "f507b5f5d84e8399d280f6b78232a0d9d9a641258dc3ab219b0feff263ec444f"
+    },
+    {
+      "month": "2020-08",
+      "split": "development",
+      "run_id": "study_2020-08_ad74e417",
+      "predictions": "months/2020-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "164724a7a97921d223a671e536393a9f995f8cd735e8eaebf20f2e682982ed0b"
+    },
+    {
+      "month": "2020-09",
+      "split": "development",
+      "run_id": "study_2020-09_f79e09a7",
+      "predictions": "months/2020-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "be669a610338efbe8bbb8fd4983262abf5bc8f7408491ebcc93130fab7d48b97"
+    },
+    {
+      "month": "2020-10",
+      "split": "development",
+      "run_id": "study_2020-10_9b2ac629",
+      "predictions": "months/2020-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "00f2ec66ae33d4701bb2910a62cc3a900285372d51781c0590fe16ebc71a8a40"
+    },
+    {
+      "month": "2020-11",
+      "split": "development",
+      "run_id": "study_2020-11_6f1cadf2",
+      "predictions": "months/2020-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "660591018544941468b58e1da57e6b5f13b0266932a05bed0379d2bc8ec2f59d"
+    },
+    {
+      "month": "2020-12",
+      "split": "development",
+      "run_id": "study_2020-12_bc5e9982",
+      "predictions": "months/2020-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "6527631e5ec8f3e4956f46e19c5ea03b0a9c01a68e0e3c14fceaf35820ee9059"
+    },
+    {
+      "month": "2021-01",
+      "split": "development",
+      "run_id": "study_2021-01_b2c2bda3",
+      "predictions": "months/2021-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "0a2f708d144d1accb8b1109e66a5e36108dd6125e6ea9b87488a1c5d42ee6713"
+    },
+    {
+      "month": "2021-02",
+      "split": "development",
+      "run_id": "study_2021-02_874fa39a",
+      "predictions": "months/2021-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "4ca42cf07f2d898cef618318ff43aad2e6b5303476910c919efc461cc90e8fbe"
+    },
+    {
+      "month": "2021-03",
+      "split": "development",
+      "run_id": "study_2021-03_a64008d2",
+      "predictions": "months/2021-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "d1d2f4788af388eaf7d0322eb4cd22184c5e295534161cc90ceba1da4bb2a645"
+    },
+    {
+      "month": "2021-04",
+      "split": "development",
+      "run_id": "study_2021-04_180a53b6",
+      "predictions": "months/2021-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "5d0b7c94f1c7286deb620c41e015c2f7afd10ada0ced4b2e399bd02589eb9b80"
+    },
+    {
+      "month": "2021-05",
+      "split": "development",
+      "run_id": "study_2021-05_0acc0d06",
+      "predictions": "months/2021-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "839224d89e0d91dc79082202fec3f9712d2ebc23bfafce686c1d18567438626b"
+    },
+    {
+      "month": "2021-06",
+      "split": "development",
+      "run_id": "study_2021-06_6b2e854f",
+      "predictions": "months/2021-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "b6a8b46a642f9ae2714150eb8d6f79ca232a9ed49a75d6bdfa9bcbc468d05b44"
+    },
+    {
+      "month": "2021-07",
+      "split": "development",
+      "run_id": "study_2021-07_3ba55836",
+      "predictions": "months/2021-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "3b731daa41a37e68803c2b21493abfc24b187d7618dbdc70f10060b6a3dbbf3f"
+    },
+    {
+      "month": "2021-08",
+      "split": "development",
+      "run_id": "study_2021-08_35c48d7d",
+      "predictions": "months/2021-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "5efe7e22c3ef763e2ba5834bf878497b2440f65d74e995356bf559311579aa8a"
+    },
+    {
+      "month": "2021-09",
+      "split": "development",
+      "run_id": "study_2021-09_cbc3f737",
+      "predictions": "months/2021-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "068cc6161c2ee1c635e2770cd4f67e0008682bbf6e344424ca5eef8fa7591080"
+    },
+    {
+      "month": "2021-10",
+      "split": "development",
+      "run_id": "study_2021-10_721e2829",
+      "predictions": "months/2021-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "babd06bf8066befe2a7d479a98f6fd5feb6b83b0fe93a04d49f21f34c5806754"
+    },
+    {
+      "month": "2021-11",
+      "split": "development",
+      "run_id": "study_2021-11_dc818e86",
+      "predictions": "months/2021-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "9954b06ce66def78023b499580c166ef570cb413825444040f1e1bb789ba3fbf"
+    },
+    {
+      "month": "2021-12",
+      "split": "development",
+      "run_id": "study_2021-12_d0faf253",
+      "predictions": "months/2021-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "00d87e983f968456e2e2cf0ce15436e5e27b5b707d5a2ab779fc96c24e58f51b"
+    },
+    {
+      "month": "2022-01",
+      "split": "development",
+      "run_id": "study_2022-01_aab931a8",
+      "predictions": "months/2022-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "ec5252118e7a6869ce34e0ac54d6323d245efafe53ab10128b3d2b11282a20e8"
+    },
+    {
+      "month": "2022-02",
+      "split": "development",
+      "run_id": "study_2022-02_bc555f9a",
+      "predictions": "months/2022-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "83a489282b66fb89625c3f155968d2bd342699631bdf1c721ec3d93386476cbd"
+    },
+    {
+      "month": "2022-03",
+      "split": "development",
+      "run_id": "study_2022-03_cfc8caeb",
+      "predictions": "months/2022-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "1eab575aec4272e46949d209ce44753c9ba64227a6f942fad44d7e579eddeb09"
+    },
+    {
+      "month": "2022-04",
+      "split": "development",
+      "run_id": "study_2022-04_4eb355cf",
+      "predictions": "months/2022-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "06e8e1359e8cd4b9dc93d3bfa6c5e9b8f0994ceda7dbaa0dd623b86b6b7a513b"
+    },
+    {
+      "month": "2022-05",
+      "split": "development",
+      "run_id": "study_2022-05_b7350bb7",
+      "predictions": "months/2022-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "f69335662040b15930ebeced679369d563edd468d55e0778a8b42afd0464ac61"
+    },
+    {
+      "month": "2022-06",
+      "split": "development",
+      "run_id": "study_2022-06_486d3b99",
+      "predictions": "months/2022-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "184298c5fe22c48d7738910018035055952c55734b0954c735a736f54bc62ff6"
+    },
+    {
+      "month": "2022-07",
+      "split": "development",
+      "run_id": "study_2022-07_8a714072",
+      "predictions": "months/2022-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "e9a1a986690e2e806f23d5990d5ccf4bd49d0006ca774ba93df22ee2b9531907"
+    },
+    {
+      "month": "2022-08",
+      "split": "development",
+      "run_id": "study_2022-08_d39f9d7c",
+      "predictions": "months/2022-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "f816f3ae0f233b527e8c8b0805c0ef2b2795f17c69531829e663d2aeeb3c6f85"
+    },
+    {
+      "month": "2022-09",
+      "split": "development",
+      "run_id": "study_2022-09_a49cec7d",
+      "predictions": "months/2022-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "0ab329424fc2a0c79e16c638d6fd39977cc1a6128ee89b7f6abb79c455c2af90"
+    },
+    {
+      "month": "2022-10",
+      "split": "development",
+      "run_id": "study_2022-10_3acb6f4d",
+      "predictions": "months/2022-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "21202d8793a8c8b42d923b8303acde911aeb91b9d45132bd6eba88a1a7e50429"
+    },
+    {
+      "month": "2022-11",
+      "split": "development",
+      "run_id": "study_2022-11_f4162bf2",
+      "predictions": "months/2022-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "a79bcf535598b1940b15128f153a5569b5c804a088563735155af8eb1c447960"
+    },
+    {
+      "month": "2022-12",
+      "split": "development",
+      "run_id": "study_2022-12_ecf213cc",
+      "predictions": "months/2022-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "a27afc798d5d7a7dd2cca54215a13885e089c1b46c202867cb60b0634438ca7d"
+    },
+    {
+      "month": "2023-01",
+      "split": "development",
+      "run_id": "study_2023-01_51963b0e",
+      "predictions": "months/2023-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "3463729cb52325399159991401c563ea66a8de5a83dd51758bd9f5965603bcf0"
+    },
+    {
+      "month": "2023-02",
+      "split": "development",
+      "run_id": "study_2023-02_601f4579",
+      "predictions": "months/2023-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "7ca8d1b24e7cd5a2ea333b5e590a4a51c80b56c779e37b7bf34f74e54922bb97"
+    },
+    {
+      "month": "2023-03",
+      "split": "development",
+      "run_id": "study_2023-03_aea33dd9",
+      "predictions": "months/2023-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "4ab7786a3f61ffb1261551262fd5f31a7436de0049e6da5653f623c1b9e680eb"
+    },
+    {
+      "month": "2023-04",
+      "split": "development",
+      "run_id": "study_2023-04_d5ae502a",
+      "predictions": "months/2023-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "42ab8a4896b7e1b6bec03578848b89e02e9b737faa8e02c9918df99f751b3434"
+    },
+    {
+      "month": "2023-05",
+      "split": "development",
+      "run_id": "study_2023-05_41f16443",
+      "predictions": "months/2023-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "10b205f9905c5e830a00b816a15fe4a567464eb0d189915f5ddad076b3bbcdfe"
+    },
+    {
+      "month": "2023-06",
+      "split": "development",
+      "run_id": "study_2023-06_7bd7e238",
+      "predictions": "months/2023-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "95f4718b4f4fd962a043d0ce348815d784a7e41401fdaa155fe4227aef61eb4a"
+    },
+    {
+      "month": "2023-07",
+      "split": "development",
+      "run_id": "study_2023-07_76512824",
+      "predictions": "months/2023-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "5eb7715069873e86ad27b19717cd7b4dc0bd4a9237f69692cee7d65bf25889bf"
+    },
+    {
+      "month": "2023-08",
+      "split": "development",
+      "run_id": "study_2023-08_7162d459",
+      "predictions": "months/2023-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "0e70f874ff15104cb3f921a70b1bfcc941489768383ff4fa1fb67621cbe61313"
+    },
+    {
+      "month": "2023-09",
+      "split": "development",
+      "run_id": "study_2023-09_2e203e6d",
+      "predictions": "months/2023-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "c7e424c393f4bedf6be945d11af926cbe8ec9de84870434b1418e3ee6ece23e7"
+    },
+    {
+      "month": "2023-10",
+      "split": "development",
+      "run_id": "study_2023-10_1642f303",
+      "predictions": "months/2023-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "25bdf7edb5e281e9b63f90308a26953a678ae553d1d16f9d753d09508ea356f5"
+    },
+    {
+      "month": "2023-11",
+      "split": "development",
+      "run_id": "study_2023-11_0197112b",
+      "predictions": "months/2023-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "2f706a9b1a5d9550b49c44cbfaefd64a1c4e4347970114f0d62187bf2dfba177"
+    },
+    {
+      "month": "2023-12",
+      "split": "development",
+      "run_id": "study_2023-12_46a3f9c0",
+      "predictions": "months/2023-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "8cf9faf35cc78faf646bad117b3b8bd72405b7c7f6c72075842387a584d1eb79"
+    },
+    {
+      "month": "2024-01",
+      "split": "validation",
+      "run_id": "study_2024-01_70783eea",
+      "predictions": "months/2024-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "be675e14a67f3e9b145906688804604221595981edf8f17a4d46ffbc5432a6db"
+    },
+    {
+      "month": "2024-02",
+      "split": "validation",
+      "run_id": "study_2024-02_82c2f0e8",
+      "predictions": "months/2024-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "fceaad555bff52c317bbc18ee69630d75a179f651d3fe40599f365feca076294"
+    },
+    {
+      "month": "2024-03",
+      "split": "validation",
+      "run_id": "study_2024-03_74a9b8d6",
+      "predictions": "months/2024-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "710c87c83aa8c06c6c5a41253805eb25c97c640b271edaad45f1038417de47da"
+    },
+    {
+      "month": "2024-04",
+      "split": "validation",
+      "run_id": "study_2024-04_b587c669",
+      "predictions": "months/2024-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "58abaf5cc238ab150325f47d1e57f9df35aa8fccd138a24c16f468118e91d282"
+    },
+    {
+      "month": "2024-05",
+      "split": "validation",
+      "run_id": "study_2024-05_14391aa3",
+      "predictions": "months/2024-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "725c13cc4c07f9f547d00cfbcb43403cb180e72f54d2d7d9d186a5c4f13560f6"
+    },
+    {
+      "month": "2024-06",
+      "split": "validation",
+      "run_id": "study_2024-06_f72b838b",
+      "predictions": "months/2024-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "fa84a7b96c09da6953f6646627bbbadd468fe0553103afc851e092da16ff4d74"
+    },
+    {
+      "month": "2024-07",
+      "split": "validation",
+      "run_id": "study_2024-07_3f5ad608",
+      "predictions": "months/2024-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "74c3fabbc666644f1961033f2fbb3afd98f11f847587e954e529c07ac49f4a11"
+    },
+    {
+      "month": "2024-08",
+      "split": "validation",
+      "run_id": "study_2024-08_352aee6b",
+      "predictions": "months/2024-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "3d52a17064090c90474dfd9369e7e51424220070f216e92309ccae139a77884c"
+    },
+    {
+      "month": "2024-09",
+      "split": "validation",
+      "run_id": "study_2024-09_1ff08cb7",
+      "predictions": "months/2024-09/heldout_predictions.parquet",
+      "monthly_run_sha256": "078ea86505ecfba2ff12d9b22f9485eaecea1296f10c13025d25970a3613e2cf"
+    },
+    {
+      "month": "2024-10",
+      "split": "validation",
+      "run_id": "study_2024-10_49e11f26",
+      "predictions": "months/2024-10/heldout_predictions.parquet",
+      "monthly_run_sha256": "0f425f05b949a9d8d74c5e2884c392835efd15b1e1946aa60ad4bd634190635f"
+    },
+    {
+      "month": "2024-11",
+      "split": "validation",
+      "run_id": "study_2024-11_ae03a79e",
+      "predictions": "months/2024-11/heldout_predictions.parquet",
+      "monthly_run_sha256": "58b6ec312d80e5511d70d3e97c1c4cc4a5a929be2bd85e4fd8a8f7bf83a58439"
+    },
+    {
+      "month": "2024-12",
+      "split": "validation",
+      "run_id": "study_2024-12_377b3908",
+      "predictions": "months/2024-12/heldout_predictions.parquet",
+      "monthly_run_sha256": "897a01786e81d693e6a983e2ea933b1b9f2af785f2cd199b17742283886208f6"
+    },
+    {
+      "month": "2025-01",
+      "split": "evaluation",
+      "run_id": "study_2025-01_f5e9acc4",
+      "predictions": "months/2025-01/heldout_predictions.parquet",
+      "monthly_run_sha256": "b08b190c6283cab50b02689bf2296263c826c54792339b21de006f66bde36564"
+    },
+    {
+      "month": "2025-02",
+      "split": "evaluation",
+      "run_id": "study_2025-02_dd5426bc",
+      "predictions": "months/2025-02/heldout_predictions.parquet",
+      "monthly_run_sha256": "9f6c2b941f831c02e3f2cade058b056425fa83cf357d86d8888b01dcb555286b"
+    },
+    {
+      "month": "2025-03",
+      "split": "evaluation",
+      "run_id": "study_2025-03_8b51ed72",
+      "predictions": "months/2025-03/heldout_predictions.parquet",
+      "monthly_run_sha256": "e777b5427c6860a558e45536a349071d2dd0ab5460720847fe12b61b4ccf6e6b"
+    },
+    {
+      "month": "2025-04",
+      "split": "evaluation",
+      "run_id": "study_2025-04_b092802b",
+      "predictions": "months/2025-04/heldout_predictions.parquet",
+      "monthly_run_sha256": "81a44eede59a702f8e44e5d2f450ea10a920ef10e6b7a7a98b59bacd328c3da5"
+    },
+    {
+      "month": "2025-05",
+      "split": "evaluation",
+      "run_id": "study_2025-05_8f80ab8e",
+      "predictions": "months/2025-05/heldout_predictions.parquet",
+      "monthly_run_sha256": "8a45bae499049fce2994449077f14954de26c526da0f13d0cbdfea7db72ece85"
+    },
+    {
+      "month": "2025-06",
+      "split": "evaluation",
+      "run_id": "study_2025-06_bae958bc",
+      "predictions": "months/2025-06/heldout_predictions.parquet",
+      "monthly_run_sha256": "8808f65a849c29d8582b4bb2e8f61eb7e2a78c0770b1ce317a62e29c315b1c03"
+    },
+    {
+      "month": "2025-07",
+      "split": "evaluation",
+      "run_id": "study_2025-07_f547f309",
+      "predictions": "months/2025-07/heldout_predictions.parquet",
+      "monthly_run_sha256": "4237164697829b8a7cad9c2560056d231931be4e872f845e85cd687da1cd0af2"
+    },
+    {
+      "month": "2025-08",
+      "split": "evaluation",
+      "run_id": "study_2025-08_e1c15acb",
+      "predictions": "months/2025-08/heldout_predictions.parquet",
+      "monthly_run_sha256": "0159dbc842b79d7fdb160e2930fec142dce0a9a9d9e4203491e8c09f9f6a1ede"
+    }
+  ]
+}

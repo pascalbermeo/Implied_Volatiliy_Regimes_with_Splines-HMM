@@ -1,0 +1,24 @@
+{
+  "run_id": "pilot_2022-09_4e61db90",
+  "month": "2022-09",
+  "n_dates": 21,
+  "n_eligible": 138863,
+  "feature_status_counts": {
+    "ok": 21
+  },
+  "score_status_counts": {
+    "ok": 21
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option fit; development pilot, not a forecasting or final evaluation result",
+  "n_heldout": 26144,
+  "pooled_rmse": 0.006831632480501498,
+  "pooled_mae": 0.00420843099917056,
+  "mean_daily_rmse": 0.00677937556516265,
+  "mean_daily_mae": 0.004221701712587585,
+  "constant_baseline_pooled_rmse": 0.06039841691010274,
+  "constant_baseline_pooled_mae": 0.04517948970925067,
+  "n_locally_supported": 25790,
+  "supported_pooled_rmse": 0.006667674085812934,
+  "n_nonpositive_predictions": 0
+}

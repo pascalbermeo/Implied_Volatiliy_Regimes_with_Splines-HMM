@@ -1,0 +1,24 @@
+{
+  "run_id": "pilot_2019-12_1b5c2369",
+  "month": "2019-12",
+  "n_dates": 21,
+  "n_eligible": 112659,
+  "feature_status_counts": {
+    "ok": 21
+  },
+  "score_status_counts": {
+    "ok": 21
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option fit; development pilot, not a forecasting or final evaluation result",
+  "n_heldout": 21273,
+  "pooled_rmse": 0.009094657359130311,
+  "pooled_mae": 0.005924904897176058,
+  "mean_daily_rmse": 0.008791386523671358,
+  "mean_daily_mae": 0.005925544472930775,
+  "constant_baseline_pooled_rmse": 0.08366831619446916,
+  "constant_baseline_pooled_mae": 0.06561756386764334,
+  "n_locally_supported": 20995,
+  "supported_pooled_rmse": 0.008964996920830484,
+  "n_nonpositive_predictions": 0
+}

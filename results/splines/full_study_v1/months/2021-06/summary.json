@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2021-06_6b2e854f",
+  "month": "2021-06",
+  "n_dates": 22,
+  "n_eligible": 123623,
+  "feature_status_counts": {
+    "ok": 22
+  },
+  "score_status_counts": {
+    "ok": 22
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; development; fixed frozen model",
+  "n_heldout": 23287,
+  "pooled_rmse": 0.0037596790643112782,
+  "pooled_mae": 0.0025235555744414,
+  "mean_daily_rmse": 0.003730962787111693,
+  "mean_daily_mae": 0.0025092997601048796,
+  "constant_baseline_pooled_rmse": 0.09753634007624822,
+  "constant_baseline_pooled_mae": 0.0777889094854706,
+  "n_locally_supported": 22972,
+  "supported_pooled_rmse": 0.0037006554499191178,
+  "n_nonpositive_predictions": 0
+}

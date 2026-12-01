@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2020-12_bc5e9982",
+  "month": "2020-12",
+  "n_dates": 22,
+  "n_eligible": 118610,
+  "feature_status_counts": {
+    "ok": 22
+  },
+  "score_status_counts": {
+    "ok": 22
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; development; fixed frozen model",
+  "n_heldout": 22505,
+  "pooled_rmse": 0.004225183524316305,
+  "pooled_mae": 0.0026971352021623878,
+  "mean_daily_rmse": 0.004185901903539186,
+  "mean_daily_mae": 0.002695364580723162,
+  "constant_baseline_pooled_rmse": 0.09442850245751706,
+  "constant_baseline_pooled_mae": 0.07427716447198299,
+  "n_locally_supported": 22219,
+  "supported_pooled_rmse": 0.004184308240012414,
+  "n_nonpositive_predictions": 0
+}

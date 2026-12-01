@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2023-04_d5ae502a",
+  "month": "2023-04",
+  "n_dates": 19,
+  "n_eligible": 117714,
+  "feature_status_counts": {
+    "ok": 19
+  },
+  "score_status_counts": {
+    "ok": 19
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; development; fixed frozen model",
+  "n_heldout": 22117,
+  "pooled_rmse": 0.0032829653405312066,
+  "pooled_mae": 0.00226614142061066,
+  "mean_daily_rmse": 0.0032682278410621295,
+  "mean_daily_mae": 0.0022653825253259163,
+  "constant_baseline_pooled_rmse": 0.07263778765336694,
+  "constant_baseline_pooled_mae": 0.05589821818748793,
+  "n_locally_supported": 21796,
+  "supported_pooled_rmse": 0.0032227005918492916,
+  "n_nonpositive_predictions": 0
+}

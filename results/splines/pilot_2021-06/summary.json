@@ -1,0 +1,24 @@
+{
+  "run_id": "pilot_2021-06_ed19d7be",
+  "month": "2021-06",
+  "n_dates": 22,
+  "n_eligible": 123623,
+  "feature_status_counts": {
+    "ok": 22
+  },
+  "score_status_counts": {
+    "ok": 22
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option fit; development pilot, not a forecasting or final evaluation result",
+  "n_heldout": 23287,
+  "pooled_rmse": 0.008284830701044368,
+  "pooled_mae": 0.005195081478673912,
+  "mean_daily_rmse": 0.00821353006877157,
+  "mean_daily_mae": 0.005194645149774145,
+  "constant_baseline_pooled_rmse": 0.09753634007624822,
+  "constant_baseline_pooled_mae": 0.0777889094854706,
+  "n_locally_supported": 22972,
+  "supported_pooled_rmse": 0.008073859520767793,
+  "n_nonpositive_predictions": 0
+}

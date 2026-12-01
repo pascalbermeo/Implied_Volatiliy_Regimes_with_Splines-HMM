@@ -1,0 +1,13 @@
+{
+  "baseline_numerical_pass": true,
+  "baseline_feature_pass": true,
+  "selected_numerical_pass": true,
+  "selected_feature_pass": true,
+  "selected_error_ratios": {
+    "mean_daily_rmse": 0.4055805440879064,
+    "mean_daily_mae": 0.44224969117252183,
+    "short_rmse": 0.40378250276966626
+  },
+  "selected_pass": true,
+  "baseline_pass": true
+}

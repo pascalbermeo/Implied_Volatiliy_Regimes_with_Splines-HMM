@@ -1,0 +1,24 @@
+{
+  "months": [
+    {
+      "month": "2023-01",
+      "n_heldout": 23163
+    },
+    {
+      "month": "2023-04",
+      "n_heldout": 22117
+    },
+    {
+      "month": "2023-07",
+      "n_heldout": 24457
+    },
+    {
+      "month": "2023-10",
+      "n_heldout": 27814
+    }
+  ],
+  "roles": {
+    "baseline": "uniform7_x1e-04_t1e-04",
+    "selected": "short9_x1e-06_t1e-06"
+  }
+}

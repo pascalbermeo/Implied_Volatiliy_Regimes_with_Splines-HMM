@@ -1,0 +1,56 @@
+{
+  "months": [
+    {
+      "month": "2024-01",
+      "n_heldout": 28024
+    },
+    {
+      "month": "2024-02",
+      "n_heldout": 27470
+    },
+    {
+      "month": "2024-03",
+      "n_heldout": 27946
+    },
+    {
+      "month": "2024-04",
+      "n_heldout": 32195
+    },
+    {
+      "month": "2024-05",
+      "n_heldout": 32271
+    },
+    {
+      "month": "2024-06",
+      "n_heldout": 28544
+    },
+    {
+      "month": "2024-07",
+      "n_heldout": 31750
+    },
+    {
+      "month": "2024-08",
+      "n_heldout": 35327
+    },
+    {
+      "month": "2024-09",
+      "n_heldout": 30810
+    },
+    {
+      "month": "2024-10",
+      "n_heldout": 34777
+    },
+    {
+      "month": "2024-11",
+      "n_heldout": 31683
+    },
+    {
+      "month": "2024-12",
+      "n_heldout": 32683
+    }
+  ],
+  "roles": {
+    "baseline": "uniform7_x1e-04_t1e-04",
+    "selected": "short9_x1e-06_t1e-06"
+  }
+}

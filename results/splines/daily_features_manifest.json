@@ -1,0 +1,10 @@
+{
+  "study_run_id": "full_study_73624934ffb6",
+  "study_directory": "/home/thomas/compstats/Implied_Volatiliy_Regimes_with_Splines-HMM/results/splines/full_study_v1",
+  "study_run_sha256": "5afb731f3e5b6f652092d5037386d95fd64937ad4880c272b69c30be47e12de6",
+  "frozen_spec_sha256": "828f9b9059bea1ffd0a9ae47a953847959fe2b3e18123eb8af51cd6cdf92029e",
+  "artifacts": {
+    "daily_features.parquet": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "fit_diagnostics.csv": "c359eb956d884200fb80b05796fc47d43c7c78c0ae0f2ca55720a9822b4d5b39"
+  }
+}

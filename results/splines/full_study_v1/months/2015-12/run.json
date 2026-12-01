@@ -1,0 +1,110 @@
+{
+  "run_id": "study_2015-12_e6618d66",
+  "status": "complete",
+  "scope": "frozen_full_study_month",
+  "month": "2015-12",
+  "created_at_utc": "2026-11-30T23:48:34.342050+00:00",
+  "config": {
+    "degree": 3,
+    "n_basis_x": 9,
+    "n_basis_t": 9,
+    "x_min": -0.3,
+    "x_max": 0.3,
+    "t_min": 0.019178082191780823,
+    "t_max": 1.0,
+    "penalty_x": 1e-06,
+    "penalty_t": 1e-06,
+    "ridge": 1e-10,
+    "interior_knots_t": [
+      0.038356164383561646,
+      0.0821917808219178,
+      0.1643835616438356,
+      0.2465753424657534,
+      0.4931506849315068
+    ]
+  },
+  "basis": {
+    "knots_x": [
+      -0.3,
+      -0.3,
+      -0.3,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.09999999999999998,
+      0.19999999999999996,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "knots_t": [
+      0.019178082191780823,
+      0.019178082191780823,
+      0.019178082191780823,
+      0.019178082191780823,
+      0.038356164383561646,
+      0.0821917808219178,
+      0.1643835616438356,
+      0.2465753424657534,
+      0.4931506849315068,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "coefficient_order": "C order: x-major, maturity-minor"
+  },
+  "feature_anchors": {
+    "downside_30d": [
+      -0.05,
+      0.0821917808219178
+    ],
+    "atm_30d": [
+      0.0,
+      0.0821917808219178
+    ],
+    "upside_30d": [
+      0.05,
+      0.0821917808219178
+    ],
+    "atm_90d": [
+      0.0,
+      0.2465753424657534
+    ]
+  },
+  "feature_definition_version": "finite_differences_30d_90d_h0.05_v1",
+  "model_roles": {
+    "score": "excludes heldout observations",
+    "features": "refit on all fitting-eligible observations of the same date"
+  },
+  "penalty_selection": "frozen after development selection and 2024 validation; no retuning",
+  "frozen_candidate_id": "short9_x1e-06_t1e-06",
+  "holdout_fraction_target": 0.2,
+  "seed": 6416,
+  "holdout_method": "coordinate groups, stratified by exact maturity and fixed moneyness bins; at least one training group per stratum",
+  "input_files": {
+    "2015-12.parquet": "42b413a20c18c668f1021cd651bfb375faf776d29836843719d5445a05078d6c",
+    "daily_summary.csv": "6790bc5dd2ba2d1263dfdc6fbe8175056faef050d8990c742528b11dcf27bc83"
+  },
+  "source_files": {
+    "fit_surfaces.py": "b9e85351a6238b4efb5bba78e6c8838631cfe864c816dffeaa049c7cc0964dff",
+    "extract_features.py": "7fe6e7843929ce6188dff49be5d4953d83dae383a47bbe07df09dc34a632f61d",
+    "run_splines.py": "46a7a07154c3c0ed7e77e0daa2819a3ca090a2edcbc84d5ca578338599722cd2"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "scipy": "1.16.3"
+  },
+  "artifacts": {
+    "daily_features.parquet": "88a148e66709e3db29080c2882e7f03a709ec29d4a9ff877d9dd94de8a7d4b54",
+    "fit_diagnostics.csv": "463d7d04f59e58acbdfa4d43ef5b340386ee3c8bada41cfb51da51b9c307be20",
+    "heldout_predictions.parquet": "c561affe79d181ded5207711956669d975a3a872f3cdf9f39c8fa83cdab92f83",
+    "surface_fits.npz": "629d736de462e14b66ab8edfb0e002e6b0bf125e79fc4e842f5323c9d2820171",
+    "summary.json": "28b2251a4f5d8cf8d5eb01ad62bc47342d0b032e3e6a08993cad36ee17a818f3"
+  }
+}

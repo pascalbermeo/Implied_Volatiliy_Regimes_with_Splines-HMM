@@ -1,0 +1,136 @@
+{
+  "status": "frozen_after_validation",
+  "schema_version": 1,
+  "candidate_id": "short9_x1e-06_t1e-06",
+  "development_selected_id": "short9_x1e-06_t1e-06",
+  "decision": "Development-selected candidate passed both independent-date confirmation and 2024 validation acceptance screens.",
+  "frozen_at_utc": "2026-11-30T23:01:50.931313+00:00",
+  "config": {
+    "degree": 3,
+    "n_basis_x": 9,
+    "n_basis_t": 9,
+    "x_min": -0.3,
+    "x_max": 0.3,
+    "t_min": 0.019178082191780823,
+    "t_max": 1.0,
+    "penalty_x": 1e-06,
+    "penalty_t": 1e-06,
+    "ridge": 1e-10,
+    "interior_knots_t": [
+      0.038356164383561646,
+      0.0821917808219178,
+      0.1643835616438356,
+      0.2465753424657534,
+      0.4931506849315068
+    ]
+  },
+  "knots_x": [
+    -0.3,
+    -0.3,
+    -0.3,
+    -0.3,
+    -0.2,
+    -0.1,
+    0.0,
+    0.09999999999999998,
+    0.19999999999999996,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "knots_t": [
+    0.019178082191780823,
+    0.019178082191780823,
+    0.019178082191780823,
+    0.019178082191780823,
+    0.038356164383561646,
+    0.0821917808219178,
+    0.1643835616438356,
+    0.2465753424657534,
+    0.4931506849315068,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "coefficient_order": "C order: x-major, maturity-minor",
+  "coordinate_units": {
+    "x": "ln(strike / forward_price)",
+    "t": "effective days / 365",
+    "response": "decimal annualized vendor IV"
+  },
+  "objective": "mean squared IV error + penalty_x ||D2x C||_F^2 + penalty_t ||C D2t.T||_F^2 + ridge ||C||_F^2",
+  "feature_definition_version": "finite_differences_30d_90d_h0.05_v1",
+  "feature_anchors": {
+    "downside_30d": [
+      -0.05,
+      0.0821917808219178
+    ],
+    "atm_30d": [
+      0.0,
+      0.0821917808219178
+    ],
+    "upside_30d": [
+      0.05,
+      0.0821917808219178
+    ],
+    "atm_90d": [
+      0.0,
+      0.2465753424657534
+    ]
+  },
+  "features": {
+    "atm_level": "f(0,30/365); decimal IV",
+    "downside_skew": "[f(-0.05,30/365)-f(0,30/365)]/0.05; IV per log-moneyness",
+    "curvature": "[f(-0.05,30/365)-2f(0,30/365)+f(0.05,30/365)]/0.05^2; IV per log-moneyness squared",
+    "term_structure": "[f(0,90/365)-f(0,30/365)]/(60/365); IV per maturity year"
+  },
+  "input_policy": "Use fit_eligible unchanged; equal observation weights; no extra quote filters or clipping.",
+  "support_policy": "Every anchor requires moneyness support at both bracketing observed maturity levels; exact maturity uses its own range. If any anchor is unsupported or IV is nonpositive/nonfinite, retain the date with all four features missing and explicit status.",
+  "fit_roles": {
+    "score": "exclude grouped heldout coordinates",
+    "features": "all-eligible same-date refit with these fixed settings"
+  },
+  "holdout_seed": 6416,
+  "holdout_fraction": 0.2,
+  "validation_period": "2024-01 through 2024-12",
+  "evaluation_period": "2025-01 through 2025-08 remains untouched",
+  "acceptance": {
+    "confirmation": {
+      "baseline_numerical_pass": true,
+      "baseline_feature_pass": true,
+      "selected_numerical_pass": true,
+      "selected_feature_pass": true,
+      "selected_error_ratios": {
+        "mean_daily_rmse": 0.3799519645869059,
+        "mean_daily_mae": 0.42871842710484265,
+        "short_rmse": 0.3726571615294119
+      },
+      "selected_pass": true,
+      "baseline_pass": true
+    },
+    "validation": {
+      "baseline_numerical_pass": true,
+      "baseline_feature_pass": true,
+      "selected_numerical_pass": true,
+      "selected_feature_pass": true,
+      "selected_error_ratios": {
+        "mean_daily_rmse": 0.4055805440879064,
+        "mean_daily_mae": 0.44224969117252183,
+        "short_rmse": 0.40378250276966626
+      },
+      "selected_pass": true,
+      "baseline_pass": true
+    }
+  },
+  "plan_sha256": "7280fe256e0abd6b96f0e81e5f31d3ce16a44394dae40d121a4c8fcd9fb603c7",
+  "development_selection_sha256": "2d029fa65398ef65493d550bba3f7e3e54071cac58fae4f0939bba0bde016ff8",
+  "limitations": [
+    "Finite predeclared grid, not a global optimum.",
+    "Same-date surface reconstruction, not forecasting.",
+    "No static-arbitrage constraints.",
+    "Engineering stability screens do not establish true feature accuracy.",
+    "The partial comparison tables are not the full-study HMM handoff."
+  ]
+}

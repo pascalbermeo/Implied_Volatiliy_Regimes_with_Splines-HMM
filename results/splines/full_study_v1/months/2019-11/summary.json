@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2019-11_1eb656ff",
+  "month": "2019-11",
+  "n_dates": 20,
+  "n_eligible": 101867,
+  "feature_status_counts": {
+    "ok": 20
+  },
+  "score_status_counts": {
+    "ok": 20
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; development; fixed frozen model",
+  "n_heldout": 19145,
+  "pooled_rmse": 0.003655186747477387,
+  "pooled_mae": 0.00251372725789916,
+  "mean_daily_rmse": 0.0036146220846813514,
+  "mean_daily_mae": 0.0025045538735771916,
+  "constant_baseline_pooled_rmse": 0.06792011509281097,
+  "constant_baseline_pooled_mae": 0.05710029501167535,
+  "n_locally_supported": 18829,
+  "supported_pooled_rmse": 0.0035415185320772278,
+  "n_nonpositive_predictions": 0
+}

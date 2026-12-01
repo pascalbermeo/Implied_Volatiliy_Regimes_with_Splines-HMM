@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2016-11_c4d272b3",
+  "month": "2016-11",
+  "n_dates": 21,
+  "n_eligible": 48145,
+  "feature_status_counts": {
+    "ok": 21
+  },
+  "score_status_counts": {
+    "ok": 21
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; development; fixed frozen model",
+  "n_heldout": 8956,
+  "pooled_rmse": 0.00475857402569982,
+  "pooled_mae": 0.003267069860742108,
+  "mean_daily_rmse": 0.004726888218707723,
+  "mean_daily_mae": 0.003265541478839445,
+  "constant_baseline_pooled_rmse": 0.08411201860937383,
+  "constant_baseline_pooled_mae": 0.068131736994826,
+  "n_locally_supported": 8753,
+  "supported_pooled_rmse": 0.004499937390848738,
+  "n_nonpositive_predictions": 0
+}
