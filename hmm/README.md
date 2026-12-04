@@ -74,6 +74,41 @@ The calmest regimes have upward-sloping term structure and strong smile
 curvature; the stressed regime has an inverted term structure. These are
 retrospective (Viterbi) associations, not real-time signals or causal claims.
 
+## hmm_v2: candidate range extended to K = 8
+
+`run_hmm.py --states 1 2 3 4 5 6 7 8 --output-dir results/hmm/hmm_v2`; all
+other settings unchanged, so K ≤ 5 rows reproduce hmm_v1 exactly.
+
+| K | Val ll/date (full) | Val ll/date (diag) | BIC (full) | BIC (diag) |
+|---:|---:|---:|---:|---:|
+| 1 | −3.888 | −4.718 | 19,539 | 23,854 |
+| 2 | −3.658 | −4.384 | 14,698 | 17,757 |
+| 3 | −3.651 | −4.380 | 12,769 | 15,403 |
+| 4 | −3.681 | −3.886 | 11,026 | 13,959 |
+| 5 | −3.307 | −3.678 | 10,140 | 12,742 |
+| 6 | −3.476 | **−3.175** | 9,763 | 11,536 |
+| 7 | −3.301 | −3.233 | 8,983 | 10,901 |
+| 8 | −3.530 | **−3.067** | 8,077 | 10,335 |
+
+The rule selected **K8_diag, again at the grid edge.** Findings:
+
+- **BIC never turns up** through K = 8 for either covariance type, so BIC
+  does not identify a state count on 2,096 daily observations. Daily features are
+  strongly autocorrelated, so the "n" in BIC overstates the independent information.
+- **Validation likelihood is not monotone** for full covariance (peaks at K5/K7)
+  and keeps improving for diagonal. With only 252 validation dates, differences
+  of ~0.1–0.2 per date are within the noise from EM local optima (seed spreads
+  of 50–600 log-likelihood units in `candidates.csv`).
+- Large-K models split the same volatility ladder more finely
+  (ATM 8.5% → 40%) and shorten expected durations to 11–31 days; K8_diag's top
+  state (2.6% of dates, ATM 40%, curvature −3.2, term slope −0.33) is essentially
+  the March 2020 crash.
+
+So the likelihood criteria alone do not pin down K. Recommendation for team discussion: report
+K = 2–3 as the parsimonious, interpretable regime model and K ≥ 5 as evidence
+that the surface's level is better described as a continuum than a few discrete
+states, rather than continuing to enlarge the grid.
+
 ## Open decisions for the team
 
 - Candidate range (extend to K = 6–8?) and whether to prefer a smaller K for interpretability.
