@@ -26,7 +26,7 @@ runner remain to implement.
 |---|---|---|
 | 1. Data preparation | [data/preprocessing/](data/preprocessing/README.md) | Implemented and verified. |
 | 2. Spline surfaces and features | [splines/](splines/README.md) | Frozen model applied to all study dates; complete feature handoff saved. |
-| 3. HMM regime modeling | [hmm/](hmm/README.md) | Placeholders; modeling choices to discuss. |
+| 3. HMM regime modeling | [hmm/](hmm/README.md) | First implementation (hmm_v1) with dated regime outputs; settings under review. |
 | 4. Evaluation and interpretation | [evaluation/](evaluation/README.md) | Placeholders; evaluation details to discuss. |
 
 ```mermaid
