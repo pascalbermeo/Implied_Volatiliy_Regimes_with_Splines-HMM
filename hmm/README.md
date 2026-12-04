@@ -1,6 +1,7 @@
 # HMM regime modeling
 
-**Status: first implementation (`hmm_v1`) complete; settings open for team review.**
+**Status: K = 3 (full covariance) proposed. The [draft specification](../results/hmm/frozen_spec_draft.json)
+and the [2025 evaluation protocol](../docs/evaluation_protocol.md) await team approval.**
 Input is the frozen spline handoff `results/splines/daily_features.parquet`
 (2,514 dates, four features). Nothing here refits spline surfaces.
 
@@ -10,6 +11,8 @@ Input is the frozen spline handoff `results/splines/daily_features.parquet`
 | `fit_hmm.py` | Load features, learn transformations on development only, fit candidates, score them on 2024, save/load parameters. |
 | `infer_regimes.py` | Dated filtered/smoothed/Viterbi outputs, per-date predictive log-likelihood, regime profiles. |
 | `run_hmm.py` | Coordinate the stage and write `results/hmm/<run>/`. |
+| `check_state_counts.py` | Development-only checks for the number of states: BIC/ICL, forecast pseudo-residuals, seed stability, state profiles and nesting. |
+| `freeze_model.py` | Copy the chosen candidate's parameters, provenance, state names and selection evidence into a specification JSON (draft or frozen). Never overwrites. |
 
 ```bash
 .venv/bin/python hmm/run_hmm.py --output-dir results/hmm/hmm_v1
@@ -109,8 +112,49 @@ K = 2–3 as the parsimonious, interpretable regime model and K ≥ 5 as evidenc
 that the surface's level is better described as a continuum than a few discrete
 states, rather than continuing to enlarge the grid.
 
+## Number-of-states checks (development only)
+
+[`results/hmm/k_checks_v1/`](../results/hmm/k_checks_v1/README.md) applies the
+pragmatic procedure of Pohle et al. (2017) to full-covariance K = 1–5, using
+development dates only. BIC and ICL keep falling through K = 5. Pseudo-residual
+marginals are close to normal from K = 3, apart from the term-slope lower tail
+that only K = 5's crisis state absorbs. Lag-1 autocorrelation stays at
+0.80–0.93 for every K, so extra states mostly absorb within-regime persistence.
+EM stability drops with K: 100% of 50 restarts reach the best optimum at K = 2,
+38% at K = 3, 18% at K = 4 and 4% at K = 5. The saved K5_full is not the best of
+50 restarts. K = 3 gives well-separated, persistent states: calm; elevated with a
+flat smile; stressed with steep skew.
+
 ## Open decisions for the team
 
-- Candidate range (extend to K = 6–8?) and whether to prefer a smaller K for interpretability.
-- Log ATM transform (`--no-log-atm` runs the alternative).
-- Whether to refit on development + validation before the 2025 evaluation (currently no refit).
+- **State count: proposed K3_full** (states: calm / elevated_flat_smile /
+  stressed_steep_skew). It was chosen by the pragmatic procedure using
+  `k_checks_v1`, not by the automatic validation rule, and is recorded in
+  `results/hmm/frozen_spec_draft.json`. Freeze it with
+  `freeze_model.py --status frozen` once the team approves.
+- Log ATM transform: kept (no change proposed).
+- Refit before 2025, sensitivity models, baselines and the inference method for
+  each analysis: decisions D1–D6 in [docs/evaluation_protocol.md](../docs/evaluation_protocol.md).
+
+## References
+
+- Pohle, J., Langrock, R., van Beest, F. M., & Schmidt, N. M. (2017).
+  Selecting the number of states in hidden Markov models: Pragmatic solutions
+  illustrated using animal movement. *Journal of Agricultural, Biological and
+  Environmental Statistics*, 22(3), 270–293.
+  [doi:10.1007/s13253-017-0283-8](https://doi.org/10.1007/s13253-017-0283-8).
+  Preprint: "Selecting the number of states in hidden Markov models — pitfalls,
+  practical challenges and pragmatic solutions",
+  [arXiv:1701.08673](https://arxiv.org/abs/1701.08673).
+  Basis for `check_state_counts.py`. It shows that information criteria tend to
+  select too many states when the model is misspecified, and it proposes a
+  six-step procedure:
+  1. Fix the candidate range in advance.
+  2. Inspect the fitted states.
+  3. Check the models with pseudo-residuals.
+  4. Use the information criteria only as guidance.
+  5. Choose pragmatically.
+  6. Report several models when none clearly wins.
+
+  The project's reading used the arXiv version (HTML, v2). Check quotations and
+  section numbers against the journal version before citing them.
