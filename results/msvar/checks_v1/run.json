@@ -1,0 +1,5 @@
+{
+  "source_run": "results/msvar/msvar_v1",
+  "data_used": "development split only (2015-09 to 2023-12)",
+  "pseudo_residual": "Phi^-1 of the one-step mixture predictive CDF per feature"
+}

@@ -1,0 +1,7 @@
+candidate_id,parameter_set,n_states,loglik_dev_val,ari_vs_frozen,spectral_radius_A,full_refit_best_init,full_refit_starts_reaching_best,update_converged
+K3_msih,no_refit,3,3938.1744985190257,1.0,0.9912019207551466,,,
+K3_msih,update,3,3947.1993866400576,0.9313871405073338,0.9922649444192415,,,True
+K3_msih,full_refit,3,3947.2116603312306,0.9234816939520144,0.9921913987718698,kmeans++:294,601/601,
+K1_msih,no_refit,1,574.8855372417327,1.0,0.9874392446306662,,,
+K1_msih,update,1,587.4177868206091,1.0,0.9874535227945553,,,True
+K1_msih,full_refit,1,587.41778682061,1.0,0.987453522794553,kmeans++:0,1/1,

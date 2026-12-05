@@ -1,0 +1,668 @@
+{
+  "status": "draft_for_team_review",
+  "schema_version": 1,
+  "model_family": "MSIH-VAR(1): y_t = c_s + A y_{t-1} + e_t, e_t ~ N(0, Sigma_s), shared A",
+  "candidate_id": "K3_msih",
+  "written_utc": "2026-12-05T11:00:43.524317+00:00",
+  "protocol": "docs/evaluation_protocol_msvar.md",
+  "source_run": {
+    "run_dir": "results/msvar/msvar_v1",
+    "run_id": "04472af3689c45019ceebd7ca70ddcf3",
+    "run_json_sha256": "a0c66beb777e081c1df8b844aaa46c4d972e593e04e0f77e19eca4e0d3e28cc8",
+    "models_npz_sha256": "9e93b4183736c34c169b21418bd62fd0c4ba7cbbf54fa39feea17cc55e39bd4f",
+    "candidates_csv_sha256": "80a8260504a5f60c80ef019f179e902dc27c35ee85d9245ce3ebae563a509849"
+  },
+  "input": {
+    "features_path": "results/splines/daily_features.parquet",
+    "features_sha256": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "last_date_loaded": "2024-12-31"
+  },
+  "feature_order": [
+    "atm_level",
+    "downside_skew",
+    "curvature",
+    "term_structure"
+  ],
+  "transform": {
+    "log_atm_level": true,
+    "standardization": {
+      "mean": [
+        -1.929548910240905,
+        0.9308445292325754,
+        7.796453132280401,
+        0.06328314608880022
+      ],
+      "std": [
+        0.3838071554334804,
+        0.1847558462416822,
+        6.5066115057139005,
+        0.10615338825599319
+      ]
+    },
+    "fitted_on": "development"
+  },
+  "likelihood": "conditional on the first observation",
+  "missing_date_rule": "missing date and the following date contribute no emission; no imputation",
+  "model": {
+    "n_states": 3,
+    "n_free_parameters": 66,
+    "state_order": "ascending long-run log-ATM level",
+    "state_names": [
+      "calm",
+      "turbulent",
+      "crisis"
+    ],
+    "parameters_standardized": {
+      "start": [
+        1.100060076159405e-12,
+        0.9999943907940528,
+        5.609204847029053e-06
+      ],
+      "transition": [
+        [
+          0.925015252756344,
+          0.07432982595610431,
+          0.0006549212875517294
+        ],
+        [
+          0.17673773567639225,
+          0.817627900632198,
+          0.005634363691409782
+        ],
+        [
+          4.234572929040905e-14,
+          0.12279257857897719,
+          0.8772074214209805
+        ]
+      ],
+      "intercepts": [
+        [
+          -0.05007316681881335,
+          -0.01723177551505232,
+          0.04430174763057709,
+          0.06806185763402989
+        ],
+        [
+          0.08368883021181595,
+          0.015149520721480028,
+          -0.07919287642064843,
+          -0.11033808785078952
+        ],
+        [
+          0.4876987108409043,
+          0.39699093782447514,
+          -0.32945932244315324,
+          -0.7662270858573192
+        ]
+      ],
+      "ar": [
+        [
+          0.9718056292357211,
+          -0.02771128817117301,
+          0.014011583016374762,
+          0.04969174406761887
+        ],
+        [
+          0.004442390230461596,
+          0.9472117168827248,
+          0.024862755448466712,
+          0.04284980569628325
+        ],
+        [
+          -0.025029569077765528,
+          0.038854946725377544,
+          0.9253762437682318,
+          -0.04042673654247721
+        ],
+        [
+          0.05493506770816828,
+          0.038970325447137646,
+          0.006404746337829251,
+          0.9067757267800408
+        ]
+      ],
+      "covariances": [
+        [
+          [
+            0.01934808623084743,
+            0.005449263136054557,
+            -0.02424642269018482,
+            -0.017568873171514614
+          ],
+          [
+            0.005449263136054558,
+            0.03577811435509515,
+            -0.007709974804052625,
+            -0.004068428433762409
+          ],
+          [
+            -0.02424642269018482,
+            -0.007709974804052625,
+            0.042936380972921025,
+            0.021193296227003142
+          ],
+          [
+            -0.017568873171514614,
+            -0.004068428433762408,
+            0.021193296227003142,
+            0.02114771441403389
+          ]
+        ],
+        [
+          [
+            0.07893217013008798,
+            -0.002920758973022186,
+            -0.0929437886811816,
+            -0.1094504996659425
+          ],
+          [
+            -0.002920758973022187,
+            0.17334409417397142,
+            0.02071488790707772,
+            0.017313575560151184
+          ],
+          [
+            -0.0929437886811816,
+            0.02071488790707772,
+            0.14794194706647715,
+            0.12173765925914687
+          ],
+          [
+            -0.1094504996659425,
+            0.017313575560151184,
+            0.12173765925914687,
+            0.18394552964000738
+          ]
+        ],
+        [
+          [
+            0.29978733628657717,
+            -0.2145226135904611,
+            -0.11752807215693832,
+            -0.896304492080475
+          ],
+          [
+            -0.2145226135904611,
+            4.426457848876162,
+            -0.7473118407162451,
+            1.3607374548917828
+          ],
+          [
+            -0.11752807215693832,
+            -0.7473118407162451,
+            0.7598337520290193,
+            -0.017332237315101286
+          ],
+          [
+            -0.896304492080475,
+            1.3607374548917828,
+            -0.017332237315101185,
+            3.63388285994961
+          ]
+        ]
+      ]
+    },
+    "spectral_radius_A": 0.9912019207551466,
+    "long_run_means_standardized": [
+      [
+        -1.1007247285414823,
+        0.22227771706901375,
+        0.9488190429304719,
+        0.2395583214164963
+      ],
+      [
+        1.9689640815775913,
+        -0.8492191803911173,
+        -1.8885747263006947,
+        -0.5080554771438797
+      ],
+      [
+        7.0796731131954695,
+        4.8827566565213765,
+        -3.0469695002725423,
+        -2.2154875298351002
+      ]
+    ],
+    "regimes": [
+      {
+        "state": 0,
+        "name": "calm",
+        "share_development": 0.709108249880782,
+        "mean_features_development": {
+          "atm_level": 0.1305494311356835,
+          "downside_skew": 0.9268655613696896,
+          "curvature": 9.93018587659352,
+          "term_structure": 0.0958762470146912
+        },
+        "daily_shock_sd": {
+          "atm_level": 0.05338657679320026,
+          "downside_skew": 0.034946759692034424,
+          "curvature": 1.3482412011977347,
+          "term_structure": 0.015437095084808878
+        },
+        "expected_duration_days": 13.336045486031878,
+        "realized_vol_21d": 0.1207261758781765,
+        "sp500_return_annualized_pct": 36.74946527180758
+      },
+      {
+        "state": 1,
+        "name": "turbulent",
+        "share_development": 0.2746781115879828,
+        "mean_features_development": {
+          "atm_level": 0.2091354665354141,
+          "downside_skew": 0.9249046080859252,
+          "curvature": 2.822397701280265,
+          "term_structure": 0.0087263845451325
+        },
+        "daily_shock_sd": {
+          "atm_level": 0.10783012007083437,
+          "downside_skew": 0.07692238029248255,
+          "curvature": 2.5026524484568022,
+          "term_structure": 0.045527990255483104
+        },
+        "expected_duration_days": 5.483294887027831,
+        "realized_vol_21d": 0.217159977390018,
+        "sp500_return_annualized_pct": -41.05499793560817
+      },
+      {
+        "state": 2,
+        "name": "crisis",
+        "share_development": 0.016213638531235,
+        "mean_features_development": {
+          "atm_level": 0.4393498120991314,
+          "downside_skew": 1.2053780829007268,
+          "curvature": -1.1938683322269237,
+          "term_structure": -0.4369713635206484
+        },
+        "daily_shock_sd": {
+          "atm_level": 0.210145313334908,
+          "downside_skew": 0.38871057524240404,
+          "curvature": 5.671711965940792,
+          "term_structure": 0.20235750799651706
+        },
+        "expected_duration_days": 8.143814647205897,
+        "realized_vol_21d": 0.5539482653493751,
+        "sp500_return_annualized_pct": -257.14304257669994
+      }
+    ]
+  },
+  "training": {
+    "split": "development",
+    "train_loglik": 3357.327790931803,
+    "train_loglik_recomputed": 3357.327790931803,
+    "n_emissions": 2094,
+    "best_init": "kmeans++:51",
+    "inits_tried": 601,
+    "inits_reaching_best": 601,
+    "converged": true,
+    "settings": {
+      "split": "development",
+      "state_counts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "init_strategies": [
+        "kmeans++",
+        "segments",
+        "atm_quantile"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ],
+      "max_iter": 500,
+      "tol": 1e-06,
+      "algorithm": "ECM (msvar/estimation.py)"
+    }
+  },
+  "selection": {
+    "rule": "docs/evaluation_protocol_msvar.md section 4 (approved 2026-12-05 before fitting)",
+    "test1_estimable": true,
+    "test2_stable": true,
+    "test2_window_ari": {
+      "2018": 0.5911,
+      "2019": 0.4778,
+      "2020": 0.86,
+      "2021": 0.8844,
+      "2022": 0.914,
+      "2023": 1.0,
+      "2024": 0.9235
+    },
+    "test3_vs_var1": {
+      "mean_difference": 1.3955847842341371,
+      "newey_west_se": 0.1415947434070374,
+      "ratio": 9.856190637122015
+    },
+    "validation_loglik_per_date": 2.304947252330248,
+    "tie_break_vs_smaller_K": {
+      "mean_difference": 0.1560712567902584,
+      "newey_west_se": 0.0393303337993388,
+      "ratio": 3.968215921749484
+    },
+    "outcome_confirmed": "project team, 2026-12-05 (K = 3; calm, turbulent, crisis)",
+    "evidence": [
+      "results/msvar/msvar_v1/README.md",
+      "results/msvar/checks_v1/README.md",
+      "results/msvar/stability_v1/README.md"
+    ],
+    "uses_2025": false
+  },
+  "refit_policy": {
+    "primary": "no refit: these development parameters score 2025; the forward recursion runs from 2015-09",
+    "sensitivity_1": "parameter update: EM warm-started from these parameters on development + validation",
+    "sensitivity_2": "full refit on development + validation with the broad initialization; report ARI with these regimes",
+    "results": "results/msvar/refit_v1/"
+  },
+  "comparison_model": "K1_msih (plain VAR(1)) from the same run, under the same refit policy",
+  "approval": {
+    "approved_by": null,
+    "date_utc": null
+  },
+  "limitations": [
+    "Spectral radius of A is 0.991: near unit root. Long-run levels (I - A)^-1 c_k are not meaningful for short-lived regimes; interpret regimes by shock covariance and episodes.",
+    "Regimes are shock regimes (day-to-day turbulence of the surface), not multi-month level phases; expected durations 13, 5, 8 days.",
+    "Pseudo-residual lag-1 autocorrelation -0.17 to -0.00; small negative values in skew and term slope suggest day-to-day noise in the spline features.",
+    "The crisis regime has few development episodes (1.6% of days), so its parameters are estimated from little data.",
+    "Associations of regimes with returns or realized volatility are descriptive, not causal."
+  ]
+}

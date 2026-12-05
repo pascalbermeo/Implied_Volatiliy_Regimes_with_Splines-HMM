@@ -1,0 +1,5 @@
+candidate_id,inits,distinct_optima,share_reaching_best,loglik_spread,share_reaching_best_kmeans++,share_reaching_best_atm_quantile,share_reaching_best_segments
+K1_msih,1,1,1.0,0.0,1.0,,
+K2_msih,601,1,1.0,4.042482487420784e-06,1.0,1.0,1.0
+K3_msih,601,1,1.0,1.1476050531200599e-05,1.0,1.0,1.0
+K4_msih,601,5,0.36772046589018303,135.4639796913234,0.5133333333333333,1.0,0.22
