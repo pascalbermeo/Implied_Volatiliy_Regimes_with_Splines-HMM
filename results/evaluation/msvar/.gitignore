@@ -1,0 +1,2 @@
+# Dry runs (--target-split validation) are rehearsals, never committed.
+dry_run/

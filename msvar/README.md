@@ -19,6 +19,8 @@ within-regime serial correlation made its regimes unstable (see
 | `run_msvar.py` | Phase 2: fit K = 1–4 on development with the broad search; 2024 scores; rule test 1 |
 | `check_states.py` | Phase 3: criteria, forecast pseudo-residuals, optima, profiles, episodes, nesting |
 | `stability_windows.py` | Phase 4: expanding windows and rule test 2 |
+| `freeze_model.py` | Phase 5: write the draft or frozen specification with provenance and rule evidence |
+| `refit_model.py` | Phase 5: no-refit, warm-start update and full-refit parameter sets on development + 2024 |
 
 **Conventions:**
 - The likelihood is conditional on the first date.
@@ -32,5 +34,9 @@ OPENBLAS_NUM_THREADS=1 python msvar/run_msvar.py --output-dir results/msvar/msva
 python msvar/check_states.py --run-dir results/msvar/msvar_v1 --output-dir results/msvar/checks_v1
 OPENBLAS_NUM_THREADS=1 python msvar/stability_windows.py --run-dir results/msvar/msvar_v1 --output-dir results/msvar/stability_v1
 ```
+
+Phase 5 adds `freeze_model.py` (frozen spec) and `refit_model.py` (refit
+sensitivity sets). The 2025 evaluation code is in
+[`evaluation/msvar/`](../evaluation/msvar/run_evaluation.py).
 
 Results index: [results/msvar/README.md](../results/msvar/README.md).

@@ -27,7 +27,7 @@ runner remain to implement.
 | 1. Data preparation | [data/preprocessing/](data/preprocessing/README.md) | Implemented and verified. |
 | 2. Spline surfaces and features | [splines/](splines/README.md) | Frozen model applied to all study dates; complete feature handoff saved. |
 | 3. HMM regime modeling | [hmm/](hmm/README.md) | Model frozen as K3_full ([frozen spec](results/hmm/frozen_spec.json)); refit and sensitivity runs to implement. |
-| 3b. Regime-switching VAR(1) | [msvar/](msvar/README.md) | Branch `msvar-modeling`; [protocol](docs/evaluation_protocol_msvar.md); **frozen** K = 3 (calm / turbulent / crisis) in [frozen spec](results/msvar/frozen_spec.json); evaluation code next. |
+| 3b. Regime-switching VAR(1) | [msvar/](msvar/README.md) | Branch `msvar-modeling`; [protocol](docs/evaluation_protocol_msvar.md); **frozen** K = 3 (calm / turbulent / crisis) in [frozen spec](results/msvar/frozen_spec.json); evaluation code ready (2024 dry run), 2025 run awaits Phase 7. |
 | 4. Evaluation and interpretation | [evaluation/](evaluation/README.md) | Organized per model (`splines/`, `gaussian_hmm/`, later `msvar/`); [Gaussian HMM protocol](docs/evaluation_protocol.md); code still placeholders. |
 
 ```mermaid

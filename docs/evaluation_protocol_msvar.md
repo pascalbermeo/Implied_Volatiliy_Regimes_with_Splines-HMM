@@ -199,7 +199,15 @@ State names are chosen after the outcome, from the development profiles
   - Frozen spec: `results/msvar/frozen_spec.json`, with parameters identical to the draft.
   - Refit sensitivity sets: rerun with the frozen spec into
     [`results/msvar/refit_v1/`](../results/msvar/refit_v1/README.md). Numbers are identical to the preview.
-  - **Next:** commit the frozen spec with this protocol, then Phase 6 (`evaluation/msvar/`).
+  - Committed with this protocol in `fb955d4` ("modeling and freezing specs", branch `msvar-modeling`).
+- **Phase 6 (2026-12-05).** `evaluation/msvar/` was implemented (`tests/test_evaluation_msvar.py`).
+  - A 2024 dry run (`--target-split validation`, git-ignored under
+    `results/evaluation/msvar/dry_run/`) loads nothing after 2024-12-31. It
+    reproduces the Phase 2 2024 scores (K3 − VAR(1) = +1.396 per date, 9.9 NW SE).
+  - The 2025 run is refused without `--open-holdout` and a clean git tree.
+  - **Next: Phase 7.** Merge with `hmm-modeling` (after its evaluation
+    branch is merged there). With the team's go-ahead, run both 2025
+    evaluations once, then build `evaluation/comparison/`.
 
 ## Amendments
 
