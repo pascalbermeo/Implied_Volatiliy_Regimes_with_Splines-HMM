@@ -12,8 +12,9 @@ record. No model is refitted and no 2025 observation is read.
         --output results/hmm/frozen_spec_draft.json
 
 The default status is `draft_for_team_review`. After the team approves, rerun
-with `--status frozen` and `--output results/hmm/frozen_spec.json`. Existing
-files are never overwritten.
+with `--status frozen`, `--output results/hmm/frozen_spec.json`, the D1
+decision (`--parameters-for-2025`) and `--approved-by`. Existing files are
+never overwritten.
 """
 
 import argparse
@@ -40,6 +41,34 @@ from hmm.fit_hmm import (
 from hmm.gaussian_hmm import log_likelihood, n_free_parameters
 
 LOGLIK_TOLERANCE = 1e-6
+
+# Decision D1 in docs/evaluation_protocol.md: which parameters score 2025.
+PARAMETER_POLICIES = {
+    "pending": {
+        "primary": "PENDING team decision D1 (no refit vs refit on development + validation)",
+    },
+    "refit_dev_val": {
+        "primary": "refit on development + validation (2015-09 to 2024-12)",
+        "sensitivity": "no refit: development-fitted parameters in this specification",
+        "refit_procedure": {
+            "fixed": ["n_states", "covariance_type", "feature_order", "log_atm_level",
+                      "standardization (development mean/sd, unchanged)"],
+            "data": "development + validation dates; 2017-08-17 kept with emission likelihood 1",
+            "initialization": "warm start from these frozen parameters plus 50 k-means++ restarts (seeds 0-49); "
+                              "keep the highest development + validation log-likelihood",
+            "state_matching": "Hungarian matching of refit state means to frozen state means; "
+                              "report the adjusted Rand index between frozen and refit Viterbi paths "
+                              "over development + validation",
+            "comparison_models": "K1, K2 and K5 (from hmm_v3) are refit on the same dates with the same "
+                                 "procedure, warm-starting from their own development fits; VAR(1) is "
+                                 "re-estimated on the same dates",
+        },
+    },
+    "no_refit": {
+        "primary": "no refit: development-fitted parameters in this specification",
+        "sensitivity": "refit on development + validation as described in docs/evaluation_protocol.md section 4",
+    },
+}
 
 
 def relative(path: Path) -> str:
@@ -75,7 +104,7 @@ def restart_evidence(checks_dir: Path, candidate_id: str) -> dict:
     }
 
 
-def build_spec(run_dir, candidate_id, state_names, checks_dir, status):
+def build_spec(run_dir, candidate_id, state_names, checks_dir, status, policy="pending", approved_by=None):
     run_dir = Path(run_dir)
     checks_dir = Path(checks_dir)
     run = json.loads((run_dir / "run.json").read_text())
@@ -175,7 +204,12 @@ def build_spec(run_dir, candidate_id, state_names, checks_dir, status):
         },
         "evaluation_policy": {
             "protocol": "docs/evaluation_protocol.md",
-            "parameters_for_2025": "PENDING team decision D1 (no refit vs refit on development + validation)",
+            "decision_D1": policy,
+            "parameters_for_2025": PARAMETER_POLICIES[policy],
+        },
+        "approval": {
+            "approved_by": approved_by,
+            "date_utc": datetime.now(timezone.utc).date().isoformat() if status == "frozen" else None,
         },
         "limitations": [
             "Within-regime serial correlation is not modelled (pseudo-residual lag-1 ACF 0.85-0.92).",
@@ -196,12 +230,18 @@ def main():
     parser.add_argument("--status", default="draft_for_team_review",
                         choices=["draft_for_team_review", "frozen"])
     parser.add_argument("--output", default=str(ROOT / "results/hmm/frozen_spec_draft.json"))
+    parser.add_argument("--parameters-for-2025", default="pending", choices=sorted(PARAMETER_POLICIES),
+                        help="decision D1 in docs/evaluation_protocol.md")
+    parser.add_argument("--approved-by", default=None)
     args = parser.parse_args()
 
+    if args.status == "frozen" and (args.parameters_for_2025 == "pending" or not args.approved_by):
+        raise ValueError("A frozen specification needs --parameters-for-2025 (D1) and --approved-by.")
     output = Path(args.output)
     if output.exists():
         raise FileExistsError(f"{output} exists; specifications are never overwritten.")
-    spec = build_spec(args.run_dir, args.candidate, args.state_names, args.checks_dir, args.status)
+    spec = build_spec(args.run_dir, args.candidate, args.state_names, args.checks_dir, args.status,
+                      args.parameters_for_2025, args.approved_by)
     output.write_text(json.dumps(spec, indent=2) + "\n")
     print(f"Wrote {output} ({spec['status']}, {spec['candidate_id']})")
 

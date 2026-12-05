@@ -42,6 +42,10 @@ Agree on option-error aggregation, HMM comparison definitions, inference methods
 used for each analysis, and the figures and tables needed for the report. Keep
 final evaluation separate from choices made using validation data.
 
+These choices are fixed in [docs/evaluation_protocol.md](../docs/evaluation_protocol.md),
+approved by the team on 2026-12-05. Implement this stage against it. Open 2025
+rows of the HMM outputs only through the single evaluation run it defines.
+
 ## Planned execution
 
 From the repository root, the intended entry point is:

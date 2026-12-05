@@ -1,7 +1,8 @@
 # HMM regime modeling
 
-**Status: K = 3 (full covariance) proposed. The [draft specification](../results/hmm/frozen_spec_draft.json)
-and the [2025 evaluation protocol](../docs/evaluation_protocol.md) await team approval.**
+**Status: model frozen as K3_full in [results/hmm/frozen_spec.json](../results/hmm/frozen_spec.json),
+team-approved 2026-12-05. The [2025 evaluation protocol](../docs/evaluation_protocol.md) is approved:
+2025 is scored with a development + validation refit, and the no-refit model is the sensitivity analysis.**
 Input is the frozen spline handoff `results/splines/daily_features.parquet`
 (2,514 dates, four features). Nothing here refits spline surfaces.
 
@@ -125,16 +126,20 @@ EM stability drops with K: 100% of 50 restarts reach the best optimum at K = 2,
 50 restarts. K = 3 gives well-separated, persistent states: calm; elevated with a
 flat smile; stressed with steep skew.
 
-## Open decisions for the team
+## Team decisions (2026-12-05)
 
-- **State count: proposed K3_full** (states: calm / elevated_flat_smile /
-  stressed_steep_skew). It was chosen by the pragmatic procedure using
-  `k_checks_v1`, not by the automatic validation rule, and is recorded in
-  `results/hmm/frozen_spec_draft.json`. Freeze it with
-  `freeze_model.py --status frozen` once the team approves.
-- Log ATM transform: kept (no change proposed).
-- Refit before 2025, sensitivity models, baselines and the inference method for
-  each analysis: decisions D1–D6 in [docs/evaluation_protocol.md](../docs/evaluation_protocol.md).
+- **State count: K3_full**, frozen in `results/hmm/frozen_spec.json` (states:
+  calm / elevated_flat_smile / stressed_steep_skew). It was chosen by the
+  pragmatic procedure using `k_checks_v1`, not by the automatic validation rule.
+  `frozen_spec_draft.json` is the historical draft, with identical parameters.
+- Log ATM transform and development standardization: kept.
+- Parameters for 2025 (D1): refit on development + validation with K, covariance
+  and scaler fixed, using a warm start plus 50 restarts and state matching. The
+  no-refit model is the sensitivity analysis.
+- Comparison models, metrics, uncertainty and the inference method for each
+  analysis (D2–D6): see [docs/evaluation_protocol.md](../docs/evaluation_protocol.md).
+- Still to implement: the `hmm_v3` sensitivity run and the
+  development + validation refit (protocol §10, steps 3–4).
 
 ## References
 

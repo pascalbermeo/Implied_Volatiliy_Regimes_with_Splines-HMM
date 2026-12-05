@@ -276,6 +276,12 @@ folders still contain documentation only.
 | Filtered versus retrospective inference, state interpretation, and any refit policy. | HMM and evaluation implementers. |
 | Output filenames/formats, run identifiers, scoring aggregation, and final plots. | Producers and consumers of each output. |
 
+**HMM and evaluation decisions were agreed on 2026-12-05.** The model is frozen
+as K3_full in [results/hmm/frozen_spec.json](../results/hmm/frozen_spec.json).
+The refit policy (development + validation refit is primary), comparison models,
+metrics, uncertainty, inference method per analysis and report outputs are
+fixed in the approved [evaluation_protocol.md](evaluation_protocol.md).
+
 Update this document when an interface decision is agreed, then keep the stage
 READMEs consistent with it. Internal helper functions need not be standardized.
 Changing an output column or its meaning should be discussed with its consumer
