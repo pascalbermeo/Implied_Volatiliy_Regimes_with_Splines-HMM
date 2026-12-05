@@ -209,6 +209,18 @@ State names are chosen after the outcome, from the development profiles
     branch is merged there). With the team's go-ahead, run both 2025
     evaluations once, then build `evaluation/comparison/`.
 
+- **Phase 7 (2026-12-05).** The team's go-ahead was given in chat.
+  - `model-evaluation` (with the Gaussian HMM 2025 run, `28c9b30`) was merged
+    into this branch (`0665e24`).
+  - The MS-VAR 2025 run was produced once, on a clean tree with
+    `--open-holdout`, into [`results/evaluation/msvar/eval_v1/`](../results/evaluation/msvar/eval_v1/README.md).
+  - **Primary result:** MS-VAR K3 (no_refit) minus VAR(1) is +1.676 per date
+    (NW SE 0.552, ratio 3.0, clear difference). The update and full-refit
+    sensitivity sets agree (ratio 2.8).
+  - Secondary comparisons against the Gaussian HMMs are in
+    [`results/evaluation/comparison/eval_v1/`](../results/evaluation/comparison/README.md):
+    +4.0 to +5.6 per date, all clear.
+
 ## Amendments
 
 *None.*

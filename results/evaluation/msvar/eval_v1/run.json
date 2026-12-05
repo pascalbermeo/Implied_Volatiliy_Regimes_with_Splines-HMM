@@ -1,0 +1,56 @@
+{
+  "run_id": "3a07d30a81624929a399e2e238c39a17",
+  "created_utc": "2026-12-05T12:03:29.555046+00:00",
+  "protocol": "docs/evaluation_protocol_msvar.md",
+  "target_split": "evaluation",
+  "period": [
+    "2025-01-02",
+    "2025-08-29"
+  ],
+  "window_last_date": "2025-08-29",
+  "spec": "results/msvar/frozen_spec.json",
+  "spec_sha256": "fd19ee8e8e056968d9e836f21f017a6fb66803fa02f25a8d2199d0e512014457",
+  "refit_dir": "results/msvar/refit_v1",
+  "refit_run_created": "2026-12-05T11:05:51.617525+00:00",
+  "parameter_sets": {
+    "no_refit": "primary",
+    "update": "sensitivity",
+    "full_refit": "sensitivity"
+  },
+  "git": {
+    "commit": "0665e2434099a958a6052a77efa1fd2054a8b43e",
+    "branch": "msvar-modeling",
+    "dirty": false,
+    "uncommitted_paths": []
+  },
+  "code_sha256": {
+    "evaluation/msvar/evaluate_msvar.py": "e08dc4c334f0be008256f5e556692b38e15c0c0ea4ed9f685a71656f5eca766a",
+    "evaluation/msvar/plot_results.py": "6c32418c38bbb5f13fe2e78833af5164d0275714ec286cfdcb3f8317ad0afb13",
+    "evaluation/msvar/run_evaluation.py": "7afaa8c2cd519b8cb22f56cecb28a1f5c89782e09d66319ab4920d574eb77279",
+    "evaluation/common/metrics.py": "da002daca30e0bbdec939e18f976bd065a190207c781affac5ee4b7eb72f775c",
+    "evaluation/common/realized_vol.py": "8fb8afe758bd0aad53a1853d1ffe6169555f0ab80ab4a22f3e2f8967aaae37a9",
+    "msvar/model.py": "f82cdf81393bc94ca443137b3ae1c5f3720e3d3919dea2b0e92d4ab86130cc86",
+    "hmm/gaussian_hmm.py": "e9198a2892fcbb3664a92a310fe921dfe5c5075c5084d6858d71f243fe98720d"
+  },
+  "files": [
+    "dated_regimes.parquet",
+    "episodes_retrospective.csv",
+    "forward_rv_by_state.csv",
+    "paired_differences.csv",
+    "predictive_loglik_by_split.csv",
+    "predictive_loglik_monthly.csv",
+    "regime_durations_target.csv",
+    "regime_feature_means_target.csv",
+    "regime_shares_target.csv",
+    "retrospective_profile.csv",
+    "transition_matrix.csv",
+    "figures/"
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1",
+    "matplotlib": "3.10.6"
+  }
+}

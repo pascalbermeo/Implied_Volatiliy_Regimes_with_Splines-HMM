@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-12-05T12:04:28.563327+00:00",
+  "protocol": "docs/evaluation_protocol_msvar.md \u00a76 (secondary comparisons)",
+  "focal": "MS-VAR K3 (no_refit)",
+  "inputs": {
+    "results/evaluation/msvar/eval_v1": {
+      "run_id": "3a07d30a81624929a399e2e238c39a17",
+      "run_json_sha256": "238ee5f11b6f5160f907e959ed087949f972f505ec95a39e2b8303cfc07180f1"
+    },
+    "results/evaluation/gaussian_hmm/eval_v1": {
+      "run_id": "023fa90779fc4e65a6aa900686fdabd7",
+      "run_json_sha256": "7ef5e776a34e53ba78481400369dae18aed4190c6a68f27e1006746385eef6e4"
+    }
+  },
+  "git": {
+    "commit": "0665e2434099a958a6052a77efa1fd2054a8b43e",
+    "branch": "msvar-modeling",
+    "dirty": true,
+    "uncommitted_paths": [
+      "evaluation/comparison/",
+      "results/evaluation/comparison/",
+      "results/evaluation/msvar/eval_v1/"
+    ]
+  },
+  "code_sha256": {
+    "evaluation/comparison/compare_models.py": "8284b4000b9f2b6820b90aa4df505e28a72c938f0405655c1a5123c6861e55b5",
+    "evaluation/common/metrics.py": "da002daca30e0bbdec939e18f976bd065a190207c781affac5ee4b7eb72f775c"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2"
+  }
+}

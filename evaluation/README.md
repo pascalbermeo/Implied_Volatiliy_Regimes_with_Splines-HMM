@@ -17,7 +17,8 @@ branches merge without touching the same files.
 | `common/` | shared | Model-agnostic helpers (`tests/test_evaluation_common.py`): `metrics.py` (`paired_comparison`, `newey_west_se`, `moving_block_bootstrap_se`, protocol §5 `reading`) and `realized_vol.py` (`forward_realized_vol`). |
 | `splines/` | shared | `evaluate_splines.py`: held-out option IV errors for the frozen spline surfaces (protocol S5). The same for every regime model. |
 | `gaussian_hmm/` | branch `hmm-modeling` | Gaussian-emission HMM: `evaluate_hmm.py`, `plot_results.py`, `run_evaluation.py`. Protocol: [docs/evaluation_protocol.md](../docs/evaluation_protocol.md). |
-| `msvar/` | branch `msvar-modeling` | MS-VAR: `evaluate_msvar.py`, `plot_results.py`, `run_evaluation.py` (implemented; 2024 dry run only). Protocol: [docs/evaluation_protocol_msvar.md](../docs/evaluation_protocol_msvar.md). |
+| `msvar/` | branch `msvar-modeling` | MS-VAR: `evaluate_msvar.py`, `plot_results.py`, `run_evaluation.py`; 2025 run `eval_v1` produced. Protocol: [docs/evaluation_protocol_msvar.md](../docs/evaluation_protocol_msvar.md). |
+| `comparison/` | branch `msvar-modeling` | `compare_models.py`: pairs the MS-VAR and Gaussian HMM 2025 runs (protocol §6 secondary comparisons). |
 
 Outputs mirror this layout under [results/evaluation/](../results/evaluation/README.md):
 `results/evaluation/splines/<run>/`, `results/evaluation/gaussian_hmm/<run>/`
