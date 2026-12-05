@@ -6,12 +6,15 @@ import unittest
 import numpy as np
 from scipy.stats import multivariate_normal
 
+from hmm.fit_hmm import initializations
 from hmm.gaussian_hmm import (
     HMMParams,
     baum_welch,
     filtered_probabilities,
     log_likelihood,
     n_free_parameters,
+    quantile_init,
+    segment_init,
     smoothed_posteriors,
     viterbi,
 )
@@ -106,6 +109,59 @@ class TestEstimation(unittest.TestCase):
         fitted, _, _ = baum_welch(X, 1, "full")
         np.testing.assert_allclose(fitted.means[0], X.mean(axis=0), atol=1e-10)
         np.testing.assert_allclose(fitted.covariances[0], np.cov(X.T, bias=True), atol=1e-5)
+
+    def test_warm_start_continues_from_given_parameters(self):
+        truth = small_model()
+        X, _ = simulate(truth, 1500, np.random.default_rng(11))
+        fitted, history, _ = baum_welch(X, 2, "full", seed=0)
+        refit, warm_history, converged = baum_welch(X, 2, "full", init=fitted)
+        self.assertTrue(converged)
+        self.assertLessEqual(len(warm_history), 5)
+        self.assertGreaterEqual(warm_history[0], history[-1] - 1e-6)
+        np.testing.assert_allclose(refit.means, fitted.means, atol=1e-3)
+
+    def test_warm_start_does_not_modify_init(self):
+        X, _ = simulate(small_model(), 200, np.random.default_rng(5))
+        init = small_model()
+        before = init.means.copy()
+        baum_welch(X, 2, "full", init=init, max_iter=3)
+        np.testing.assert_array_equal(init.means, before)
+
+    def test_warm_start_rejects_wrong_state_count(self):
+        X, _ = simulate(small_model(), 50, np.random.default_rng(2))
+        with self.assertRaises(ValueError):
+            baum_welch(X, 3, "full", init=small_model())
+
+    def test_quantile_init_orders_states_by_first_feature(self):
+        X, _ = simulate(small_model(), 400, np.random.default_rng(4))
+        init = quantile_init(X, 2, "full", column=0)
+        self.assertLess(init.means[0, 0], init.means[1, 0])
+        np.testing.assert_allclose(init.transition.sum(axis=1), 1.0)
+
+    def test_segment_init_is_seeded_and_tolerates_missing_rows(self):
+        X, _ = simulate(small_model(), 300, np.random.default_rng(6))
+        X[10] = np.nan
+        a = segment_init(X, 2, "full", np.random.default_rng(1))
+        b = segment_init(X, 2, "full", np.random.default_rng(1))
+        np.testing.assert_array_equal(a.means, b.means)
+        self.assertTrue(np.all(np.isfinite(a.covariances)))
+
+    def test_default_strategy_is_unchanged_kmeans(self):
+        X, _ = simulate(small_model(), 300, np.random.default_rng(8))
+        a, ha, _ = baum_welch(X, 2, "full", seed=3)
+        b, hb, _ = baum_welch(X, 2, "full", seed=3, init_strategy="kmeans++")
+        np.testing.assert_array_equal(ha, hb)
+
+    def test_unknown_strategy_rejected(self):
+        X, _ = simulate(small_model(), 50, np.random.default_rng(9))
+        with self.assertRaises(ValueError):
+            baum_welch(X, 2, "full", init_strategy="nonsense")
+
+    def test_initializations_list(self):
+        pairs = initializations([0, 1], ["kmeans++", "segments", "atm_quantile"], 3)
+        self.assertEqual(pairs, [("kmeans++", 0), ("kmeans++", 1), ("segments", 0), ("segments", 1),
+                                 ("atm_quantile", -1)])
+        self.assertEqual(initializations([0, 1], ["segments"], 1), [("segments", 0)])
 
     def test_parameter_count(self):
         # K=2, d=4 full: 1 start + 2 transition + 2*(4 + 10) emission

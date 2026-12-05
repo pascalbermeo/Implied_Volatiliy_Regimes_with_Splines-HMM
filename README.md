@@ -27,7 +27,7 @@ runner remain to implement.
 | 1. Data preparation | [data/preprocessing/](data/preprocessing/README.md) | Implemented and verified. |
 | 2. Spline surfaces and features | [splines/](splines/README.md) | Frozen model applied to all study dates; complete feature handoff saved. |
 | 3. HMM regime modeling | [hmm/](hmm/README.md) | Model frozen as K3_full ([frozen spec](results/hmm/frozen_spec.json)); refit and sensitivity runs to implement. |
-| 4. Evaluation and interpretation | [evaluation/](evaluation/README.md) | [Protocol](docs/evaluation_protocol.md) approved; code still placeholders. |
+| 4. Evaluation and interpretation | [evaluation/](evaluation/README.md) | Organized per model (`splines/`, `gaussian_hmm/`, later `msvar/`); [Gaussian HMM protocol](docs/evaluation_protocol.md); code still placeholders. |
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ interfaces and decisions that still need agreement.
 | [splines/](splines/README.md), [hmm/](hmm/README.md), [evaluation/](evaluation/README.md) | Completed spline stage and placeholders for the remaining stages. |
 | [results/splines/](results/splines/README.md) | Complete daily features, frozen-model fits, diagnostics, and held-out predictions. |
 | [results/hmm/](results/hmm/README.md) | Planned fitted models and dated regime outputs. |
-| [results/evaluation/](results/evaluation/README.md) | Planned comparison tables and figures. |
+| [results/evaluation/](results/evaluation/README.md) | Evaluation outputs, one folder per model (`splines/`, `gaussian_hmm/`, later `msvar/`, `comparison/`). |
 | [docs/pipeline.md](docs/pipeline.md) | Shared input/output definitions and open decisions. |
 | [Project proposal](docs/project_proposal.pdf) | Project motivation, data sources, and proposed methodology. |
 | [Project guidelines](docs/project_guidelines.pdf) | Instructor's proposal and final-report requirements. |

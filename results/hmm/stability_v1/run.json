@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-12-05T07:35:24.435614+00:00",
+  "purpose": "Expanding-window stability of the regime structure before the 2025 evaluation.",
+  "spec": {
+    "path": "results/hmm/frozen_spec_v2_draft.json",
+    "sha256": "c22ed21c829563f0a6fb0889740daa4fb41deb25222fdb799ad52ed2de5ae9e0",
+    "candidate_id": "K4_full",
+    "status": "draft_for_team_review"
+  },
+  "windows": {
+    "start": "2015-09-01",
+    "end_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "last_date_loaded": "2024-12-31"
+  },
+  "search": {
+    "init_strategies": [
+      "kmeans++",
+      "segments",
+      "atm_quantile"
+    ],
+    "seeds_per_random_strategy": 300,
+    "max_iter": 500,
+    "tol": 1e-06,
+    "same_optimum_tolerance": 1.0
+  },
+  "standardization": "specification's development scaler for every window",
+  "decoding": "Viterbi on each window's own dates for both the window fit and the specification",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1"
+  }
+}

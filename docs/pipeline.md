@@ -242,7 +242,8 @@ requires an explicit modeling decision.
 
 ## Evaluation and result handling
 
-Store final metric tables and figures under `results/evaluation/`. Join daily
+Store final metric tables and figures under `results/evaluation/<model>/<run>/`
+(`splines`, `gaussian_hmm`, later `msvar`; see [evaluation/README.md](../evaluation/README.md)). Join daily
 outputs to features and underlying history by date, not by row position, and
 state how missing dates are treated in each comparison.
 

@@ -1,0 +1,139 @@
+{
+  "run_id": "b83fe43637c44a998c4296c37918ff40",
+  "created_utc": "2026-12-05T03:02:33.779243+00:00",
+  "purpose": "Decision D1 (docs/evaluation_protocol.md section 4): refit on development + validation.",
+  "frozen_spec": {
+    "path": "results/hmm/frozen_spec.json",
+    "sha256": "262746c344b812741077508306241f8544ea05e96eb397370ab018cca15f3612",
+    "candidate_id": "K3_full"
+  },
+  "sensitivity_run": {
+    "path": "results/hmm/hmm_v3",
+    "run_id": "69d838fd3d754995afb15da89e0db782",
+    "models_npz_sha256": "b69f44383c1dc1121227de57b66e1f813fcda0f954fc8cac6c13961ea7bdb314",
+    "models": [
+      "K1_full",
+      "K2_full",
+      "K5_full"
+    ]
+  },
+  "input": {
+    "features_path": "results/splines/daily_features.parquet",
+    "features_sha256": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "spline_study_run_id": "full_study_73624934ffb6",
+    "spline_candidate_id": "short9_x1e-06_t1e-06",
+    "feature_definition_version": "finite_differences_30d_90d_h0.05_v1"
+  },
+  "feature_order": [
+    "atm_level",
+    "downside_skew",
+    "curvature",
+    "term_structure"
+  ],
+  "transform": {
+    "log_atm_level": true,
+    "standardization": {
+      "mean": [
+        -1.929548910240905,
+        0.9308445292325754,
+        7.796453132280401,
+        0.06328314608880022
+      ],
+      "std": [
+        0.3838071554334804,
+        0.1847558462416822,
+        6.5066115057139005,
+        0.10615338825599319
+      ]
+    },
+    "fitted_on": "development",
+    "note": "development standardization reused, not re-estimated"
+  },
+  "fit_data": {
+    "splits": [
+      "development",
+      "validation"
+    ],
+    "n_rows": 2349,
+    "n_observed": 2348,
+    "first_date": "2015-09-01",
+    "last_date": "2024-12-31"
+  },
+  "missing_dates": {
+    "dates": [
+      "2017-08-17"
+    ],
+    "policy": "kept in the sequence; emission likelihood set to 1 so the state transitions through the date without evidence (no imputation, no dropping)"
+  },
+  "procedure": {
+    "initializations": "warm start from development-fitted parameters + k-means++ seeds",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "max_iter": 500,
+    "tol": 1e-06,
+    "selection": "highest development + validation log-likelihood across all initializations",
+    "state_matching": "Hungarian on state means, aligned to the development-fitted states",
+    "same_optimum_tolerance_loglik": 1.0
+  },
+  "parameter_sets": {
+    "refit_dev_val": "primary for 2025 (D1 = b); models_refit_dev_val.npz",
+    "no_refit": "sensitivity; development-fitted parameters (K3_full from the frozen spec, others from the sensitivity run); models_no_refit.npz"
+  },
+  "outputs_2025": "regimes.parquet and predictive_loglik.parquet include 2025 rows; this run does not read or summarize them",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1"
+  }
+}

@@ -187,14 +187,83 @@ def kmeans_plus_plus_init(X, n_states, covariance_type, rng) -> HMMParams:
     return HMMParams(start, transition, centers, covariances)
 
 
-def baum_welch(X, n_states, covariance_type="full", seed=0, max_iter=500, tol=1e-6):
-    """Fit by EM from one k-means++ initialization.
+def _params_from_labels(data, labels, n_states, covariance_type) -> HMMParams:
+    """Emission parameters from a hard labelling, with persistent starting transitions."""
+    pooled = np.cov(data, rowvar=False)
+    means = np.empty((n_states, data.shape[1]))
+    covariances = np.empty((n_states, data.shape[1], data.shape[1]))
+    for k in range(n_states):
+        members = data[labels == k]
+        means[k] = members.mean(axis=0) if len(members) else data.mean(axis=0)
+        cov = np.cov(members, rowvar=False) if len(members) > data.shape[1] else pooled
+        covariances[k] = _regularize(cov, covariance_type)
+    stay = 0.95 if n_states > 1 else 1.0
+    transition = np.full((n_states, n_states), (1 - stay) / max(n_states - 1, 1))
+    np.fill_diagonal(transition, stay)
+    return HMMParams(np.full(n_states, 1 / n_states), transition, means, covariances)
+
+
+def segment_init(X, n_states, covariance_type, rng, mean_length=40) -> HMMParams:
+    """Random persistent labelling: contiguous blocks of dates get random states.
+
+    Block lengths are geometric with the given mean (in trading days), and
+    each block's state is drawn uniformly. Because regimes are persistent,
+    this explores partitions that k-means in feature space does not reach.
+    """
+    T = len(X)
+    labels = np.empty(T, dtype=int)
+    t = 0
+    while t < T:
+        length = int(rng.geometric(1 / mean_length))
+        labels[t : t + length] = rng.integers(n_states)
+        t += length
+    observed = ~np.isnan(X).any(axis=1)
+    return _params_from_labels(X[observed], labels[observed], n_states, covariance_type)
+
+
+def quantile_init(X, n_states, covariance_type, column=0) -> HMMParams:
+    """Deterministic labelling by equal-count quantile bins of one feature.
+
+    With column 0 (standardized log ATM level), this starts EM from a pure
+    volatility-level ladder.
+    """
+    data = X[~np.isnan(X).any(axis=1)]
+    edges = np.quantile(data[:, column], np.linspace(0, 1, n_states + 1)[1:-1])
+    labels = np.searchsorted(edges, data[:, column], side="right")
+    return _params_from_labels(data, labels, n_states, covariance_type)
+
+
+INIT_STRATEGIES = ("kmeans++", "segments", "atm_quantile")
+
+
+def initial_parameters(X, n_states, covariance_type, strategy="kmeans++", seed=0) -> HMMParams:
+    """Starting parameters for EM under one named initialization strategy."""
+    if strategy == "kmeans++":
+        return kmeans_plus_plus_init(X, n_states, covariance_type, np.random.default_rng(seed))
+    if strategy == "segments":
+        return segment_init(X, n_states, covariance_type, np.random.default_rng(seed))
+    if strategy == "atm_quantile":
+        return quantile_init(X, n_states, covariance_type, column=0)
+    raise ValueError(f"Unknown initialization strategy {strategy!r}; use one of {INIT_STRATEGIES}.")
+
+
+def baum_welch(X, n_states, covariance_type="full", seed=0, max_iter=500, tol=1e-6, init=None,
+               init_strategy="kmeans++"):
+    """Fit by EM from one initialization, or from `init` (warm start).
 
     Returns the fitted parameters and a history of log-likelihoods. Convergence
     means the log-likelihood change fell below tol (absolute, per sequence).
+    `init_strategy` is one of INIT_STRATEGIES; `seed` drives the random ones.
+    When `init` is given, EM starts from those parameters instead.
     """
-    rng = np.random.default_rng(seed)
-    params = kmeans_plus_plus_init(X, n_states, covariance_type, rng)
+    if init is None:
+        params = initial_parameters(X, n_states, covariance_type, init_strategy, seed)
+    else:
+        if init.n_states != n_states or init.n_features != X.shape[1]:
+            raise ValueError("Warm-start parameters do not match n_states or the feature count.")
+        params = HMMParams(
+            init.start.copy(), init.transition.copy(), init.means.copy(), init.covariances.copy()
+        )
     observed = ~np.isnan(X).any(axis=1)
     X_obs = X[observed]
     history = []

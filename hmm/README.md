@@ -14,6 +14,9 @@ Input is the frozen spline handoff `results/splines/daily_features.parquet`
 | `run_hmm.py` | Coordinate the stage and write `results/hmm/<run>/`. |
 | `check_state_counts.py` | Development-only checks for the number of states: BIC/ICL, forecast pseudo-residuals, seed stability, state profiles and nesting. |
 | `freeze_model.py` | Copy the chosen candidate's parameters, provenance, state names and selection evidence into a specification JSON (draft or frozen). Never overwrites. |
+| `refit_model.py` | Refit the frozen model and comparison models on development + validation (warm start + restarts, Hungarian state matching); writes both parameter sets and dated outputs. |
+| `state_matching.py` | Shared helpers: Hungarian state alignment and adjusted Rand index. |
+| `verify_frozen.py` | Check that a run reaches the frozen candidate's optimum (inputs, transform, parameters, log-likelihood, development Viterbi path); writes `<run>/frozen_spec_check.json`. |
 
 ```bash
 .venv/bin/python hmm/run_hmm.py --output-dir results/hmm/hmm_v1
@@ -113,6 +116,33 @@ K = 2–3 as the parsimonious, interpretable regime model and K ≥ 5 as evidenc
 that the surface's level is better described as a continuum than a few discrete
 states, rather than continuing to enlarge the grid.
 
+## hmm_v3: sensitivity models with 50 restarts
+
+`run_hmm.py --states 1 2 3 4 5 --covariance full --seeds 50 --output-dir results/hmm/hmm_v3`
+(evaluation protocol §3). This run supplies the K1 baseline and the K2 and K5
+sensitivity models.
+
+| K | Train log-lik (v3) | Train log-lik (v2) | Best seed (v3) | 2024 val ll/date (v3) | 2024 val ll/date (v2) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | −9,716.19 | −9,716.19 | 0 | −3.888 | −3.888 |
+| 2 | −7,230.42 | −7,230.42 | 4 | −3.657 | −3.657 |
+| 3 | −6,193.52 | −6,193.52 | 47 | −3.651 | −3.651 |
+| 4 | −5,241.67 | −5,241.67 | 9 | −3.681 | −3.681 |
+| 5 | **−4,645.31** | −4,710.48 | 42 | −3.433 | −3.307 |
+
+- **K3_full reaches the frozen optimum**: the [check](../results/hmm/hmm_v3/frozen_spec_check.json)
+  passed, with the same log-likelihood within 6×10⁻⁷ and an identical
+  development Viterbi path. The best seed differs (47 vs 5) because 19 of 50
+  seeds reach this optimum. The evaluation still loads K3_full from the frozen spec.
+- **K5_full is now the best of 50 restarts**, 65 units above the `hmm_v2` local
+  optimum. It matches `k_checks_v1`. The better-fitting K5 scores *worse* on
+  2024 (−3.433 vs −3.307 per date). This confirms that the earlier 2024 ranking
+  of K ≥ 5 depended on which EM optimum was found.
+- `selected_model.json`, `selected_regime_profile.csv` and
+  `selected_episode_lengths.csv` are the runner's automatic outputs for K5_full.
+  They are **not used**; the frozen spec governs. The profile pools all dates,
+  including 2025, so do not open it before the evaluation run.
+
 ## Number-of-states checks (development only)
 
 [`results/hmm/k_checks_v1/`](../results/hmm/k_checks_v1/README.md) applies the
@@ -138,8 +168,14 @@ flat smile; stressed with steep skew.
   no-refit model is the sensitivity analysis.
 - Comparison models, metrics, uncertainty and the inference method for each
   analysis (D2–D6): see [docs/evaluation_protocol.md](../docs/evaluation_protocol.md).
-- Still to implement: the `hmm_v3` sensitivity run and the
-  development + validation refit (protocol §10, steps 3–4).
+- Done: the `hmm_v3` sensitivity run (below) and the development + validation
+  refit (`refit_model.py`, [refit_v1](../results/hmm/refit_v1/README.md)).
+  **Open issue:** the refit revealed that the frozen K3 is a local optimum. With
+  broader initialization (`run_hmm.py --init-strategies kmeans++ segments atm_quantile`,
+  run `hmm_v4`, checks in [k_checks_v2](../results/hmm/k_checks_v2/README.md)),
+  every K ≥ 2 has higher optima that k-means++ never reaches. K3's best
+  structure is not identified, and K3 is the worst model on 2024 while K4 is
+  the best. **Team chose K4** (2026-12-05): draft spec v2 in `results/hmm/frozen_spec_v2_draft.json` (calm / uneasy / recovery / stress). The refit preview ([refit_v2_preview](../results/hmm/refit_v2_preview/README.md)) shows that a full development + 2024 refit changes the regimes, so Amendment 1 proposes revisiting D1. **The expanding-window stability study ([stability_v1](../results/hmm/stability_v1/README.md)) then failed K4 under the pre-agreed rule.** Only `calm` recurs; `recovery` and `stress` recur in 1 of 4 windows. Next: a regime-switching VAR(1) with a shared autoregressive matrix (`stability_windows.py` added).
 
 ## References
 

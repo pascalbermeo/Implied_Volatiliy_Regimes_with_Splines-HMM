@@ -106,7 +106,29 @@ def predictive_split_ll(X, params, split_labels) -> dict:
     return result
 
 
-def fit_candidates(X, splits, state_counts, covariance_types, seeds, max_iter, tol):
+def initializations(seeds, init_strategies, n_states):
+    """(strategy, seed) pairs to try: every seed for random strategies, once for deterministic ones.
+
+    A one-state model has a single optimum, so it is fitted once.
+    """
+    if n_states == 1:
+        return [(init_strategies[0], seeds[0])]
+    pairs = []
+    for strategy in init_strategies:
+        if strategy == "atm_quantile":
+            pairs.append((strategy, -1))
+        else:
+            pairs.extend((strategy, seed) for seed in seeds)
+    return pairs
+
+
+def init_label(strategy, seed) -> str:
+    """Readable identifier for one initialization, e.g. 'segments:12'."""
+    return strategy if seed < 0 else f"{strategy}:{seed}"
+
+
+def fit_candidates(X, splits, state_counts, covariance_types, seeds, max_iter, tol,
+                   init_strategies=("kmeans++",)):
     """Fit every candidate on development rows and score it on validation."""
     train_rows = splits == TRAIN_SPLIT
     # Development ends before validation begins, so the training sequence is a prefix.
@@ -121,12 +143,12 @@ def fit_candidates(X, splits, state_counts, covariance_types, seeds, max_iter, t
     for cov_type in covariance_types:
         for K in state_counts:
             fits = []
-            for seed in seeds if K > 1 else seeds[:1]:
+            for strategy, seed in initializations(seeds, list(init_strategies), K):
                 params, history, converged = baum_welch(
-                    X_train, K, cov_type, seed=seed, max_iter=max_iter, tol=tol
+                    X_train, K, cov_type, seed=seed, max_iter=max_iter, tol=tol, init_strategy=strategy
                 )
-                fits.append((history[-1], seed, params, history, converged))
-            best_ll, best_seed, params, history, converged = max(fits, key=lambda f: f[0])
+                fits.append((history[-1], seed, params, history, converged, init_label(strategy, seed)))
+            best_ll, best_seed, params, history, converged, best_init = max(fits, key=lambda f: f[0])
             params = order_states(params)
             candidate_id = f"K{K}_{cov_type}"
             models[candidate_id] = params
@@ -141,7 +163,9 @@ def fit_candidates(X, splits, state_counts, covariance_types, seeds, max_iter, t
                 "covariance_type": cov_type,
                 "n_parameters": k_params,
                 "best_seed": best_seed,
+                "best_init": best_init,
                 "seeds_tried": len(fits),
+                "inits_reaching_best": int(sum(best_ll - f[0] < 1.0 for f in fits)),
                 "seed_ll_spread": float(max(f[0] for f in fits) - min(f[0] for f in fits)),
                 "converged": bool(converged),
                 "n_iterations": len(history),

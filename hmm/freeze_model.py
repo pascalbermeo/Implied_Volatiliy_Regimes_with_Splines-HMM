@@ -54,12 +54,11 @@ PARAMETER_POLICIES = {
             "fixed": ["n_states", "covariance_type", "feature_order", "log_atm_level",
                       "standardization (development mean/sd, unchanged)"],
             "data": "development + validation dates; 2017-08-17 kept with emission likelihood 1",
-            "initialization": "warm start from these frozen parameters plus 50 k-means++ restarts (seeds 0-49); "
-                              "keep the highest development + validation log-likelihood",
+            "initialization": "filled from the source run's initializations (see policy_record)",
             "state_matching": "Hungarian matching of refit state means to frozen state means; "
                               "report the adjusted Rand index between frozen and refit Viterbi paths "
                               "over development + validation",
-            "comparison_models": "K1, K2 and K5 (from hmm_v3) are refit on the same dates with the same "
+            "comparison_models": "K1, K2 and K5 (from the sensitivity run) are refit on the same dates with the same "
                                  "procedure, warm-starting from their own development fits; VAR(1) is "
                                  "re-estimated on the same dates",
         },
@@ -101,10 +100,66 @@ def restart_evidence(checks_dir: Path, candidate_id: str) -> dict:
             abs(row["saved_model_loglik"] - row["best_seed_loglik"]) < 1e-3
         ),
         "best_of_restarts_loglik": float(row["best_seed_loglik"]),
+        "share_reaching_best_by_strategy": {
+            column.removeprefix("share_reaching_best_"): float(row[column])
+            for column in stability.columns
+            if column.startswith("share_reaching_best_") and pd.notna(row[column])
+        },
     }
 
 
-def build_spec(run_dir, candidate_id, state_names, checks_dir, status, policy="pending", approved_by=None):
+def describe_initializations(training: dict) -> str:
+    """Human-readable list of the source run's initializations."""
+    seeds = training["seeds"]
+    parts = []
+    for strategy in training.get("init_strategies", ["kmeans++"]):
+        if strategy == "atm_quantile":
+            parts.append("atm_quantile (deterministic)")
+        else:
+            parts.append(f"{strategy} seeds {seeds[0]}-{seeds[-1]}")
+    return ", ".join(parts)
+
+
+def policy_record(policy: str, training: dict) -> dict:
+    """D1 record; the refit initialization mirrors the source run's initializations."""
+    record = json.loads(json.dumps(PARAMETER_POLICIES[policy]))
+    if "refit_procedure" in record:
+        record["refit_procedure"]["initialization"] = (
+            "warm start from these frozen parameters plus " + describe_initializations(training)
+            + "; keep the highest development + validation log-likelihood"
+        )
+    return record
+
+
+def model_check_limitations(checks_dir: Path, candidate_id: str, restart: dict) -> list:
+    """Limitations stated from the development checks for this candidate."""
+    residuals = pd.read_csv(checks_dir / "pseudo_residuals.csv")
+    mine = residuals[residuals["candidate_id"].eq(candidate_id)]
+    notes = []
+    if len(mine):
+        notes.append(
+            "Within-regime serial correlation is not modelled (pseudo-residual lag-1 ACF "
+            f"{mine['acf_lag1'].min():.2f}-{mine['acf_lag1'].max():.2f})."
+        )
+        term = mine.loc[mine["feature"].eq("term_structure")].iloc[0]
+        notes.append(
+            f"Term-slope pseudo-residuals: skew {term['skew']:.2f}, excess kurtosis {term['excess_kurtosis']:.2f}."
+        )
+    if restart.get("available"):
+        notes.append(
+            f"EM reaches this optimum from {restart['share_reaching_best_optimum']:.0%} of the "
+            f"{restart['restarts']} development restarts; any refit needs the same broad initialization."
+        )
+    notes.append("State labels are descriptive; associations with returns or realized volatility are not causal.")
+    return notes
+
+
+DEFAULT_CANDIDATE_RANGE = "K = 2-4 primary (full covariance); K = 5 sensitivity"
+DEFAULT_RATIONALE = None
+
+
+def build_spec(run_dir, candidate_id, state_names, checks_dir, status, policy="pending", approved_by=None,
+               selection_dir=None, candidate_range=DEFAULT_CANDIDATE_RANGE, rationale=DEFAULT_RATIONALE):
     run_dir = Path(run_dir)
     checks_dir = Path(checks_dir)
     run = json.loads((run_dir / "run.json").read_text())
@@ -134,12 +189,17 @@ def build_spec(run_dir, candidate_id, state_names, checks_dir, status, policy="p
     covariance_type = str(row["covariance_type"])
     raw_means = feature_unit_means(params, scaler, log_atm)
     durations = expected_durations(np.diag(params.transition))
-    auto_selected = run["selection"]["selected"]
-    best_val = candidates["validation_loglik_per_date"].max()
+    selection_dir = Path(selection_dir) if selection_dir else run_dir
+    selection_run = json.loads((selection_dir / "run.json").read_text())
+    if selection_run["transform"] != run["transform"]:
+        raise ValueError("Selection run and source run use different transforms.")
+    auto_selected = selection_run["selection"]["selected"]
+    restart = restart_evidence(checks_dir, candidate_id)
+    best_val = pd.read_csv(selection_dir / "candidates.csv")["validation_loglik_per_date"].max()
 
     return {
         "status": status,
-        "schema_version": 1,
+        "schema_version": 2,
         "candidate_id": candidate_id,
         "written_utc": datetime.now(timezone.utc).isoformat(),
         "source_run": {
@@ -183,40 +243,38 @@ def build_spec(run_dir, candidate_id, state_names, checks_dir, status, policy="p
             "converged": bool(row["converged"]),
             "n_iterations": int(row["n_iterations"]),
             "settings": run["training"],
-            "restart_study": restart_evidence(checks_dir, candidate_id),
+            "restart_study": restart,
         },
         "selection": {
             "rule": "Pragmatic order selection (Pohle et al. 2017, JABES 22:270-293); see hmm/README.md#references.",
-            "candidate_range_considered": "K = 2-4 primary (full covariance); K = 5 sensitivity",
+            "candidate_range_considered": candidate_range,
+            "rationale": rationale,
             "evidence": [
                 f"{relative(checks_dir)}/README.md: development-only criteria, pseudo-residuals, restart stability, state profiles, nesting",
-                "results/hmm/hmm_v2/candidates.csv: 2024 validation predictive log-likelihood per candidate",
+                f"{relative(selection_dir)}/candidates.csv: 2024 validation predictive log-likelihood per candidate",
             ],
             "automatic_rule_result": {
-                "rule": run["selection"].get("split", "validation") + " predictive log-likelihood maximum",
+                "run": relative(selection_dir),
+                "rule": selection_run["selection"].get("split", "validation") + " predictive log-likelihood maximum",
                 "selected": auto_selected,
-                "status": "not adopted; information criteria and validation likelihood favour more states "
-                          "under within-regime serial correlation (see evidence)",
+                "status": ("agrees with the chosen candidate" if auto_selected == candidate_id else
+                           "not adopted; information criteria and validation likelihood favour more states "
+                           "under within-regime serial correlation (see evidence)"),
             },
             "validation_loglik_per_date": float(row["validation_loglik_per_date"]),
-            "best_validation_loglik_per_date_in_run": float(best_val),
+            "best_validation_loglik_per_date_in_selection_run": float(best_val),
             "uses_2025": False,
         },
         "evaluation_policy": {
             "protocol": "docs/evaluation_protocol.md",
             "decision_D1": policy,
-            "parameters_for_2025": PARAMETER_POLICIES[policy],
+            "parameters_for_2025": policy_record(policy, run["training"]),
         },
         "approval": {
             "approved_by": approved_by,
             "date_utc": datetime.now(timezone.utc).date().isoformat() if status == "frozen" else None,
         },
-        "limitations": [
-            "Within-regime serial correlation is not modelled (pseudo-residual lag-1 ACF 0.85-0.92).",
-            "Term-slope lower tail (sudden inversions) remains heavier than Gaussian at K = 3.",
-            "EM reaches this optimum from 38% of k-means++ restarts; any refit needs many restarts or a warm start.",
-            "State labels are descriptive; associations with returns or realized volatility are not causal.",
-        ],
+        "limitations": model_check_limitations(checks_dir, candidate_id, restart),
     }
 
 
@@ -233,6 +291,10 @@ def main():
     parser.add_argument("--parameters-for-2025", default="pending", choices=sorted(PARAMETER_POLICIES),
                         help="decision D1 in docs/evaluation_protocol.md")
     parser.add_argument("--approved-by", default=None)
+    parser.add_argument("--selection-run", default=None,
+                        help="multi-candidate run whose 2024 scores and automatic rule are recorded (default: --run-dir)")
+    parser.add_argument("--candidate-range", default=DEFAULT_CANDIDATE_RANGE)
+    parser.add_argument("--rationale", default=DEFAULT_RATIONALE, help="one-paragraph reason for the choice")
     args = parser.parse_args()
 
     if args.status == "frozen" and (args.parameters_for_2025 == "pending" or not args.approved_by):
@@ -241,7 +303,8 @@ def main():
     if output.exists():
         raise FileExistsError(f"{output} exists; specifications are never overwritten.")
     spec = build_spec(args.run_dir, args.candidate, args.state_names, args.checks_dir, args.status,
-                      args.parameters_for_2025, args.approved_by)
+                      args.parameters_for_2025, args.approved_by, args.selection_run,
+                      args.candidate_range, args.rationale)
     output.write_text(json.dumps(spec, indent=2) + "\n")
     print(f"Wrote {output} ({spec['status']}, {spec['candidate_id']})")
 

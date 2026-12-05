@@ -1,0 +1,668 @@
+{
+  "status": "draft_for_team_review",
+  "schema_version": 2,
+  "candidate_id": "K4_full",
+  "written_utc": "2026-12-05T06:53:31.663704+00:00",
+  "source_run": {
+    "run_dir": "results/hmm/hmm_v5_k4",
+    "run_id": "afaeb21e2f3e4481acb2abcfd8602b20",
+    "run_json_sha256": "591fe7cdfaa8c6db2c4f2bfda387b3136cea6113f70e1cf4110c4ad113e31e0a",
+    "models_npz_sha256": "32d42c642ab79f5a195c24aa8d19ac61c6a82fa6d9b46e2646abbdeb215bcaf4",
+    "candidates_csv_sha256": "8f15bdd46de404d7c5dde569bf0df5affc9086638cac369db891a690c5ae522e"
+  },
+  "input": {
+    "features_path": "results/splines/daily_features.parquet",
+    "features_sha256": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "spline_study_run_id": "full_study_73624934ffb6",
+    "spline_candidate_id": "short9_x1e-06_t1e-06",
+    "feature_definition_version": "finite_differences_30d_90d_h0.05_v1"
+  },
+  "feature_order": [
+    "atm_level",
+    "downside_skew",
+    "curvature",
+    "term_structure"
+  ],
+  "transform": {
+    "log_atm_level": true,
+    "standardization": {
+      "mean": [
+        -1.929548910240905,
+        0.9308445292325754,
+        7.796453132280401,
+        0.06328314608880022
+      ],
+      "std": [
+        0.3838071554334804,
+        0.1847558462416822,
+        6.5066115057139005,
+        0.10615338825599319
+      ]
+    },
+    "fitted_on": "development"
+  },
+  "missing_dates": {
+    "dates": [
+      "2017-08-17"
+    ],
+    "policy": "kept in the sequence; emission likelihood set to 1 so the state transitions through the date without evidence (no imputation, no dropping)"
+  },
+  "time_index": "one step per trading date in the handoff; weekends/holidays are not modeled as gaps",
+  "model": {
+    "family": "Gaussian-emission HMM, first-order Markov chain",
+    "n_states": 4,
+    "covariance_type": "full",
+    "n_free_parameters": 71,
+    "state_order": "ascending mean log ATM level (state 0 = lowest)",
+    "state_names": [
+      "calm",
+      "uneasy",
+      "recovery",
+      "stress"
+    ],
+    "parameters_standardized": {
+      "start": [
+        9.999999999960242e-13,
+        9.9999999999628e-13,
+        1.0000144551971514e-12,
+        0.999999999997
+      ],
+      "transition": [
+        [
+          0.9785789165042416,
+          0.014442010060767695,
+          0.0016209843200286507,
+          0.0053580891149621005
+        ],
+        [
+          0.018766819707078247,
+          0.9728628224434858,
+          0.0020781343354585955,
+          0.006292223513977384
+        ],
+        [
+          0.006140926549963493,
+          3.876157890423538e-15,
+          0.9825486072201504,
+          0.011310466229882427
+        ],
+        [
+          0.010074566585939002,
+          0.0077881542875242364,
+          0.018354374517597596,
+          0.9637829046089392
+        ]
+      ],
+      "means": [
+        [
+          -0.765042539875933,
+          -0.19541347237465487,
+          0.7555245342674299,
+          0.1349596654502018
+        ],
+        [
+          -0.3499295168957945,
+          0.06808610478428258,
+          -0.18832306855871223,
+          0.21482089360841308
+        ],
+        [
+          0.38980914978847264,
+          0.8266949811780319,
+          0.029164595068672423,
+          0.46479771995279306
+        ],
+        [
+          1.3351129086729654,
+          -0.8610862004948819,
+          -1.207228731708744,
+          -1.1655463289775707
+        ]
+      ],
+      "covariances": [
+        [
+          [
+            0.47201007206838147,
+            -0.3663559562677698,
+            -0.5955506699416482,
+            -0.24259566122767576
+          ],
+          [
+            -0.3663559562677698,
+            0.5725134373195769,
+            0.487974149527845,
+            0.15260588767110692
+          ],
+          [
+            -0.5955506699416481,
+            0.48797414952784507,
+            0.8012801623440963,
+            0.3191421656043583
+          ],
+          [
+            -0.24259566122767576,
+            0.15260588767110692,
+            0.3191421656043584,
+            0.17910135467475552
+          ]
+        ],
+        [
+          [
+            0.2564894790747839,
+            -0.036298516665114536,
+            -0.3590355123032405,
+            -0.21713814856285688
+          ],
+          [
+            -0.03629851666511453,
+            0.18404842925972809,
+            0.0846785866210434,
+            -0.032322882487302355
+          ],
+          [
+            -0.3590355123032405,
+            0.0846785866210434,
+            0.5769573582235925,
+            0.30210711745968183
+          ],
+          [
+            -0.21713814856285693,
+            -0.03232288248730235,
+            0.3021071174596818,
+            0.2783528342841537
+          ]
+        ],
+        [
+          [
+            0.4292965125454378,
+            -0.07783597712103998,
+            -0.34797618100751493,
+            -0.14692384653778645
+          ],
+          [
+            -0.07783597712103998,
+            0.3445185283934269,
+            0.045429771756438385,
+            0.0031730165135083
+          ],
+          [
+            -0.34797618100751493,
+            0.04542977175643839,
+            0.3891274770069578,
+            0.19389609412869757
+          ],
+          [
+            -0.14692384653778645,
+            0.0031730165135082987,
+            0.19389609412869757,
+            0.4424473930450151
+          ]
+        ],
+        [
+          [
+            0.4799830098337575,
+            0.40792691733499836,
+            -0.15510866374153556,
+            -0.971067302784675
+          ],
+          [
+            0.40792691733499836,
+            1.9808129031045876,
+            -0.13009276038811035,
+            -1.1642592500942754
+          ],
+          [
+            -0.15510866374153556,
+            -0.13009276038811032,
+            0.1840176538034347,
+            0.28185467997074803
+          ],
+          [
+            -0.971067302784675,
+            -1.1642592500942754,
+            0.28185467997074803,
+            2.469193017620715
+          ]
+        ]
+      ]
+    },
+    "state_means_feature_units": [
+      {
+        "state": 0,
+        "name": "calm",
+        "atm_level": 0.108264528216109,
+        "downside_skew": 0.8947407477769704,
+        "curvature": 12.712357759793997,
+        "term_structure": 0.07760957185423444
+      },
+      {
+        "state": 1,
+        "name": "uneasy",
+        "atm_level": 0.12696366158441685,
+        "downside_skew": 0.9434238351392954,
+        "curvature": 6.571108087604937,
+        "term_structure": 0.0860871118135135
+      },
+      {
+        "state": 2,
+        "name": "recovery",
+        "atm_level": 0.168648709524791,
+        "downside_skew": 1.0835812600638743,
+        "curvature": 7.986215822113712,
+        "term_structure": 0.11262299891544944
+      },
+      {
+        "state": 3,
+        "name": "stress",
+        "atm_level": 0.24241042395894757,
+        "downside_skew": 0.7717538195731087,
+        "curvature": -0.05851522348411198,
+        "term_structure": -0.060443545901503415
+      }
+    ],
+    "expected_duration_days": [
+      46.68297942062588,
+      36.84981601043295,
+      57.302016670821615,
+      27.61127001495607
+    ]
+  },
+  "training": {
+    "split": "development",
+    "n_observations": 2096,
+    "train_loglik": -5224.776814256584,
+    "train_loglik_recomputed": -5224.776814256584,
+    "restarts_in_source_run": 601,
+    "best_seed_in_source_run": 181,
+    "converged": true,
+    "n_iterations": 37,
+    "settings": {
+      "split": "development",
+      "state_counts": [
+        4
+      ],
+      "covariance_types": [
+        "full"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299
+      ],
+      "max_iter": 500,
+      "tol": 1e-06,
+      "init_strategies": [
+        "kmeans++",
+        "segments",
+        "atm_quantile"
+      ],
+      "initialization": {
+        "kmeans++": "k-means++ means, cluster covariances (one fit per seed)",
+        "segments": "random contiguous blocks (geometric lengths, mean 40 days) with random states (one fit per seed)",
+        "atm_quantile": "equal-count bins of standardized log ATM level (one fit)",
+        "common": "uniform start, self-transition 0.95; highest training log-likelihood across all initializations is kept"
+      }
+    },
+    "restart_study": {
+      "available": true,
+      "checks_dir": "results/hmm/k_checks_v2",
+      "checks_run_json_sha256": "f0edac939f96107e9c5fe6977e785293e9e3d05996b16cb66cd64072139e13fb",
+      "restarts": 201,
+      "share_reaching_best_optimum": 0.0149253731343283,
+      "distinct_optima": 84,
+      "saved_parameters_are_best_of_restarts": true,
+      "best_of_restarts_loglik": -5224.776814788532,
+      "share_reaching_best_by_strategy": {
+        "kmeans++": 0.0,
+        "segments": 0.03,
+        "atm_quantile": 0.0
+      }
+    }
+  },
+  "selection": {
+    "rule": "Pragmatic order selection (Pohle et al. 2017, JABES 22:270-293); see hmm/README.md#references.",
+    "candidate_range_considered": "K = 2-5, full covariance, broad initialization (k-means++, random segments, ATM-quantile)",
+    "rationale": "Amendment 1. With broad initialization every earlier k-means++ optimum was local. K3's best structure is not identified (two optima 4.7 log-lik apart, ARI 0.37) and it scores below K1 on 2024. K4's top structure is consistent across near-best optima (ARI 0.95-0.98), confirmed by 601 starts, best on 2024 (+0.60/date vs K1, 1.7 SE; +0.59 vs K2, 2.9 SE), and interpretable as a 2 x 2 split of K2's calm/elevated regimes: calm, uneasy, recovery, stress, analogous to Guidolin and Timmermann (2006). K2 adds no predictive power over K1 (team decision).",
+    "evidence": [
+      "results/hmm/k_checks_v2/README.md: development-only criteria, pseudo-residuals, restart stability, state profiles, nesting",
+      "results/hmm/hmm_v4/candidates.csv: 2024 validation predictive log-likelihood per candidate"
+    ],
+    "automatic_rule_result": {
+      "run": "results/hmm/hmm_v4",
+      "rule": "validation predictive log-likelihood maximum",
+      "selected": "K4_full",
+      "status": "agrees with the chosen candidate"
+    },
+    "validation_loglik_per_date": -3.287963780687478,
+    "best_validation_loglik_per_date_in_selection_run": -3.2879378913446446,
+    "uses_2025": false
+  },
+  "evaluation_policy": {
+    "protocol": "docs/evaluation_protocol.md",
+    "decision_D1": "refit_dev_val",
+    "parameters_for_2025": {
+      "primary": "refit on development + validation (2015-09 to 2024-12)",
+      "sensitivity": "no refit: development-fitted parameters in this specification",
+      "refit_procedure": {
+        "fixed": [
+          "n_states",
+          "covariance_type",
+          "feature_order",
+          "log_atm_level",
+          "standardization (development mean/sd, unchanged)"
+        ],
+        "data": "development + validation dates; 2017-08-17 kept with emission likelihood 1",
+        "initialization": "warm start from these frozen parameters plus kmeans++ seeds 0-299, segments seeds 0-299, atm_quantile (deterministic); keep the highest development + validation log-likelihood",
+        "state_matching": "Hungarian matching of refit state means to frozen state means; report the adjusted Rand index between frozen and refit Viterbi paths over development + validation",
+        "comparison_models": "K1, K2 and K5 (from the sensitivity run) are refit on the same dates with the same procedure, warm-starting from their own development fits; VAR(1) is re-estimated on the same dates"
+      }
+    }
+  },
+  "approval": {
+    "approved_by": null,
+    "date_utc": null
+  },
+  "limitations": [
+    "Within-regime serial correlation is not modelled (pseudo-residual lag-1 ACF 0.86-0.92).",
+    "Term-slope pseudo-residuals: skew -0.89, excess kurtosis 1.82.",
+    "EM reaches this optimum from 1% of the 201 development restarts; any refit needs the same broad initialization.",
+    "State labels are descriptive; associations with returns or realized volatility are not causal."
+  ]
+}

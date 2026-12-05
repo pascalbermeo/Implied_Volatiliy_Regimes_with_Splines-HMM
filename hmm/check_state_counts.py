@@ -35,7 +35,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scipy
-from scipy.optimize import linear_sum_assignment
 from scipy.special import logsumexp
 from scipy.stats import norm
 
@@ -47,6 +46,8 @@ from hmm.fit_hmm import (
     ROOT,
     TRAIN_SPLIT,
     expected_durations,
+    init_label,
+    initializations,
     load_features,
     load_models,
     order_states,
@@ -54,6 +55,7 @@ from hmm.fit_hmm import (
     sha256_file,
 )
 from hmm.gaussian_hmm import (
+    INIT_STRATEGIES,
     baum_welch,
     emission_log_density,
     forward,
@@ -61,6 +63,7 @@ from hmm.gaussian_hmm import (
     n_free_parameters,
     viterbi,
 )
+from hmm.state_matching import adjusted_rand, match_states
 
 STATE_COUNTS = (1, 2, 3, 4, 5)
 COVARIANCE = "full"
@@ -205,38 +208,19 @@ def residual_rows(K, residuals):
 # ----------------------------------------------------------- seed stability
 
 
-def match_states(reference_means, other_means):
-    """Permutation of `other` states that best matches `reference` (Hungarian)."""
-    cost = ((reference_means[:, None, :] - other_means[None]) ** 2).sum(axis=2)
-    _, columns = linear_sum_assignment(cost)
-    return columns
-
-
-def adjusted_rand(a, b):
-    """Adjusted Rand index between two label vectors (label-permutation free)."""
-    table = pd.crosstab(a, b).to_numpy()
-    comb = lambda n: n * (n - 1) / 2
-    sum_cells = comb(table).sum()
-    sum_rows = comb(table.sum(axis=1)).sum()
-    sum_cols = comb(table.sum(axis=0)).sum()
-    expected = sum_rows * sum_cols / comb(len(a))
-    maximum = (sum_rows + sum_cols) / 2
-    if maximum == expected:
-        return 1.0
-    return float((sum_cells - expected) / (maximum - expected))
-
-
-def seed_study(K, X, n_seeds, max_iter, tol):
-    """Refit from many k-means++ seeds; compare each optimum with the best one."""
+def seed_study(K, X, n_seeds, max_iter, tol, init_strategies=("kmeans++",)):
+    """Refit from many initializations; compare each optimum with the best one."""
     fits = []
-    for seed in range(n_seeds):
-        params, history, converged = baum_welch(X, K, COVARIANCE, seed=seed, max_iter=max_iter, tol=tol)
-        fits.append((float(history[-1]), seed, order_states(params), bool(converged)))
-    best_ll, best_seed, best, _ = max(fits, key=lambda f: f[0])
+    for strategy, seed in initializations(list(range(n_seeds)), list(init_strategies), K):
+        params, history, converged = baum_welch(
+            X, K, COVARIANCE, seed=seed, max_iter=max_iter, tol=tol, init_strategy=strategy
+        )
+        fits.append((float(history[-1]), (strategy, seed), order_states(params), bool(converged)))
+    best_ll, best_init, best, _ = max(fits, key=lambda f: f[0])
     best_path = viterbi(X, best)
 
     rows = []
-    for ll, seed, params, converged in fits:
+    for ll, (strategy, seed), params, converged in fits:
         path = viterbi(X, params)
         perm = match_states(best.means, params.means)
         mean_gap = np.abs(params.means[perm] - best.means).max()
@@ -244,6 +228,7 @@ def seed_study(K, X, n_seeds, max_iter, tol):
         rows.append({
             "candidate_id": f"K{K}_{COVARIANCE}",
             "n_states": K,
+            "strategy": strategy,
             "seed": seed,
             "converged": converged,
             "train_loglik": ll,
@@ -253,7 +238,7 @@ def seed_study(K, X, n_seeds, max_iter, tol):
             "viterbi_agreement_with_best": float((relabeled == best_path).mean()),
             "adjusted_rand_with_best": adjusted_rand(path, best_path),
         })
-    return pd.DataFrame(rows), best_seed
+    return pd.DataFrame(rows), init_label(*best_init)
 
 
 def summarize_seeds(seed_fits):
@@ -276,6 +261,8 @@ def summarize_seeds(seed_fits):
             "median_ari_other_optima": float(others["adjusted_rand_with_best"].median()) if len(others) else 1.0,
             "min_viterbi_agreement": float(group["viterbi_agreement_with_best"].min()),
         })
+        for strategy, part in group.groupby("strategy", sort=False):
+            rows[-1][f"share_reaching_best_{strategy}"] = float(part["same_optimum"].mean())
     return pd.DataFrame(rows)
 
 
@@ -395,7 +382,7 @@ def plot_acf(residuals_by_K, path, max_lag=30):
 # -------------------------------------------------------------------- main
 
 
-def run(run_dir, output_dir, n_seeds, max_iter, tol):
+def run(run_dir, output_dir, n_seeds, max_iter, tol, init_strategies=None):
     run_dir = Path(run_dir)
     output_dir = Path(output_dir)
     if output_dir.exists() and any(output_dir.iterdir()):
@@ -403,6 +390,8 @@ def run(run_dir, output_dir, n_seeds, max_iter, tol):
     output_dir.mkdir(parents=True, exist_ok=True)
 
     source_run = json.loads((run_dir / "run.json").read_text())
+    if init_strategies is None:
+        init_strategies = source_run["training"].get("init_strategies", ["kmeans++"])
     log_atm = bool(source_run["transform"]["log_atm_level"])
     frame = load_features(FEATURES_PATH)
     if sha256_file(FEATURES_PATH) != source_run["input"]["features_sha256"]:
@@ -435,9 +424,9 @@ def run(run_dir, output_dir, n_seeds, max_iter, tol):
     seed_frames = []
     best_seeds = {}
     for K in STATE_COUNTS[1:]:
-        fits, best_seeds[K] = seed_study(K, X, n_seeds, max_iter, tol)
+        fits, best_seeds[K] = seed_study(K, X, n_seeds, max_iter, tol, init_strategies)
         seed_frames.append(fits)
-        print(f"K{K}: seeds done; best seed {best_seeds[K]}")
+        print(f"K{K}: {len(fits)} fits done; best init {best_seeds[K]}")
     seed_fits = pd.concat(seed_frames, ignore_index=True)
     seed_fits.to_csv(output_dir / "seed_fits.csv", index=False)
     seed_summary = summarize_seeds(seed_fits)
@@ -459,7 +448,8 @@ def run(run_dir, output_dir, n_seeds, max_iter, tol):
         "state_counts": list(STATE_COUNTS),
         "log_atm_level": log_atm,
         "standardization": scaler,
-        "seed_study": {"seeds": n_seeds, "max_iter": max_iter, "tol": tol,
+        "seed_study": {"seeds_per_random_strategy": n_seeds, "init_strategies": list(init_strategies),
+                       "best_init_per_K": best_seeds, "max_iter": max_iter, "tol": tol,
                        "same_optimum_tolerance_loglik": SAME_OPTIMUM_TOL},
         "definitions": {
             "icl_viterbi": "-2 log p(y, s*) + p log n with s* the Viterbi path",
@@ -479,8 +469,10 @@ def main():
     parser.add_argument("--seeds", type=int, default=50)
     parser.add_argument("--max-iter", type=int, default=500)
     parser.add_argument("--tol", type=float, default=1e-6)
+    parser.add_argument("--init-strategies", nargs="+", default=None, choices=list(INIT_STRATEGIES),
+                        help="initializations for the restart study (default: those of --run-dir)")
     args = parser.parse_args()
-    run(args.run_dir, args.output_dir, args.seeds, args.max_iter, args.tol)
+    run(args.run_dir, args.output_dir, args.seeds, args.max_iter, args.tol, args.init_strategies)
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ from hmm.fit_hmm import (
     select_candidate,
     sha256_file,
 )
+from hmm.gaussian_hmm import INIT_STRATEGIES
 from hmm.infer_regimes import (
     episode_lengths,
     predictive_loglik_table,
@@ -66,7 +67,8 @@ def describe_model(params, scaler, log_atm) -> dict:
     }
 
 
-def run(output_dir, state_counts, covariance_types, n_seeds, log_atm, max_iter, tol):
+def run(output_dir, state_counts, covariance_types, n_seeds, log_atm, max_iter, tol,
+        init_strategies=("kmeans++",)):
     output_dir = Path(output_dir)
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"{output_dir} is not empty; choose a new --output-dir.")
@@ -77,7 +79,9 @@ def run(output_dir, state_counts, covariance_types, n_seeds, log_atm, max_iter, 
     splits = frame["split"].to_numpy()
     seeds = list(range(n_seeds))
 
-    summary, models = fit_candidates(X, splits, state_counts, covariance_types, seeds, max_iter, tol)
+    summary, models = fit_candidates(
+        X, splits, state_counts, covariance_types, seeds, max_iter, tol, init_strategies
+    )
     selected = select_candidate(summary)
     summary["selected"] = summary["candidate_id"].eq(selected)
     summary.to_csv(output_dir / "candidates.csv", index=False)
@@ -127,7 +131,15 @@ def run(output_dir, state_counts, covariance_types, n_seeds, log_atm, max_iter, 
         "training": {"split": "development", "state_counts": state_counts,
                      "covariance_types": covariance_types, "seeds": seeds,
                      "max_iter": max_iter, "tol": tol,
-                     "initialization": "k-means++ means, cluster covariances, self-transition 0.95"},
+                     "init_strategies": list(init_strategies),
+                     "initialization": {
+                         "kmeans++": "k-means++ means, cluster covariances (one fit per seed)",
+                         "segments": "random contiguous blocks (geometric lengths, mean 40 days) "
+                                     "with random states (one fit per seed)",
+                         "atm_quantile": "equal-count bins of standardized log ATM level (one fit)",
+                         "common": "uniform start, self-transition 0.95; highest training "
+                                   "log-likelihood across all initializations is kept",
+                     }},
         "selection": {"split": "validation", "selected": selected},
         "evaluation_split_untouched_for_selection": True,
         "inference_outputs": {
@@ -147,13 +159,15 @@ def main():
     parser.add_argument("--output-dir", default=str(ROOT / "results/hmm/hmm_v1"))
     parser.add_argument("--states", type=int, nargs="+", default=[1, 2, 3, 4, 5])
     parser.add_argument("--covariance", nargs="+", default=["full", "diag"], choices=["full", "diag"])
-    parser.add_argument("--seeds", type=int, default=10, help="EM restarts per candidate")
+    parser.add_argument("--seeds", type=int, default=10, help="EM restarts per random strategy")
+    parser.add_argument("--init-strategies", nargs="+", default=["kmeans++"], choices=list(INIT_STRATEGIES),
+                        help="initializations to try; the best training log-likelihood is kept")
     parser.add_argument("--no-log-atm", action="store_true", help="use ATM level without log")
     parser.add_argument("--max-iter", type=int, default=500)
     parser.add_argument("--tol", type=float, default=1e-6)
     args = parser.parse_args()
     run(args.output_dir, args.states, args.covariance, args.seeds,
-        not args.no_log_atm, args.max_iter, args.tol)
+        not args.no_log_atm, args.max_iter, args.tol, args.init_strategies)
 
 
 if __name__ == "__main__":

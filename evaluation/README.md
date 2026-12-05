@@ -1,59 +1,60 @@
 # Evaluation and interpretation
 
-**Status: placeholders only.** This stage will use saved model outputs; no
-metrics or figures have been generated. Shared output definitions and unresolved
-choices are recorded in [docs/pipeline.md](../docs/pipeline.md).
+**Status: shared helpers in `common/` implemented and tested; model and spline evaluations are placeholders.** This stage reads saved model
+outputs and never refits models. Each regime model has its own folder, so that
+evaluations developed on separate branches merge without touching the same files.
 
-## Responsibilities
+## Layout
 
-| File | Intended responsibility |
-|---|---|
-| `evaluate_splines.py` | Assess held-out option IV predictions, including RMSE and MAE. |
-| `evaluate_hmm.py` | Compare candidate regime models and summarize their persistence and characteristics. |
-| `plot_results.py` | Produce figures for surface behavior, regimes, and interpretation. |
-| `run_evaluation.py` | Coordinate the evaluation tables and figures. |
+| Folder | Owner | Responsibility |
+|---|---|---|
+| `common/` | shared | Model-agnostic helpers, implemented (`tests/test_evaluation_common.py`): `metrics.py` (`paired_comparison`, `newey_west_se`, `moving_block_bootstrap_se`, protocol §5 `reading`) and `realized_vol.py` (`forward_realized_vol`). |
+| `splines/` | shared | `evaluate_splines.py`: held-out option IV errors for the frozen spline surfaces. The same for every regime model. |
+| `gaussian_hmm/` | branch `hmm-modeling` | Gaussian-emission HMM: `evaluate_hmm.py`, `plot_results.py`, `run_evaluation.py`. Protocol: [docs/evaluation_protocol.md](../docs/evaluation_protocol.md). |
+| `msvar/` | regime-switching VAR(1) branch | *Created on that branch.* Same structure as `gaussian_hmm/`. |
 
-## Inputs and planned outputs
+Outputs mirror this layout under [results/evaluation/](../results/evaluation/README.md):
+`results/evaluation/splines/<run>/`, `results/evaluation/gaussian_hmm/<run>/`
+and `results/evaluation/msvar/<run>/`. Runs are versioned folders (`eval_v1`,
+`eval_v2`, …) and are never overwritten.
 
-Read spline features, fit diagnostics, and held-out option predictions from
-`results/splines/`; model summaries, parameters, and dated inference outputs from
-`results/hmm/`; and `data/processed/underlying_daily.parquet` for interpretation.
-Join daily series by date, never by row position.
+## Conventions for adding a model (merge without conflicts)
 
-Save final comparison tables and figures under
-[results/evaluation/](../results/evaluation/). Specific filenames and figure
-selections remain for review. Reuse fitting-stage selection summaries and saved
-predictions rather than refitting models in this stage.
+- **Fitting code and results:** put them in a new top-level folder and its
+  results folder (for the VAR model, `msvar/` and `results/msvar/`). Do not
+  edit `hmm/` or `results/hmm/`.
+- **Evaluation code:** put it in `evaluation/<model>/` and write only to
+  `results/evaluation/<model>/`.
+- **Protocol:** keep a separate file, `docs/evaluation_protocol_<model>.md`.
+  The existing `docs/evaluation_protocol.md` is the Gaussian HMM protocol.
+- **Shared helpers:** treat `common/` and `splines/` as read-only from model
+  branches. Changes go through their own small pull request, so two branches
+  never edit them at the same time.
+- **Cross-model comparisons:** after both branches are merged, add a separate
+  folder (e.g. `evaluation/comparison/` → `results/evaluation/comparison/`).
+- **Shared docs:** expect small, easy conflicts in status tables (root
+  `README.md`, this table). Add rows; do not rewrite other models' rows.
 
-Surface RMSE/MAE and HMM likelihood answer different evaluation questions and
-must be reported separately. Compare HMM held-out likelihood on the agreed
-evaluation sample; calculate AIC/BIC using the appropriate fitted likelihood,
-parameter count, and sample convention. Those definitions must be agreed before
-implementation. Summaries may also include transition probabilities, expected
-regime duration, surface-feature distributions, and underlying realized volatility.
+## Rules for every model
 
-Distinguish retrospective regime interpretation from any prospective evaluation:
-outputs that use future observations must not be described as real-time signals.
-Interpret associations without treating them as evidence of causation.
-
-## Decisions before implementation
-
-Agree on option-error aggregation, HMM comparison definitions, inference methods
-used for each analysis, and the figures and tables needed for the report. Keep
-final evaluation separate from choices made using validation data.
-
-These choices are fixed in [docs/evaluation_protocol.md](../docs/evaluation_protocol.md),
-approved by the team on 2026-12-05. Implement this stage against it. Open 2025
-rows of the HMM outputs only through the single evaluation run it defines.
+- Join daily series by date, never by row position.
+- Surface RMSE/MAE and regime-model likelihoods answer different questions;
+  report them separately.
+- Label inference methods. Filtered probabilities are real-time; smoothed
+  probabilities and Viterbi paths are retrospective and never described as
+  signals.
+- **The 2025 holdout is opened only by a model's single, protocol-defined
+  evaluation run**, after that model's specification is frozen and committed.
+- Describe associations as associations, not causal effects.
 
 ## Planned execution
 
-From the repository root, the intended entry point is:
+From the repository root (all currently raise `NotImplementedError`):
 
 ```text
-python evaluation/run_evaluation.py
+python evaluation/splines/evaluate_splines.py
+python evaluation/gaussian_hmm/run_evaluation.py
 ```
 
-This command currently raises `NotImplementedError` and writes no results.
 Command-line options will be defined during implementation. Use the shared
-[requirements.txt](../requirements.txt) for Python dependencies.
+[requirements.txt](../requirements.txt).

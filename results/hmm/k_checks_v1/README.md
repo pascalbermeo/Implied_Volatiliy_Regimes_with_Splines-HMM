@@ -1,5 +1,13 @@
 # Number-of-states checks (development data only)
 
+> **Correction (2026-12-05).** Every optimum here was found from k-means++
+> initializations. A K = 3 development optimum 174 log-likelihood units
+> higher (−6,019.2 vs −6,193.5) exists and is never reached from 450 k-means++
+> seeds; see [refit_v1](../refit_v1/README.md). The K = 3 "best optimum",
+> restart stability, state profile and nesting below describe the best
+> k-means++ optimum, not the maximum-likelihood estimate. Re-examine these
+> results with a broader initialization before relying on them.
+
 Produced by `hmm/check_state_counts.py` from the saved `hmm_v2` parameters.
 It follows steps 2–4 of the pragmatic procedure in Pohle et al. (2017, JABES
 22:270–293; full reference in the [HMM guide](../../../hmm/README.md#references))
