@@ -1,0 +1,5 @@
+model,state_name,counted_windows,recurring_windows,needs,passes
+K4_full,calm,4,3,3,True
+K4_full,uneasy,4,2,3,False
+K4_full,recovery,4,1,3,False
+K4_full,stress,4,1,3,False

@@ -1,0 +1,392 @@
+{
+  "run_id": "023fa90779fc4e65a6aa900686fdabd7",
+  "created_utc": "2026-12-05T11:46:11.142345+00:00",
+  "target_split": "evaluation",
+  "dry_run": false,
+  "primary_model": "K3_full",
+  "purpose": "Gaussian HMM evaluation, docs/evaluation_protocol.md \u00a75-\u00a78 with Amendment 1 A1.8.",
+  "dry_run_note": null,
+  "holdout": {
+    "open_holdout_flag": true,
+    "rule": "A1.8: the 2025 run is held until the regime-switching VAR(1) spec is frozen"
+  },
+  "protocol": {
+    "path": "docs/evaluation_protocol.md",
+    "sha256": "8bc35659c139fe4850b9e254791c2e7db369a6634571297747af80d9ba1a36e9",
+    "commit": "713e41a924d95df5c6ffa79f93db069460e1f38c",
+    "branch": "model-evaluation",
+    "dirty": false,
+    "uncommitted_paths": [],
+    "approved_protocol_spec_commit": "5f4f22c8665ca458402fab3ac29b16854865a7dd"
+  },
+  "code_sha256": {
+    "evaluation/gaussian_hmm/evaluate_hmm.py": "10b008023cf83df532c499c59c5cc8dd434f53d1c9d30e2ad224e2eb194e8c33",
+    "evaluation/gaussian_hmm/plot_results.py": "13522d2298fc289000305cc217de682c5b41affc568477ee151d77b9fef8d217",
+    "evaluation/gaussian_hmm/run_evaluation.py": "b83e3484f9339e1961bdda1777b9ac75b23d1cb9d9bec631a1089d002688358e",
+    "evaluation/common/metrics.py": "da002daca30e0bbdec939e18f976bd065a190207c781affac5ee4b7eb72f775c",
+    "evaluation/common/realized_vol.py": "8fb8afe758bd0aad53a1853d1ffe6169555f0ab80ab4a22f3e2f8967aaae37a9",
+    "hmm/gaussian_hmm.py": "e9198a2892fcbb3664a92a310fe921dfe5c5075c5084d6858d71f243fe98720d",
+    "hmm/fit_hmm.py": "38a7efbff8174cdb220ca589383d93401f002bdcc6ac37ffb1bca644a05c8b2f"
+  },
+  "models": {
+    "K3_full": {
+      "status": "pre-registered",
+      "spec": {
+        "path": "results/hmm/frozen_spec.json",
+        "sha256": "262746c344b812741077508306241f8544ea05e96eb397370ab018cca15f3612",
+        "status": "frozen"
+      },
+      "parameter_sets": {
+        "refit_dev_val": "primary (D1 = b), results/hmm/refit_v1/models_refit_dev_val.npz",
+        "no_refit": "sensitivity (D1 = a), results/hmm/refit_v1/models_no_refit.npz"
+      }
+    },
+    "K4_full": {
+      "status": "exploratory (A1.8)",
+      "spec": {
+        "path": "results/hmm/frozen_spec_v2_draft.json",
+        "sha256": "c22ed21c829563f0a6fb0889740daa4fb41deb25222fdb799ad52ed2de5ae9e0",
+        "status": "draft_for_team_review"
+      },
+      "parameter_sets": {
+        "no_refit": "development parameters of the draft spec v2",
+        "refit_dev_val": "further exploratory view: results/hmm/refit_v2_preview full refit"
+      },
+      "stability": {
+        "source": "results/hmm/stability_v1",
+        "rule": "A1.7: each state recurs (recall and precision >= 0.6) in >= 3 of the windows ending 2020, 2021, 2022, 2024, and stress has a negative mean term slope in all of them",
+        "recurrence_passes": false,
+        "stress_slope_negative_all_counted": false,
+        "k4_defensible": false
+      }
+    },
+    "comparisons": {
+      "K1_full": "required baseline",
+      "K2_full": "sensitivity (D3)",
+      "K5_full": "sensitivity (D3)",
+      "source": "results/hmm/refit_v1 (development fits from results/hmm/hmm_v3)"
+    },
+    "VAR1": {
+      "status": "reference (D2)",
+      "estimation": "least squares on consecutive pairs of standardized features within the fit splits; pairs touching a missing date excluded; Sigma = conditional MLE",
+      "fit_samples": {
+        "refit_dev_val": "development + validation",
+        "no_refit": "development"
+      },
+      "predictive": "one-step; two-step after a missing date; stationary density on the first date"
+    }
+  },
+  "decision_D1": {
+    "primary": "refit_dev_val",
+    "sensitivity": "no_refit"
+  },
+  "input_runs": {
+    "results/hmm/refit_v1": "b83fe43637c44a998c4296c37918ff40",
+    "results/hmm/refit_v2_preview": "6b8e70401a9c418abe2ad47920f320ba",
+    "results/hmm/hmm_v3": "69d838fd3d754995afb15da89e0db782",
+    "results/splines/full_study_v1 (feature handoff)": "full_study_73624934ffb6",
+    "results/hmm/stability_v1": "run.json sha256 4da5aa896115f047eb07dbaa5018cd4e2743a9bd4e7813437198597f03940d5d",
+    "results/hmm/k_checks_v1": "run.json sha256 ccbf827981e649e983b812d8422a852689e74481598f3bc5b4af9843ffc0b310"
+  },
+  "input_files_sha256": {
+    "results/hmm/frozen_spec.json": "262746c344b812741077508306241f8544ea05e96eb397370ab018cca15f3612",
+    "results/hmm/frozen_spec_v2_draft.json": "c22ed21c829563f0a6fb0889740daa4fb41deb25222fdb799ad52ed2de5ae9e0",
+    "results/splines/daily_features.parquet": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "data/processed/underlying_daily.parquet": "7d2512c836fcda00a5283f06a534deb14f0d79a7f2b9068293e0948f3cebdead",
+    "results/hmm/refit_v1/run.json": "5664bf2c40f596958078e7553550bcd7ebfb3be9892eedc07de735af7b2a2368",
+    "results/hmm/refit_v1/models_refit_dev_val.npz": "986a4e10fcf48c5a98121431dd5efd01dc029fd7953b6a0b1f6727ad2fe64ec4",
+    "results/hmm/refit_v1/models_no_refit.npz": "3eb8d64fc016f9d86cd5494975196301c468407195fd8133c3ce2f81c26a1fcf",
+    "results/hmm/refit_v2_preview/run.json": "d3b31cfc33e52aad2aa0d542117814bdc19abbf0ee5cb55f57d4ef4c12427ca1",
+    "results/hmm/refit_v2_preview/models_refit_dev_val.npz": "c7684acd3104356acf6059cd284e7457ec7361fbf1b6223105a352b070cab79f",
+    "results/hmm/refit_v2_preview/models_no_refit.npz": "f06b3b39470c1a38591c346eda0438e58f2f2189240f763d5eaa2abfdd984cfb",
+    "results/hmm/hmm_v3/models.npz": "b69f44383c1dc1121227de57b66e1f813fcda0f954fc8cac6c13961ea7bdb314",
+    "results/hmm/hmm_v3/run.json": "9314aff1168bb7b2b15d05efb13e8c2705bcd6139a0da7fcc22b27449d252d97",
+    "results/hmm/stability_v1/run.json": "4da5aa896115f047eb07dbaa5018cd4e2743a9bd4e7813437198597f03940d5d",
+    "results/hmm/stability_v1/states.csv": "98649e37e2390fac19307a65732b05b414db77b5377a10c02a79bac2072f56c3",
+    "results/hmm/k_checks_v1/run.json": "ccbf827981e649e983b812d8422a852689e74481598f3bc5b4af9843ffc0b310"
+  },
+  "window": {
+    "target_split": "evaluation",
+    "first_date": "2015-09-01",
+    "last_date": "2025-08-29",
+    "n_rows": 2514,
+    "n_observed": 2513,
+    "splits_loaded": [
+      "development",
+      "validation",
+      "evaluation"
+    ],
+    "target_start": "2025-01-02"
+  },
+  "checks": {
+    "inputs": [
+      {
+        "check": "K3 spec is frozen",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K4 spec is the draft v2",
+        "passed": true,
+        "detail": "evaluated as exploratory"
+      },
+      {
+        "check": "features match the K3 spec",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "features match the K4 spec",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K3 and K4 specs share the transform",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "window ends on the target split's last date",
+        "passed": true,
+        "detail": "target evaluation, window 2015-09-01..2025-08-29"
+      },
+      {
+        "check": "window holds no later split",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "results/hmm/refit_v1 uses the spec transform",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "results/hmm/refit_v1 used the same feature table",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "results/hmm/refit_v2_preview uses the spec transform",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "results/hmm/refit_v2_preview used the same feature table",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K3 no_refit equals the frozen spec parameters",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K4 no_refit equals the draft spec v2 parameters",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K1_full no_refit equals the results/hmm/hmm_v3 development fit",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K2_full no_refit equals the results/hmm/hmm_v3 development fit",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K5_full no_refit equals the results/hmm/hmm_v3 development fit",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K1 in results/hmm/refit_v2_preview (refit_dev_val) equals K1 in results/hmm/refit_v1",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "K1 in results/hmm/refit_v2_preview (no_refit) equals K1 in results/hmm/refit_v1",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "saved_outputs": [
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K1_full",
+        "parameter_set": "refit_dev_val",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K2_full",
+        "parameter_set": "refit_dev_val",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K3_full",
+        "parameter_set": "refit_dev_val",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K5_full",
+        "parameter_set": "refit_dev_val",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K1_full",
+        "parameter_set": "no_refit",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K2_full",
+        "parameter_set": "no_refit",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K3_full",
+        "parameter_set": "no_refit",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v1",
+        "model": "K5_full",
+        "parameter_set": "no_refit",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v2_preview",
+        "model": "K4_full",
+        "parameter_set": "refit_dev_val",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      },
+      {
+        "run": "results/hmm/refit_v2_preview",
+        "model": "K4_full",
+        "parameter_set": "no_refit",
+        "dates_aligned": true,
+        "max_abs_loglik_difference": 0.0,
+        "max_abs_filtered_probability_difference": 0.0,
+        "filtered_state_agreement": 1.0,
+        "max_abs_smoothed_probability_difference": 0.0,
+        "viterbi_agreement": 1.0,
+        "passed": true
+      }
+    ]
+  },
+  "methods": {
+    "newey_west_lag": 21,
+    "bootstrap": "moving blocks of 21 days, 4000 replications, seed 6416",
+    "reading": "|mean d| < 1 SE none; 1-2 SE weak; > 2 SE clear (Newey-West SE)",
+    "forward_rv": "sqrt(252) * sd(log returns t+1..t+21), ddof 1; complete windows only",
+    "hac_regressions": "Bartlett lag 21 on the trading-date grid"
+  },
+  "spline_evaluation": {
+    "path": "results/evaluation/splines/eval_v1/split_summary.csv",
+    "sha256": "4bbb7d68f5ac60ca6302f0548795b001204a6a765266435eec6f962c2f7ecfe7",
+    "run_id": "03e433e27a47486d9255a9743840f9dd"
+  },
+  "figures": {
+    "figures": [
+      "timeline_K3_full_refit_dev_val",
+      "evaluation_filtered_K3_full_refit_dev_val",
+      "timeline_K3_full_no_refit",
+      "evaluation_filtered_K3_full_no_refit",
+      "timeline_K4_full_refit_dev_val",
+      "evaluation_filtered_K4_full_refit_dev_val",
+      "timeline_K4_full_no_refit",
+      "evaluation_filtered_K4_full_no_refit",
+      "forward_rv_by_state",
+      "example_surfaces_K3_full_refit_dev_val"
+    ],
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "example_surfaces": {
+      "dates": {
+        "calm": "2024-12-10",
+        "stressed_steep_skew": "2020-11-05"
+      },
+      "options_files": {
+        "2024-12-10": "data/processed/options/2024-12.parquet",
+        "2020-11-05": "data/processed/options/2020-11.parquet"
+      },
+      "surface_fits": "results/splines/full_study_v1/surface_fits.npz"
+    },
+    "k_selection_copied_from": [
+      "results/hmm/k_checks_v1/pseudo_residual_acf.pdf",
+      "results/hmm/k_checks_v1/pseudo_residual_acf.png",
+      "results/hmm/k_checks_v1/pseudo_residual_qq.pdf",
+      "results/hmm/k_checks_v1/pseudo_residual_qq.png"
+    ]
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1",
+    "matplotlib": "3.10.6",
+    "pyarrow": "21.0.0"
+  }
+}

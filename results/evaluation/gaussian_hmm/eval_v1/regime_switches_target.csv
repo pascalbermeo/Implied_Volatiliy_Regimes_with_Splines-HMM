@@ -1,0 +1,13 @@
+model,model_status,parameter_set,parameter_role,inference,period,period_start,period_end,n_dates,n_switches,n_episodes
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,filtered (real-time),evaluation,2025-01-02,2025-08-29,165,10,11
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,165,6,7
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,165,6,7
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,filtered (real-time),evaluation,2025-01-02,2025-08-29,165,8,9
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,165,6,7
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,165,6,7
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",filtered (real-time),evaluation,2025-01-02,2025-08-29,165,8,9
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",smoothed (retrospective),evaluation,2025-01-02,2025-08-29,165,5,6
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,165,5,6
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),filtered (real-time),evaluation,2025-01-02,2025-08-29,165,8,9
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),smoothed (retrospective),evaluation,2025-01-02,2025-08-29,165,8,9
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,165,6,7

@@ -1,0 +1,97 @@
+model,model_status,parameter_set,inference,period,month,n_dates,total,mean_per_date
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-01,20,-64.98054714285806,-3.2490273571429027
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-02,19,-62.15233133620677,-3.271175333484567
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-03,21,-99.20550234746028,-4.724071540355252
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-04,21,-155.44172873973665,-7.401987082844602
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-05,21,-60.549557285133666,-2.883312251673032
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-06,20,-56.8442351611747,-2.842211758058735
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-07,22,-62.50782924634389,-2.841264965742904
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,2025-08,21,-60.93624518223564,-2.90172596105884
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-01,20,-50.71337864602805,-2.5356689323014026
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-02,19,-46.488292938722786,-2.446752259932778
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-03,21,-112.71202943813316,-5.36723949705396
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-04,21,-99.38121687413883,-4.732438898768516
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-05,21,-65.52260319861092,-3.1201239618386154
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-06,20,-41.982853685506456,-2.0991426842753227
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-07,22,-35.04676532124655,-1.5930347873293889
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-08,21,-27.781834174037954,-1.3229444844779978
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-01,20,-66.07954870220594,-3.303977435110297
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-02,19,-52.54342001332777,-2.7654431585961983
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-03,21,-91.29089149718257,-4.347185309389646
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-04,21,-94.95319935526454,-4.521580921679264
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-05,21,-72.81112918642674,-3.467196627925083
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-06,20,-43.461417624468055,-2.1730708812234028
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-07,22,-34.94880172660067,-1.588581896663667
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,2025-08,21,-23.755049166087453,-1.131192817432736
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-01,20,-21.774568265392134,-1.0887284132696067
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-02,19,-40.40175097061167,-2.126407945821667
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-03,21,-106.97296856388594,-5.093950883994569
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-04,21,-83.78762859379532,-3.989887075895015
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-05,21,-73.7883790236742,-3.513732334460676
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-06,20,-57.820856667473976,-2.8910428333736986
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-07,22,-13.938341021888942,-0.6335609555404065
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,2025-08,21,-38.17772433040443,-1.8179868728764015
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-01,20,-27.215199834593008,-1.3607599917296505
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-02,19,-46.368632727832875,-2.440454354096467
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-03,21,-81.28289261111107,-3.870613933862432
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-04,21,-93.69069965837511,-4.4614618884940525
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-05,21,-71.61129073059861,-3.4100614633618385
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-06,20,-54.58619161275306,-2.7293095806376533
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-07,22,-14.171608886778756,-0.6441640403081252
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,2025-08,21,-38.73105765375227,-1.8443360787501082
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-01,20,23.139860586105776,1.1569930293052888
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-02,19,23.515410900620164,1.237653205295798
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-03,21,10.054772056370584,0.4787986693509802
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-04,21,-157.77418131386108,-7.513056253041004
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-05,21,24.87490707622368,1.1845193845820798
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-06,20,27.81135224321776,1.3905676121608879
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-07,22,40.68241226182638,1.8492005573557444
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,2025-08,21,29.250191431679955,1.3928662586514264
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,-60.96516389441716,-3.048258194720858
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,-60.26027025660448,-3.171593171400236
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,-98.12187924745189,-4.672470440354852
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-160.70972152365624,-7.6528438820788685
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,-59.055012995632715,-2.81214347598251
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,-55.2612383126994,-2.76306191563497
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,-59.326636639654254,-2.696665301802466
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,-58.95601631415631,-2.8074293482931574
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,-39.433833335637836,-1.9716916667818918
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,-42.82986829929891,-2.2542035946999426
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,-104.80884858903917,-4.990897551859009
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-99.9945697773501,-4.761646179873814
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,-60.94397543208089,-2.902094068194328
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,-41.37236276513029,-2.0686181382565145
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,-30.11621252926873,-1.3689187513303969
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,-28.073279315476476,-1.3368228245464988
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,-35.98675617422884,-1.7993378087114418
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,-38.12741935133996,-2.0067062816494716
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,-85.887889768973,-4.089899512808238
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-98.08980951295369,-4.670943310140652
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,-46.43808163828501,-2.211337220870715
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,-33.08206386123438,-1.6541031930617192
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,-31.80664248587103,-1.4457564766305013
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,-35.91970794787311,-1.7104622832320526
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,-23.29233225255107,-1.1646166126275534
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,-52.36859171977582,-2.756241669461885
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,-89.28818895706789,-4.251818521765138
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-90.17190703246915,-4.293900334879483
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,-62.9363645665799,-2.9969697412657093
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,-28.27138558178358,-1.413569279089179
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,-7.5795398991704115,-0.34452454087138235
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,-16.161629894397763,-0.7696014235427506
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,-20.551943306077867,-1.0275971653038933
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,-48.67070847452543,-2.5616162355013388
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,-86.51612686993681,-4.119815565235086
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-89.7641132615585,-4.2744815838837384
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,-59.71604705850301,-2.843621288500143
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,-45.72800432600874,-2.2864002163004367
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,-16.84143097596734,-0.7655195898166973
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,-37.25525711988729,-1.7740598628517756
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-01,20,24.960557174712783,1.248027858735639
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-02,19,24.601356203206237,1.294808221221381
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-03,21,11.501191178563845,0.5476757704078021
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-04,21,-167.1283575515824,-7.95849321674202
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-05,21,26.098585915009934,1.2427898054766635
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-06,20,29.60922568395673,1.4804612841978364
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-07,22,42.329138205597005,1.9240517366180456
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,2025-08,21,31.080475422319118,1.4800226391580533
