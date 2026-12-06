@@ -1,0 +1,34 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{ISYE 6416: Computational Statistics}
+\fancyhead[R]{Project Report}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.55em}{0.1em}
+
+\title{\vspace{-1.5em}\textbf{Modeling S\&P500 Implied Volatility Regimes with Splines and HMM}\\[0.25em]\large Project Report}
+\author{\small Team Members\\[0.3em] Thomas Noe \quad Pascal Bermeo \quad Qiuxuan Song \quad Alisa Priyadarsini}
+\date{\small Due December 11, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\input{sections/introduction}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/conclusion}
+\input{sections/references}
+
+\end{document}

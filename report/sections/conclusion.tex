@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+\subsection{Summary}
+Penalized tensor-product splines reconstruct daily S\&P~500 IV surfaces with about 0.3--0.4 volatility points of held-out error and provide four stable features. A Gaussian HMM on these features recovers an interpretable calm / elevated / stressed ladder in IV level, but it cannot pin down the number of states and its residuals are strongly autocorrelated. Adding a shared VAR(1) term (MS-VAR) fixes the autocorrelation, identifies three stable shock regimes (calm, turbulent, crisis), and improves 2025 predictive log-likelihood by about 4.3 units per day over the HMM.
+
+\subsection{Limitations and Future Work}
+The HMM and MS-VAR regimes answer different questions (level phases vs.\ shock intensity), so the HMM remains useful for describing long phases. The crisis regime rests on few dates, mostly March 2020, and $\Phi$ is close to a unit root, so long-run regime means are not meaningful. The evaluation period has only 165 dates and one stress episode. Spline features carry small estimation noise, visible as mild negative autocorrelation in skew and term slope. Future work could model the spline coefficients directly, add realized volatility or returns as observations, allow regime-specific dynamics, and evaluate on a longer out-of-sample period.

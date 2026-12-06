@@ -1,0 +1,7 @@
+\section{Introduction}
+
+The implied volatility (IV) surface of S\&P~500 index options summarizes how the market prices risk across strikes and maturities. Its level, skew, smile curvature and term structure move together, and practitioners often describe these movements in terms of ``calm'' and ``stressed'' market regimes. Raw option quotes, however, are irregular: strikes and maturities change every day, so the surface cannot be compared across dates without first being put on a common grid.
+
+This project builds a two-stage pipeline. First, each day's quotes are fitted with a penalized tensor-product B-spline surface, from which four interpretable features are read at fixed coordinates. Second, the daily feature vector is modeled with latent-regime time-series models: a Gaussian-emission hidden Markov model (HMM), as proposed, and a Markov-switching vector autoregression (MS-VAR), added after diagnostics showed that the HMM leaves strong serial correlation unexplained.
+
+Our goals are to (i) reconstruct daily surfaces accurately, (ii) identify a small number of persistent, interpretable regimes, and (iii) test, on data never used for any modeling choice (January--August 2025), whether the regimes and their predictive densities generalize.
