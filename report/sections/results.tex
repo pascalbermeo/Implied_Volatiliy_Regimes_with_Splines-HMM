@@ -1,0 +1,52 @@
+\section{Results}
+
+\subsection{Spline Surface Fit}
+The selected surface reduced held-out error by more than half relative to the pilot baseline on 2023 confirmation dates (mean daily RMSE 0.30 vs.\ 0.79 volatility points). Errors stayed stable out of sample (Table~\ref{tab:spline}); the largest errors are at short maturities (7--30 days). Feature extraction succeeded on 2,513 of 2,514 dates.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrr}\hline
+Split & Dates & Mean daily RMSE & Mean daily MAE$^*$ & Constant-IV baseline RMSE\\\hline
+Development & 2,097 & 0.382 & 0.258 & 8.49\\
+Validation (2024) & 252 & 0.311 & 0.211 & 8.02\\
+Evaluation (2025) & 165 & 0.365 & 0.227 & 8.07\\\hline
+\end{tabular}
+\caption{Held-out surface reconstruction error, volatility points. $^*$Pooled MAE.}\label{tab:spline}
+\end{table}
+
+\subsection{Regime Model Selection}
+For the Gaussian HMM, BIC fell monotonically through $K=8$ and the 2024 score did not settle (full covariance: $-3.89$ at $K=1$, $-3.65$ at $K=3$, $-3.31$ at $K=5$, $-3.53$ at $K=8$ per date). Restart stability dropped quickly (100\% of restarts reached the best optimum at $K=2$, 38\% at $K=3$, 4\% at $K=5$), and lag-1 autocorrelation of pseudo-residuals stayed at 0.80--0.93 for every $K$. Following the pragmatic procedure, the team froze $K=3$ with full covariance. A later, broader initialization search found higher optima for every $K\ge2$, and an exploratory $K=4$ failed the expanding-window stability test, so HMM state counts beyond three are not well identified.
+
+For the MS-VAR, a plain VAR(1) already scored $+0.91$ per date on 2024, about 4.2 units above the best HMM. $K=2$ and $K=3$ were perfectly identified (601/601 starts), $K=4$ was not (next optimum 1.3 units lower, ARI 0.63). $K=3$ was eligible and had the highest 2024 score (2.305 vs.\ 2.149 for $K=2$; difference 4.0 Newey--West SE), so $K=3$ was frozen. Its pseudo-residuals have lag-1 autocorrelation between $-0.17$ and $0.00$ and near-Gaussian margins; $\rho(\Phi)\approx0.99$.
+
+\subsection{Regime Characteristics}
+The two models find different kinds of regimes (Table~\ref{tab:regimes}). HMM states are long \emph{level} phases ordered by ATM IV, with expected durations of 36--54 days; the calm state has an upward term slope and strong smile curvature. MS-VAR regimes are \emph{shock} regimes that separate how violently the surface moves day to day, with durations of days to weeks; persistence in the level is carried by $\Phi$. The MS-VAR transitions form a ladder: calm $\leftrightarrow$ turbulent $\leftrightarrow$ crisis, with crisis never exiting directly to calm.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llrrrr}\hline
+Model & Regime & Share (dev.) & Mean ATM IV & Expected duration & Forward 21d RV$^\dagger$\\\hline
+HMM $K=3$ & calm & 49\% & 10.8\% & 52 d & 11.2\%\\
+ & elevated, flat smile & 34\% & 17.7\% & 36 d & 18.2\%\\
+ & stressed, steep skew & 17\% & 22.6\% & 54 d & 21.6\%\\\hline
+MS-VAR $K=3$ & calm & 71\% & 13.1\% & 13 d & 12.9\%\\
+ & turbulent & 27\% & 20.9\% & 5.5 d & 19.1\%\\
+ & crisis & 1.6\% & 43.9\% & 8 d & 49.4\%\\\hline
+\end{tabular}
+\caption{Frozen $K=3$ regimes (development parameters). $^\dagger$Mean forward 21-day realized volatility by filtered (real-time) regime, 2015--2025.}\label{tab:regimes}
+\end{table}
+
+\subsection{2025 Evaluation, Insights and Potential Impact}
+On the 165 evaluation dates (Table~\ref{tab:eval}), the MS-VAR beats every HMM, and the gap is large and precise: $+4.26$ per date over the pre-registered HMM (Newey--West SE 0.21; better on 160 of 165 days). It also beats VAR(1) by $+1.68$ per date (SE 0.55), so regime switching adds value beyond the dynamics. Over 2015--2025, filtered (real-time) regimes of both models order forward realized volatility correctly, although within 2025 the HMM elevated and stressed states are not separated; the MS-VAR flagged the April 2025 tariff sell-off as crisis on 6 dates (April 4--14). Refitting on development plus 2024 changed MS-VAR scores by less than 0.03 per date, whereas it reorganized the HMM's states.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrr}\hline
+Model (2025) & Log-lik per date & Worst day\\\hline
+MS-VAR $K=3$ (no refit) & 1.81 & $-10.1$\\
+VAR(1) & 0.13 & $-61.5$\\
+HMM $K=3$ (refit, pre-registered) & $-2.46$ & $-10.1$\\
+HMM $K=4$ (refit, exploratory) & $-2.24$ & $-11.1$\\
+HMM $K=1$ (single Gaussian) & $-3.71$ & $-27.8$\\\hline
+\end{tabular}
+\caption{One-step predictive log-likelihood on January--August 2025.}\label{tab:eval}
+\end{table}
+
+The main insight is that the IV surface's day-to-day persistence must be modeled explicitly; once it is, three regimes are enough and they are stable over time. For risk management, the filtered MS-VAR regime is a usable real-time indicator of surface turbulence.
