@@ -1,0 +1,126 @@
+{
+  "run_id": "69d838fd3d754995afb15da89e0db782",
+  "created_utc": "2026-12-05T02:52:04.780067+00:00",
+  "input": {
+    "features_path": "results/splines/daily_features.parquet",
+    "features_sha256": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "spline_study_run_id": "full_study_73624934ffb6",
+    "spline_candidate_id": "short9_x1e-06_t1e-06",
+    "feature_definition_version": "finite_differences_30d_90d_h0.05_v1"
+  },
+  "feature_order": [
+    "atm_level",
+    "downside_skew",
+    "curvature",
+    "term_structure"
+  ],
+  "transform": {
+    "log_atm_level": true,
+    "standardization": {
+      "mean": [
+        -1.929548910240905,
+        0.9308445292325754,
+        7.796453132280401,
+        0.06328314608880022
+      ],
+      "std": [
+        0.3838071554334804,
+        0.1847558462416822,
+        6.5066115057139005,
+        0.10615338825599319
+      ]
+    },
+    "fitted_on": "development"
+  },
+  "missing_dates": {
+    "dates": [
+      "2017-08-17"
+    ],
+    "policy": "kept in the sequence; emission likelihood set to 1 so the state transitions through the date without evidence (no imputation, no dropping)"
+  },
+  "time_index": "one step per trading date in the handoff; weekends/holidays are not modeled as gaps",
+  "training": {
+    "split": "development",
+    "state_counts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "covariance_types": [
+      "full"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "max_iter": 500,
+    "tol": 1e-06,
+    "initialization": "k-means++ means, cluster covariances, self-transition 0.95"
+  },
+  "selection": {
+    "split": "validation",
+    "selected": "K5_full"
+  },
+  "evaluation_split_untouched_for_selection": true,
+  "inference_outputs": {
+    "filtered_p*": "P(s_t | y_1..y_t), real-time",
+    "smoothed_p*": "P(s_t | y_1..y_T), retrospective",
+    "viterbi_state": "most likely path given all dates, retrospective"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1"
+  }
+}

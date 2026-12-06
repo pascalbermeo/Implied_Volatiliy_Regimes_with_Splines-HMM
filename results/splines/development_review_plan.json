@@ -1,0 +1,35 @@
+{
+  "created_at_utc": "2026-11-30T22:39:31.676163+00:00",
+  "purpose": "Diagnostic assessment of fixed spline baseline across calendar-selected development months; no tuning or final assessment.",
+  "existing_month": "2015-09",
+  "additional_months": [
+    "2016-03",
+    "2017-06",
+    "2018-09",
+    "2019-12",
+    "2020-03",
+    "2021-06",
+    "2022-09",
+    "2023-12"
+  ],
+  "selection_rule": "One month per complete development year, rotating March, June, September, December; fixed before inspecting these pilot outcomes.",
+  "config": {
+    "degree": 3,
+    "n_basis_x": 9,
+    "n_basis_t": 7,
+    "x_min": -0.3,
+    "x_max": 0.3,
+    "t_min": 0.019178082191780823,
+    "t_max": 1.0,
+    "penalty_x": 0.0001,
+    "penalty_t": 0.0001,
+    "ridge": 1e-10
+  },
+  "seed": 6416,
+  "feature_definition_version": "finite_differences_30d_90d_h0.05_v1",
+  "excluded_periods": [
+    "validation: 2024",
+    "evaluation: 2025-01 through 2025-08"
+  ],
+  "interpretation": "Calendar coverage, not a random sample or a full-development-period performance estimate. If outcomes inform later settings, these dates become development evidence, not an independent score for the selected model."
+}

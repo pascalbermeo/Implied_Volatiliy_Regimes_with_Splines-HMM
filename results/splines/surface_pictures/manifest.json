@@ -1,0 +1,43 @@
+{
+  "dates": [
+    "2017-06-15",
+    "2020-03-16",
+    "2024-06-14"
+  ],
+  "candidate_id": "short9_x1e-06_t1e-06",
+  "fit_role": "all_eligible",
+  "refitted": false,
+  "display_domain": {
+    "x": [
+      -0.2,
+      0.2
+    ],
+    "days": [
+      7,
+      180
+    ]
+  },
+  "support": "Unsupported grid points masked using observed maturity/strike ranges.",
+  "dots": "At most 250 eligible observed options per date, random seed 6416; display only.",
+  "inputs": {
+    "results/splines/comparison_v1/stability/short9_x1e-06_t1e-06_surfaces.npz": "f6ed7e55b84ed8fb977b19f7cf5dbf5d4a886249acdd94f15bbc72abb8cf60b3",
+    "data/processed/options/2017-06.parquet": "ab7ab64e15fad650fc259c997857206eb2da716ca2d9aeb259ab5e676ae8bb1e",
+    "data/processed/options/2020-03.parquet": "3bc5d29081ca78ec18d58c51e4ffee77a721a2b053da68c85feeacb8c7fcc1e5",
+    "results/splines/comparison_v1/validation/surface_fits.npz": "efbfeb73435cac7043f93477bc60758e0fdfc0ce42dca0993a31236884256324",
+    "data/processed/options/2024-06.parquet": "b7e648651af122781dd2824681a08c33ff7eebb450de9a3a9f1b5888e80f9f2b"
+  },
+  "spec_sha256": "828f9b9059bea1ffd0a9ae47a953847959fe2b3e18123eb8af51cd6cdf92029e",
+  "script_sha256": "c0cb0b0cdf4629138eeca4b4e1f1cce83e74f6822f5b6d22db0dd3741a4314c7",
+  "artifacts": {
+    "surface_2017-06-15.pdf": "d8ff542caa9db5deb5548ad5501eacb8d90832597bf9fff03a9178fc4bc06317",
+    "surface_2017-06-15.png": "8034254c66e3a8ef401afb86d10adba4ec28dc48318477a201ce792471f9803f",
+    "surface_2020-03-16.pdf": "a0860f7f26437cbf38dc59c9730e41182e3cf57fcf9a1b7db2fb2e76da4a9fac",
+    "surface_2020-03-16.png": "04338e0dd9d274493a8f460f839e487b01967be1cbd503584485e046b74c4db4",
+    "surface_2024-06-14.pdf": "a03a812b8acae2ddee3a7fe8700ef6e91af5d62550b6410a39e514bfa8d39c01",
+    "surface_2024-06-14.png": "c904c806077042f1928ebf1b9a2948e3e6190c6f311d586a97c1042fd13c17ef",
+    "surface_comparison.pdf": "e72e39ab92f6539b2b641cf3ebc15fc7266004faa38a7beb149d363a2f6e47d0",
+    "surface_comparison.png": "5c36c3d7b5f0b7ea1a6775c90d0bf265825eec26fad1e9e2123ec25060d1bc9e",
+    "surface_slices.pdf": "f65665e28151b4236fbdb798dbb6f093b67afdfe8f33f5159f68dc07acc683f7",
+    "surface_slices.png": "8f2f68a9bd181b4d5af1feca4629c5c3358fab06bfdd25bd5bebfd3e0189a47a"
+  }
+}

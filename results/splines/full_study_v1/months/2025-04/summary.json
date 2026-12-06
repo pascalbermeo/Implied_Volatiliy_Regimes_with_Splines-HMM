@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2025-04_b092802b",
+  "month": "2025-04",
+  "n_dates": 21,
+  "n_eligible": 189250,
+  "feature_status_counts": {
+    "ok": 21
+  },
+  "score_status_counts": {
+    "ok": 21
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; evaluation; fixed frozen model",
+  "n_heldout": 36229,
+  "pooled_rmse": 0.0037355396304050363,
+  "pooled_mae": 0.002272426807608532,
+  "mean_daily_rmse": 0.0036897038397646657,
+  "mean_daily_mae": 0.002266398826594114,
+  "constant_baseline_pooled_rmse": 0.09333875285872693,
+  "constant_baseline_pooled_mae": 0.06845812143268436,
+  "n_locally_supported": 35791,
+  "supported_pooled_rmse": 0.003646527097314132,
+  "n_nonpositive_predictions": 0
+}

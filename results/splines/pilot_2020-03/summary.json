@@ -1,0 +1,24 @@
+{
+  "run_id": "pilot_2020-03_edab3b77",
+  "month": "2020-03",
+  "n_dates": 22,
+  "n_eligible": 137784,
+  "feature_status_counts": {
+    "ok": 22
+  },
+  "score_status_counts": {
+    "ok": 22
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option fit; development pilot, not a forecasting or final evaluation result",
+  "n_heldout": 26008,
+  "pooled_rmse": 0.018077893609052823,
+  "pooled_mae": 0.012040727267026565,
+  "mean_daily_rmse": 0.017093745760924157,
+  "mean_daily_mae": 0.012146999935768116,
+  "constant_baseline_pooled_rmse": 0.15847264432297925,
+  "constant_baseline_pooled_mae": 0.12621204099831398,
+  "n_locally_supported": 25648,
+  "supported_pooled_rmse": 0.017886790657182166,
+  "n_nonpositive_predictions": 0
+}

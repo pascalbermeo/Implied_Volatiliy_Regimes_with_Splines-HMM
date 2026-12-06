@@ -1,0 +1,40 @@
+{
+  "selected_candidate_id": "short9_x1e-06_t1e-06",
+  "selected_config": {
+    "degree": 3,
+    "n_basis_x": 9,
+    "n_basis_t": 9,
+    "x_min": -0.3,
+    "x_max": 0.3,
+    "t_min": 0.019178082191780823,
+    "t_max": 1.0,
+    "penalty_x": 1e-06,
+    "penalty_t": 1e-06,
+    "ridge": 1e-10,
+    "interior_knots_t": [
+      0.038356164383561646,
+      0.0821917808219178,
+      0.1643835616438356,
+      0.2465753424657534,
+      0.4931506849315068
+    ]
+  },
+  "baseline_id": "uniform7_x1e-04_t1e-04",
+  "reference_feature_scales": {
+    "atm_level": 0.14967705540725962,
+    "downside_skew": 0.21987296478980498,
+    "curvature": 7.972660633324924,
+    "term_structure": 0.2561210279568322
+  },
+  "stability_checks": [
+    {
+      "candidate_id": "short9_x1e-06_t1e-06",
+      "passed": true,
+      "maximum_scaled_rms": 0.01116105854459573,
+      "maximum_scaled_p95": 0.020914210798532486
+    }
+  ],
+  "selected_at_utc": "2026-11-30T23:01:16.488503+00:00",
+  "selection_data": "Tuning dates and feature sensitivity only; confirmation and 2024 option inputs not yet read.",
+  "plan_sha256": "7280fe256e0abd6b96f0e81e5f31d3ce16a44394dae40d121a4c8fcd9fb603c7"
+}

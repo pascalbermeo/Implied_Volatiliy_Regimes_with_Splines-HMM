@@ -1,0 +1,24 @@
+{
+  "run_id": "pilot_2015-09_8f332f54",
+  "month": "2015-09",
+  "n_dates": 21,
+  "n_eligible": 58375,
+  "feature_status_counts": {
+    "ok": 21
+  },
+  "score_status_counts": {
+    "ok": 21
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option fit; development pilot, not a forecasting or final evaluation result",
+  "n_heldout": 10900,
+  "pooled_rmse": 0.010030122346307544,
+  "pooled_mae": 0.005603622120870075,
+  "mean_daily_rmse": 0.009728144570208288,
+  "mean_daily_mae": 0.005582743154159436,
+  "constant_baseline_pooled_rmse": 0.09702656752044625,
+  "constant_baseline_pooled_mae": 0.07766101246658368,
+  "n_locally_supported": 10692,
+  "supported_pooled_rmse": 0.009805053799482353,
+  "n_nonpositive_predictions": 0
+}

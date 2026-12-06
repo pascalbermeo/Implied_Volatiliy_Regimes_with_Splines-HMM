@@ -1,0 +1,37 @@
+model,model_status,parameter_set,inference,split,n_dates,total,mean_per_date,in_fit_sample,target_split
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),development,2096,-9716.188365005892,-4.635586052006627,True,False
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),validation,252,-979.6962453724759,-3.887683513382841,False,False
+K1_full,comparison: required baseline,no_refit,one-step predictive (prospective),evaluation,165,-622.6179764411496,-3.773442281461513,False,True
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),development,2096,-7230.420579996935,-3.449628139311515,True,False
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),validation,252,-921.6793741766137,-3.6574578340341812,False,False
+K2_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,165,-479.6289742764247,-2.906842268341968,False,True
+K3_full,pre-registered,no_refit,one-step predictive (prospective),development,2096,-6193.516966279933,-2.954922216736609,True,False
+K3_full,pre-registered,no_refit,one-step predictive (prospective),validation,252,-920.1245150989008,-3.6512877583289716,False,False
+K3_full,pre-registered,no_refit,one-step predictive (prospective),evaluation,165,-479.84345727156375,-2.9081421652822046,False,True
+K4_full,exploratory,no_refit,one-step predictive (prospective),development,2096,-5224.776814256584,-2.4927370297025684,True,False
+K4_full,exploratory,no_refit,one-step predictive (prospective),validation,252,-828.5668727332445,-3.287963780687478,False,False
+K4_full,exploratory,no_refit,one-step predictive (prospective),evaluation,165,-436.6622174371266,-2.646437681437131,False,True
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),development,2096,-4645.314294440733,-2.2162759038362276,True,False
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),validation,252,-865.1320576206708,-3.4330637207169477,False,False
+K5_full,comparison: sensitivity (D3),no_refit,one-step predictive (prospective),evaluation,165,-427.65757371579474,-2.591864083126029,False,True
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),development,2096,335.3402464160994,0.15999057558020008,True,False
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),validation,252,229.16467700918764,0.9093836389253478,False,False
+VAR1,reference: persistence (D2),no_refit,one-step predictive (prospective),evaluation,165,21.55472524218322,0.13063469843747405,False,True
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),development,2096,-9745.697424705464,-4.649664801863294,True,False
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),validation,252,-916.7469743129237,-3.6378848187020782,True,False
+K1_full,comparison: required baseline,refit_dev_val,one-step predictive (prospective),evaluation,165,-612.6559391842725,-3.7130662980865,False,True
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),development,2096,-7300.379929243036,-3.483005691432746,True,False
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),validation,252,-753.7649312244014,-2.9911306794619104,True,False
+K2_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,165,-447.5729500432824,-2.712563333595651,False,True
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),development,2096,-6141.271288439388,-2.929995843721082,True,False
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),validation,252,-619.9374875512015,-2.4600693950444503,True,False
+K3_full,pre-registered,refit_dev_val,one-step predictive (prospective),evaluation,165,-405.338370740759,-2.4565961863076304,False,True
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),development,2096,-5308.800178111837,-2.5328245124579376,True,False
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),validation,252,-523.8164790447609,-2.0786368216061937,True,False
+K4_full,exploratory,refit_dev_val,one-step predictive (prospective),evaluation,165,-370.06993990379556,-2.242848120629064,False,True
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),development,2096,-4777.168048802113,-2.279183229390321,True,False
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),validation,252,-515.8999004723761,-2.0472218272713336,True,False
+K5_full,comparison: sensitivity (D3),refit_dev_val,one-step predictive (prospective),evaluation,165,-405.043631392465,-2.4548098872270607,False,True
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),development,2096,323.52528281536723,0.15435366546534696,True,False
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),validation,252,253.1126662362171,1.0044153422072108,True,False
+VAR1,reference: persistence (D2),refit_dev_val,one-step predictive (prospective),evaluation,165,23.05217223178325,0.1397101347380803,False,True

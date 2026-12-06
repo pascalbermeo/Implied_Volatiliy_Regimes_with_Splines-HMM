@@ -1,0 +1,60 @@
+{
+  "created_utc": "2026-12-05T06:13:23.750329+00:00",
+  "purpose": "Development-only checks for the number of states (Pohle et al. 2017, steps 2-4).",
+  "source_hmm_run": "results/hmm/hmm_v4",
+  "source_hmm_run_id": "c937d1446e68481c889faba07ec60c1b",
+  "features_sha256": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+  "data_used": "development split only (2015-09 to 2023-12); no 2024 or 2025 observations",
+  "n_development_observations": 2096,
+  "covariance_type": "full",
+  "state_counts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "log_atm_level": true,
+  "standardization": {
+    "mean": [
+      -1.929548910240905,
+      0.9308445292325754,
+      7.796453132280401,
+      0.06328314608880022
+    ],
+    "std": [
+      0.3838071554334804,
+      0.1847558462416822,
+      6.5066115057139005,
+      0.10615338825599319
+    ]
+  },
+  "seed_study": {
+    "seeds_per_random_strategy": 100,
+    "init_strategies": [
+      "kmeans++",
+      "segments",
+      "atm_quantile"
+    ],
+    "best_init_per_K": {
+      "2": "segments:63",
+      "3": "segments:34",
+      "4": "segments:22",
+      "5": "segments:94"
+    },
+    "max_iter": 500,
+    "tol": 1e-06,
+    "same_optimum_tolerance_loglik": 1.0
+  },
+  "definitions": {
+    "icl_viterbi": "-2 log p(y, s*) + p log n with s* the Viterbi path",
+    "icl_entropy": "BIC + 2 H(S | y), exact posterior path entropy",
+    "pseudo_residual": "Phi^-1 of the one-step predictive marginal CDF of each feature"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1"
+  }
+}

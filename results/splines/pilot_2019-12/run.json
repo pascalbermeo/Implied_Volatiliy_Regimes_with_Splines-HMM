@@ -1,0 +1,100 @@
+{
+  "run_id": "pilot_2019-12_1b5c2369",
+  "status": "complete",
+  "scope": "development_month_pilot; not the complete HMM handoff",
+  "month": "2019-12",
+  "created_at_utc": "2026-11-30T22:40:44.593312+00:00",
+  "config": {
+    "degree": 3,
+    "n_basis_x": 9,
+    "n_basis_t": 7,
+    "x_min": -0.3,
+    "x_max": 0.3,
+    "t_min": 0.019178082191780823,
+    "t_max": 1.0,
+    "penalty_x": 0.0001,
+    "penalty_t": 0.0001,
+    "ridge": 1e-10
+  },
+  "basis": {
+    "knots_x": [
+      -0.3,
+      -0.3,
+      -0.3,
+      -0.3,
+      -0.2,
+      -0.1,
+      0.0,
+      0.09999999999999998,
+      0.19999999999999996,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "knots_t": [
+      0.019178082191780823,
+      0.019178082191780823,
+      0.019178082191780823,
+      0.019178082191780823,
+      0.2643835616438356,
+      0.5095890410958904,
+      0.7547945205479452,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "coefficient_order": "C order: x-major, maturity-minor"
+  },
+  "feature_anchors": {
+    "downside_30d": [
+      -0.05,
+      0.0821917808219178
+    ],
+    "atm_30d": [
+      0.0,
+      0.0821917808219178
+    ],
+    "upside_30d": [
+      0.05,
+      0.0821917808219178
+    ],
+    "atm_90d": [
+      0.0,
+      0.2465753424657534
+    ]
+  },
+  "feature_definition_version": "finite_differences_30d_90d_h0.05_v1",
+  "model_roles": {
+    "score": "excludes heldout observations",
+    "features": "refit on all fitting-eligible observations of the same date"
+  },
+  "penalty_selection": "fixed provisional settings; no tuning on pilot holdout",
+  "holdout_fraction_target": 0.2,
+  "seed": 6416,
+  "holdout_method": "coordinate groups, stratified by exact maturity and fixed moneyness bins; at least one training group per stratum",
+  "input_files": {
+    "2019-12.parquet": "303deed636220199fdfafb13a956ec5b18e605142bae68ab1a0ed275827cdc6b",
+    "daily_summary.csv": "6790bc5dd2ba2d1263dfdc6fbe8175056faef050d8990c742528b11dcf27bc83"
+  },
+  "source_files": {
+    "fit_surfaces.py": "adac7e27fc23c90e846b8e6e4725a7911af1c24773daa20c16e50c17f47d2674",
+    "extract_features.py": "7fe6e7843929ce6188dff49be5d4953d83dae383a47bbe07df09dc34a632f61d",
+    "run_splines.py": "ef2a9ff2510b3ef42e2c711922deda4adf49f25101fe5d4c073b0d0094a380ef"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "19.0.1",
+    "scipy": "1.16.3"
+  },
+  "artifacts": {
+    "daily_features.parquet": "5390a75be98efd046590d662155f205c0f4b385c7179dbfd35611307825c721f",
+    "fit_diagnostics.csv": "7dbbc30d9bd2292df544bdfc7089b11305712fcdfe5cc5b42630bbb773fd1919",
+    "heldout_predictions.parquet": "e4f1221d3f4d8d4701d58c2388a8cc8f57616acd86bd196665f4c71fbb760da3",
+    "surface_fits.npz": "8adfb6b420172fe08523ed3577b42eb543b30833680a47e8534167920b5585dc",
+    "summary.json": "1b664c6892cd13f1941e643d4506a46ac2c9c28802f9ba1b2f487460ce025eea"
+  }
+}

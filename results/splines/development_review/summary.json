@@ -1,0 +1,46 @@
+{
+  "n_options": 171718,
+  "n_dates": 190,
+  "rmse": 0.010465722151251524,
+  "mae": 0.006311478481173023,
+  "bias": -7.102936413814436e-05,
+  "mean_daily_rmse": 0.009422283406079738,
+  "mean_daily_mae": 0.006206490067884207,
+  "baseline_rmse": 0.09865889220992327,
+  "absolute_error_p95": 0.021103775468259478,
+  "absolute_error_p99": 0.039424348486083116,
+  "max_absolute_error": 0.21725796436745737,
+  "sse": 18.80850266739634,
+  "support_fraction": 0.9839620773593916,
+  "n_nonpositive": 0,
+  "n_months": 9,
+  "n_expected_dates": 190,
+  "n_eligible": 914773,
+  "feature_status_counts": {
+    "ok": 190
+  },
+  "score_status_counts": {
+    "ok": 190
+  },
+  "n_supported": 168964,
+  "max_score_condition": 13906.837093219669,
+  "max_feature_condition": 13778.66561631872,
+  "short_maturity_option_share": 0.33939365704236013,
+  "short_maturity_sse_share": 0.7945169282748481,
+  "downside_sse_share": 0.4500279278911574,
+  "short_downside_option_share": 0.09519677610966817,
+  "short_downside_sse_share": 0.37766080039353106,
+  "months": [
+    "2015-09",
+    "2016-03",
+    "2017-06",
+    "2018-09",
+    "2019-12",
+    "2020-03",
+    "2021-06",
+    "2022-09",
+    "2023-12"
+  ],
+  "units": "Errors in decimal annualized IV. Multiply by 100 for volatility percentage points.",
+  "assessment": "Fixed-baseline diagnostic review of selected development months; no hyperparameter selection or full-study performance claim."
+}

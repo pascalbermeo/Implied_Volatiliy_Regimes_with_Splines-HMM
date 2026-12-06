@@ -1,0 +1,2 @@
+candidate_id,n_states,covariance_type,n_parameters,best_seed,best_init,seeds_tried,inits_reaching_best,seed_ll_spread,converged,n_iterations,train_loglik,n_train_obs,aic,bic,validation_loglik,n_validation_obs,validation_loglik_per_date,min_self_transition,max_expected_duration_days,selected
+K4_full,4,full,71,181,segments:181,601,6,1084.1114712262497,True,37,-5224.776814256584,2096,10591.553628513167,10992.546437739475,-828.5668727332445,252,-3.287963780687478,0.9637829046089392,57.302016670821615,True

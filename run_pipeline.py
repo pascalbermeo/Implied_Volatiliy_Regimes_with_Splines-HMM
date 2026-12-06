@@ -10,5 +10,5 @@ No models, command-line options, or internal function signatures are defined yet
 if __name__ == "__main__":
     raise NotImplementedError(
         "The modeling pipeline is not implemented. Review docs/pipeline.md "
-        "and implement the three modeling stages first."
+        "and complete the spline stage plus HMM and evaluation implementations first."
     )

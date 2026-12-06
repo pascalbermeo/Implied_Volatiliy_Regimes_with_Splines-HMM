@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "n_dates": 2514,
+  "n_predictions_reconstructed": 2515577,
+  "maximum_prediction_difference": 6.661338147750939e-16,
+  "maximum_feature_difference": 2.220446049250313e-13,
+  "all_input_and_artifact_hashes_verified": true,
+  "canonical_handoff_matches": true,
+  "validation_reproduces_locked_model": true,
+  "run_sha256": "5afb731f3e5b6f652092d5037386d95fd64937ad4880c272b69c30be47e12de6",
+  "audit_script_sha256": "8615869d0b0d02acf8ca95b98ddbe3b48093029c58d9969a788f8e36b4b6f737"
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "study_2024-07_3f5ad608",
+  "month": "2024-07",
+  "n_dates": 22,
+  "n_eligible": 167379,
+  "feature_status_counts": {
+    "ok": 22
+  },
+  "score_status_counts": {
+    "ok": 22
+  },
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "assessment": "same-date heldout option reconstruction; validation; fixed frozen model",
+  "n_heldout": 31750,
+  "pooled_rmse": 0.002847339035287865,
+  "pooled_mae": 0.001986529080613893,
+  "mean_daily_rmse": 0.0028110540863116704,
+  "mean_daily_mae": 0.0019832772098658273,
+  "constant_baseline_pooled_rmse": 0.07880644473903257,
+  "constant_baseline_pooled_mae": 0.05789511663702187,
+  "n_locally_supported": 31339,
+  "supported_pooled_rmse": 0.0028081736525531744,
+  "n_nonpositive_predictions": 0
+}

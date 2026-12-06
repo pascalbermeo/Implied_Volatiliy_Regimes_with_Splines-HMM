@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-05T10:27:45.259749+00:00",
+  "protocol": "docs/evaluation_protocol_msvar.md section 4, test 2",
+  "source_run": "results/msvar/msvar_v1",
+  "state_counts": [
+    2,
+    3,
+    4
+  ],
+  "windows": {
+    "start": "2015-09-01",
+    "end_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "counted": [
+      2020,
+      2021,
+      2022,
+      2024
+    ],
+    "development_window_reused": 2023,
+    "last_date_loaded": "2024-12-31"
+  },
+  "search": {
+    "init_strategies": [
+      "kmeans++",
+      "segments",
+      "atm_quantile"
+    ],
+    "seeds_per_random_strategy": 300,
+    "max_iter": 500,
+    "tol": 1e-06
+  },
+  "rule": {
+    "recall_min": 0.6,
+    "precision_min": 0.6,
+    "min_counted_windows": 3
+  },
+  "matching": "Hungarian on long-run levels mu_k (standardized), intercepts if non-stationary",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.1.2",
+    "pandas": "2.3.2",
+    "scipy": "1.14.1"
+  }
+}

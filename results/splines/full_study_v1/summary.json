@@ -1,0 +1,76 @@
+{
+  "study_run_id": "full_study_73624934ffb6",
+  "n_dates": 2514,
+  "n_months": 120,
+  "n_eligible": 13364055,
+  "feature_status_counts": {
+    "ok": 2513,
+    "unsupported_features": 1
+  },
+  "score_status_counts": {
+    "ok": 2514
+  },
+  "condition_number_max": {
+    "score_condition_number": 892572.4226131785,
+    "feature_condition_number": 898106.5466968397
+  },
+  "n_dates_with_issues": 1,
+  "metrics": [
+    {
+      "split": "development",
+      "n_dates": 2097,
+      "n_eligible": 10027618,
+      "n_feature_ok": 2096,
+      "n_score_ok": 2097,
+      "n_heldout": 1880448,
+      "pooled_rmse": 0.00400063233746105,
+      "pooled_mae": 0.002575083266547915,
+      "mean_daily_rmse": 0.0038230042623811104,
+      "mean_daily_mae": 0.0026110936878563657,
+      "constant_baseline_rmse": 0.08494299274608011,
+      "supported_rmse": 0.00390867808818045,
+      "n_supported": 1849570,
+      "short_rmse": 0.005773570306170131,
+      "n_short": 666613,
+      "n_nonpositive_predictions": 0
+    },
+    {
+      "split": "validation",
+      "n_dates": 252,
+      "n_eligible": 1962020,
+      "n_feature_ok": 252,
+      "n_score_ok": 252,
+      "n_heldout": 373480,
+      "pooled_rmse": 0.0032722060513040493,
+      "pooled_mae": 0.0021144404999388533,
+      "mean_daily_rmse": 0.003114608927620501,
+      "mean_daily_mae": 0.002093872827232756,
+      "constant_baseline_rmse": 0.08024710486860528,
+      "supported_rmse": 0.0032055924879816565,
+      "n_supported": 368344,
+      "short_rmse": 0.004792581104524898,
+      "n_short": 134988,
+      "n_nonpositive_predictions": 0
+    },
+    {
+      "split": "evaluation",
+      "n_dates": 165,
+      "n_eligible": 1374417,
+      "n_feature_ok": 165,
+      "n_score_ok": 165,
+      "n_heldout": 261649,
+      "pooled_rmse": 0.003733699066773227,
+      "pooled_mae": 0.002273689362870527,
+      "mean_daily_rmse": 0.0036501638698882163,
+      "mean_daily_mae": 0.0022663674034006224,
+      "constant_baseline_rmse": 0.08067653906172786,
+      "supported_rmse": 0.00356715875187642,
+      "n_supported": 258263,
+      "short_rmse": 0.0057801203297584754,
+      "n_short": 94754,
+      "n_nonpositive_predictions": 0
+    }
+  ],
+  "error_units": "decimal annualized IV; multiply by 100 for volatility percentage points",
+  "hmm_policy": "Preserve missing dates; do not treat observations separated by missing features as consecutive."
+}

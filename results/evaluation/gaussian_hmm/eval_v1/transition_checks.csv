@@ -1,0 +1,3 @@
+model,model_status,parameter_set,parameter_role,inference,period,period_start,period_end,check,model_share_of_exits,holds_model,viterbi_exits,viterbi_share_of_exits,holds_viterbi
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",model parameters (retrospective) / Viterbi counts,full window (retrospective),2015-09-01,2025-08-29,exits from stress go mostly to recovery (A1.6),0.18399656909811896,False,18,0.2222222222222222,False
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),model parameters (retrospective) / Viterbi counts,full window (retrospective),2015-09-01,2025-08-29,exits from stress go mostly to recovery (A1.6),0.5067875907610163,True,17,0.4117647058823529,False

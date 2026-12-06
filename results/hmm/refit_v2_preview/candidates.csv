@@ -1,0 +1,3 @@
+candidate_id,n_states,n_parameters,n_fit_obs,dev_params_loglik_on_fit_dates,warm_start_loglik,selected_source,refit_loglik,restarts_tried,fits_reaching_best,warm_start_reaches_best,converged,n_iterations,aic,bic,adjusted_rand_vs_no_refit,viterbi_agreement_vs_no_refit,max_abs_mean_shift_std_units,atm_order_preserved
+K1_full,1,14,2348,-10695.884610378365,-10662.444399018386,warm_start,-10662.444399018386,1,1,True,True,3,21352.888798036773,21433.547266570044,1.0,1.0,0.07358227406197623,True
+K4_full,4,71,2348,-6053.343686989828,-5897.290517864549,segments:162,-5832.616657156597,602,2,False,True,53,11807.233314313195,12216.286976160502,0.3126969792499155,0.4240102171136654,0.8468092212213586,False

@@ -1,0 +1,4 @@
+n_states,state0_counted_recurrences,state1_counted_recurrences,stable,state2_counted_recurrences,state3_counted_recurrences
+2,4,4,True,,
+3,4,4,True,4.0,
+4,4,2,False,2.0,4.0

@@ -1,0 +1,13 @@
+parameter_set,state,state_name,episodes,mean_episode_days,max_episode_days,expected_duration_days,switches
+no_refit,0,calm,12,10.25,30.0,13.336045486031878,
+no_refit,1,turbulent,13,2.769230769230769,16.0,5.483294887027831,
+no_refit,2,crisis,2,3.0,5.0,8.143814647205897,
+no_refit,-1,all,27,,,,26.0
+update,0,calm,12,10.166666666666666,30.0,13.086812844790641,
+update,1,turbulent,13,2.8461538461538463,16.0,5.348634223908413,
+update,2,crisis,2,3.0,5.0,6.835177550393977,
+update,-1,all,27,,,,26.0
+full_refit,0,calm,12,10.166666666666666,30.0,13.047499474682542,
+full_refit,1,turbulent,13,2.8461538461538463,16.0,5.347895029495963,
+full_refit,2,crisis,2,3.0,5.0,6.00481447425422,
+full_refit,-1,all,27,,,,26.0

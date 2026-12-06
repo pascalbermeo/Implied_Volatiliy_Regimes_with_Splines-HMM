@@ -1,0 +1,31 @@
+{
+  "selection": "Three largest absolute held-out IV errors in each of the nine review months; ties follow saved worst_options_each_month order.",
+  "join_keys": [
+    "secid",
+    "date",
+    "optionid"
+  ],
+  "source_prediction_table": "development_review/worst_options_each_month.csv",
+  "prepared_option_input_sha256": {
+    "2015-09": "ff33830d82643d845f766646f1d2c1bd6cdd29f3c0ac221687404ed2f90b5cff",
+    "2016-03": "a59127244788bd8bd483dc100c39dbcef76eb2a06452fd5ffbfe82c95a81a5c6",
+    "2017-06": "ab7ab64e15fad650fc259c997857206eb2da716ca2d9aeb259ab5e676ae8bb1e",
+    "2018-09": "e72b63ac4ce377b4a15d6a99bf6738a717eea2665699382a97698b06bb9b2e7b",
+    "2019-12": "303deed636220199fdfafb13a956ec5b18e605142bae68ab1a0ed275827cdc6b",
+    "2020-03": "3bc5d29081ca78ec18d58c51e4ffee77a721a2b053da68c85feeacb8c7fcc1e5",
+    "2021-06": "78beecd644908f70248aad298d0d7ce5fd38c362814bc3b0165cd703cae3a118",
+    "2022-09": "480a8bb6d602324a6f01aba9f048381cf096937af9ca8769053fbc5c4c6e6115",
+    "2023-12": "e7d44cc4163077cd1a6dabe134a2abbb29345632c213d2cb9f4e66a32c52b1af"
+  },
+  "quote_columns": [
+    "option_type",
+    "bid",
+    "ask",
+    "relative_bid_ask_spread",
+    "volume",
+    "open_interest",
+    "am_settlement"
+  ],
+  "exclusions": "None; exploratory diagnostics only.",
+  "output_sha256": "79faf4dac63237ed92ca4cce563415e82e1591407ae37eed44ff53e0fb8bf7c4"
+}

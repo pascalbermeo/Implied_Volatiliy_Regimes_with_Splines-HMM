@@ -1,0 +1,43 @@
+model,model_status,parameter_set,parameter_role,inference,period,period_start,period_end,state,state_name,n_dates,share
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,filtered (real-time),evaluation,2025-01-02,2025-08-29,0,calm,66,0.4
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,filtered (real-time),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,79,0.47878787878787876
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,filtered (real-time),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,20,0.12121212121212122
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,74,0.4484848484848485
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,75,0.45454545454545453
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,16,0.09696969696969697
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,73,0.44242424242424244
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,77,0.4666666666666667
+K3_full,pre-registered,refit_dev_val,primary (D1 = b): refit on development + validation,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,15,0.09090909090909091
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,filtered (real-time),evaluation,2025-01-02,2025-08-29,0,calm,104,0.6303030303030303
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,filtered (real-time),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,50,0.30303030303030304
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,filtered (real-time),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,11,0.06666666666666667
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,106,0.6424242424242425
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,51,0.3090909090909091
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,smoothed (retrospective),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,8,0.048484848484848485
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,106,0.6424242424242425
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,1,elevated_flat_smile,51,0.3090909090909091
+K3_full,pre-registered,no_refit,sensitivity (D1 = a): development parameters,Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,2,stressed_steep_skew,8,0.048484848484848485
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",filtered (real-time),evaluation,2025-01-02,2025-08-29,0,calm,5,0.030303030303030304
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",filtered (real-time),evaluation,2025-01-02,2025-08-29,1,uneasy,107,0.6484848484848484
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",filtered (real-time),evaluation,2025-01-02,2025-08-29,2,recovery,11,0.06666666666666667
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",filtered (real-time),evaluation,2025-01-02,2025-08-29,3,stress,42,0.2545454545454545
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",smoothed (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,10,0.06060606060606061
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",smoothed (retrospective),evaluation,2025-01-02,2025-08-29,1,uneasy,101,0.6121212121212121
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",smoothed (retrospective),evaluation,2025-01-02,2025-08-29,2,recovery,8,0.048484848484848485
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",smoothed (retrospective),evaluation,2025-01-02,2025-08-29,3,stress,46,0.2787878787878788
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,10,0.06060606060606061
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,1,uneasy,101,0.6121212121212121
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,2,recovery,8,0.048484848484848485
+K4_full,exploratory,refit_dev_val,"exploratory, further view: refit preview (structure reorganized)",Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,3,stress,46,0.2787878787878788
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),filtered (real-time),evaluation,2025-01-02,2025-08-29,0,calm,99,0.6
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),filtered (real-time),evaluation,2025-01-02,2025-08-29,1,uneasy,7,0.04242424242424243
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),filtered (real-time),evaluation,2025-01-02,2025-08-29,2,recovery,20,0.12121212121212122
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),filtered (real-time),evaluation,2025-01-02,2025-08-29,3,stress,39,0.23636363636363636
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),smoothed (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,98,0.593939393939394
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),smoothed (retrospective),evaluation,2025-01-02,2025-08-29,1,uneasy,7,0.04242424242424243
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),smoothed (retrospective),evaluation,2025-01-02,2025-08-29,2,recovery,22,0.13333333333333333
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),smoothed (retrospective),evaluation,2025-01-02,2025-08-29,3,stress,38,0.23030303030303031
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,0,calm,105,0.6363636363636364
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,1,uneasy,0,0.0
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,2,recovery,22,0.13333333333333333
+K4_full,exploratory,no_refit,exploratory: development parameters (draft spec v2),Viterbi (retrospective),evaluation,2025-01-02,2025-08-29,3,stress,38,0.23030303030303031
