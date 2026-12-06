@@ -1,0 +1,98 @@
+{
+  "input_commit": "f723064ce2c25890153a5ed51e63a38f68de2922",
+  "inputs": {
+    "daily_scores": {
+      "path": "results/evaluation/comparison/eval_v1/daily_scores_2025.csv",
+      "sha256": "0ee6e3869fad4599ca97b31c2b0026e770bf863d7ee567471bfbd401f40cb5b0"
+    },
+    "msvar_states": {
+      "path": "results/evaluation/msvar/eval_v1/dated_regimes.parquet",
+      "sha256": "b83c4f0322259d2e76f6586967ebb2d65bbefe0927a74c61dbfb28cb459fa0b0"
+    },
+    "hmm_rv": {
+      "path": "results/evaluation/gaussian_hmm/eval_v1/forward_rv_by_state.csv",
+      "sha256": "06d755db50b2c8f3a6635384c72b4e17530a78b66b2c8f1caf8784bfb3c9bb4f"
+    },
+    "msvar_rv": {
+      "path": "results/evaluation/msvar/eval_v1/forward_rv_by_state.csv",
+      "sha256": "9d0aa5de533872928d226be6c61936f9d97585ad448705f3dcc09a156aa78875"
+    }
+  },
+  "evaluation_scores": {
+    "paired_scores": {
+      "Gaussian HMM K=3 (refit)": {
+        "n_dates": 165,
+        "mean_daily_difference": 4.263190039184763,
+        "cumulative_difference": 703.4263564654859,
+        "msvar_winning_dates": 160
+      },
+      "VAR(1) (no refit)": {
+        "n_dates": 165,
+        "mean_daily_difference": 1.6759810857947186,
+        "cumulative_difference": 276.5368791561286,
+        "msvar_winning_dates": 129
+      }
+    },
+    "april_crisis_dates": [
+      "2025-04-04",
+      "2025-04-07",
+      "2025-04-08",
+      "2025-04-09",
+      "2025-04-10",
+      "2025-04-14"
+    ],
+    "probabilities": "Filtered, MS-VAR K3_msih, development parameters (no_refit)"
+  },
+  "forward_rv_2025": {
+    "Gaussian HMM K=3 (refit)": [
+      {
+        "state": 0,
+        "name": "Calm",
+        "mean_percent": 13.36404576353551,
+        "newey_west_se_percent": 1.45461984775156,
+        "n_dates": 52
+      },
+      {
+        "state": 1,
+        "name": "Elevated",
+        "mean_percent": 21.89671765367785,
+        "newey_west_se_percent": 7.3627197051651,
+        "n_dates": 72
+      },
+      {
+        "state": 2,
+        "name": "Stressed",
+        "mean_percent": 21.31665398926436,
+        "newey_west_se_percent": 2.76998579262072,
+        "n_dates": 20
+      }
+    ],
+    "MS-VAR K=3 (no refit)": [
+      {
+        "state": 0,
+        "name": "Calm",
+        "mean_percent": 15.45329734336035,
+        "newey_west_se_percent": 3.1945715375236703,
+        "n_dates": 103
+      },
+      {
+        "state": 1,
+        "name": "Turbulent",
+        "mean_percent": 26.322604858288518,
+        "newey_west_se_percent": 4.79016711774126,
+        "n_dates": 35
+      },
+      {
+        "state": 2,
+        "name": "Crisis",
+        "mean_percent": 30.8077223579541,
+        "newey_west_se_percent": 1.9929708634532899,
+        "n_dates": 6
+      }
+    ]
+  },
+  "forward_rv_method": "sqrt(252) times sample SD of returns t+1 through t+21; complete windows only",
+  "interval_method": "Saved state-mean estimate +/- 1.96 Newey-West SE, Bartlett lag 21 on the trading-date grid",
+  "interpretation": "The six MS-VAR crisis dates belong to one episode and their forward windows overlap; the intervals do not establish independent replication or causality.",
+  "models_refitted": false
+}

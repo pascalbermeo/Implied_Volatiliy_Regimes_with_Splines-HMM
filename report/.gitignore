@@ -1,6 +1,5 @@
-# Generated output; source figures (including PDFs) remain trackable.
+# Build intermediates are ignored; main.pdf and figure PDFs are tracked.
 /build/
-/main.pdf
 *.aux
 *.log
 *.out
@@ -12,3 +11,7 @@
 *.synctex.gz
 *.bbl
 *.blg
+
+# Local Python intermediates from optional figure generation.
+__pycache__/
+*.pyc

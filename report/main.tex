@@ -5,7 +5,21 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\graphicspath{{figures/}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \pagestyle{fancy}
@@ -17,7 +31,7 @@
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
 \titlespacing*{\section}{0pt}{0.55em}{0.1em}
 
-\title{\vspace{-1.5em}\textbf{Modeling S\&P500 Implied Volatility Regimes with Splines and HMM}\\[0.25em]\large Project Report}
+\title{\vspace{-1.5em}\textbf{Modeling S\&P~500 Implied Volatility Regimes\\with Splines, HMM and MS-VAR}\\[0.25em]\large Project Report}
 \author{\small Team Members\\[0.3em] Thomas Noe \quad Pascal Bermeo \quad Qiuxuan Song \quad Alisa Priyadarsini}
 \date{\small Due December 11, 2026}
 
@@ -28,7 +42,10 @@
 \input{sections/introduction}
 \input{sections/methods}
 \input{sections/results}
+\FloatBarrier
 \input{sections/conclusion}
+\label{LastMainPage}
+\clearpage
 \input{sections/references}
 
 \end{document}

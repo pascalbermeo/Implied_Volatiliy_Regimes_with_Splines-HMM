@@ -1,0 +1,92 @@
+{
+  "parameter_set": "no_refit (development-fitted parameters)",
+  "inference": "saved full-study retrospective Viterbi labels",
+  "profile_sample": "development dates with all four features observed",
+  "profile_statistic": "arithmetic mean in original feature units",
+  "timeline_sample": "September 2015-August 2025, descriptive",
+  "source_sha256": {
+    "results/splines/daily_features.parquet": "cb5eb96b870a26c5eecfd86fc689f5013610a4b6a763b1c2d9051c6349436776",
+    "results/evaluation/gaussian_hmm/eval_v1/dated_regimes.parquet": "71d090cb71914eefc6bdea44ccbbb826d465718c367f6f6f5d5474aab204942a",
+    "results/evaluation/msvar/eval_v1/dated_regimes.parquet": "b83c4f0322259d2e76f6586967ebb2d65bbefe0927a74c61dbfb28cb459fa0b0"
+  },
+  "profiles": {
+    "Gaussian HMM": {
+      "candidate": "K3_full",
+      "valid_development_dates": 2096,
+      "states": [
+        {
+          "state": 0,
+          "name": "Calm",
+          "n": 1030,
+          "mean_features": {
+            "atm_level": 0.11084895816957406,
+            "downside_skew": 0.9821259302791373,
+            "curvature": 12.917858198243191,
+            "term_structure": 0.10561684831219238
+          }
+        },
+        {
+          "state": 1,
+          "name": "Elevated",
+          "n": 703,
+          "mean_features": {
+            "atm_level": 0.18214470175953973,
+            "downside_skew": 0.7882226782384781,
+            "curvature": 1.9920783798595503,
+            "term_structure": 0.02420211991054013
+          }
+        },
+        {
+          "state": 2,
+          "name": "Stressed",
+          "n": 363,
+          "mean_features": {
+            "atm_level": 0.24014937948147924,
+            "downside_skew": 1.0615423754333744,
+            "curvature": 4.505621818258783,
+            "term_structure": 0.01884856788831304
+          }
+        }
+      ]
+    },
+    "MS-VAR": {
+      "candidate": "K3_msih",
+      "valid_development_dates": 2096,
+      "states": [
+        {
+          "state": 0,
+          "name": "Calm",
+          "n": 1486,
+          "mean_features": {
+            "atm_level": 0.1305494311356835,
+            "downside_skew": 0.9268655613696897,
+            "curvature": 9.930185876593521,
+            "term_structure": 0.09587624701469126
+          }
+        },
+        {
+          "state": 1,
+          "name": "Turbulent",
+          "n": 576,
+          "mean_features": {
+            "atm_level": 0.20913546653541415,
+            "downside_skew": 0.9249046080859252,
+            "curvature": 2.8223977012802646,
+            "term_structure": 0.008726384545132533
+          }
+        },
+        {
+          "state": 2,
+          "name": "Crisis",
+          "n": 34,
+          "mean_features": {
+            "atm_level": 0.4393498120991314,
+            "downside_skew": 1.2053780829007268,
+            "curvature": -1.1938683322269237,
+            "term_structure": -0.43697136352064847
+          }
+        }
+      ]
+    }
+  }
+}
