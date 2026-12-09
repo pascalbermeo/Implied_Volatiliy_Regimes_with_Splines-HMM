@@ -22,6 +22,19 @@ Evaluation (2025) & 165 & 0.365 & 0.227 & 8.07\\\bottomrule
 \subsection{Regime Model Selection}
 For the initial Gaussian HMM search, BIC fell through $K=8$ and the 2024 score did not settle (full covariance: $-3.89$ at $K=1$, $-3.65$ at $K=3$, $-3.31$ at $K=5$, $-3.53$ at $K=8$ per date). Among 50 initial starts, 100\% reached the best optimum at $K=2$, 38\% at $K=3$, and 4\% at $K=5$. Pseudo-residual lag-1 autocorrelation remained 0.80--0.93 for $K=2$--5. The pragmatic procedure selected a primary $K=3$ full-covariance model. Broader initialization found higher optima for $K\ge2$, including a competing $K=3$ solution only 4.7 log-likelihood units below the best but with ARI 0.37. An exploratory $K=4$ also failed the expanding-window stability check. Thus uncertainty affects the three-state interpretation as well as larger state counts.
 
+\textbf{Selection timeline.} The HMM state count changed several times, and each step is recorded in the repository history. (1)~The first implementation (2026-12-03) selected $K$ by 2024 predictive log-likelihood and picked $K=5$, the edge of the $K=1$--5 grid; extending the grid to $K=8$ (2026-12-04) moved the pick to $K=8$ with diagonal covariance, again at the edge, while BIC never turned up for either covariance type. (2)~The literature offers no rule: most volatility-regime models use two or three states and Guidolin and Timmermann~\cite{guidolin} use four; Pohle et al.~\cite{pohle} explain that misspecified HMMs keep adding states. (3)~Their pragmatic procedure (2026-12-04) favored $K=3$, the largest count that looked identified, well separated and roughly normal; it was frozen on 2026-12-05. (4)~The pre-registered refit on development plus 2024 then found a different three-state structure (ARI 0.45 against the frozen states) that scores 174 log-likelihood units higher on development alone and that none of 450 k-means++ starts reached. After a protocol amendment to broad initialization, $K=3$ was the worst model on 2024 ($-0.25$ per date versus $K=1$, 0.8 SE) and $K=4$ the best ($+0.60$ versus $K=1$, 1.7 SE). (5)~The team adopted $K=4$ (calm, uneasy, recovery, stress), but refits on expanding windows reorganized it (ARI 0.31--0.70) and its defining inverted-term-structure stress state appeared only in the window ending 2022, so it was withdrawn under the pre-registered rule (2026-12-05). The MS-VAR protocol and frozen specification followed the same day.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lcc}\toprule
+Model (development) & Excess kurtosis & Ljung--Box $Q(10)$\\\midrule
+Gaussian HMM, $K=2$--5 & $-0.8$ to 6.1 & about 8{,}200--13{,}800\\
+VAR(1) & 4.8 to 16.0 & 26--187\\
+MS-VAR, $K=2$ & 0.3 to 2.1 & 7--102\\
+MS-VAR, $K=3$ & $-0.1$ to 0.6 & 6--73\\\bottomrule
+\end{tabular}
+\caption{Pseudo-residual diagnostics across the four features (independence critical value for $Q(10)$ is about 18). The shared autoregression removes most persistence; regime switching removes most of the heavy tails left by a single VAR(1).}\label{tab:diag}
+\end{table}
+
 For MS-VAR, plain VAR(1) scored $+0.91$ per date on 2024. All 601 starts reached the same optimum for $K=2$ and $K=3$; $K=4$ failed the eligibility checks (next optimum 1.3 units lower, ARI 0.63). Among eligible models, $K=3$ had the highest score (2.305 vs.\ 2.149 for $K=2$; difference 4.0 Newey--West SE), so it was frozen. Its pseudo-residual lag-1 autocorrelations range from $-0.17$ to $0.00$ (Figure~\ref{fig:acf}); serial dependence is greatly reduced, although residual independence is not established. The fitted autoregressive spectral radius is $\rho(\Phi)=0.991$.
 
 \begin{figure}[htbp]\centering
@@ -60,7 +73,7 @@ Figure~\ref{fig:profiles} addresses the proposal's surface-shape question direct
 \FloatBarrier
 
 \subsection{2025 Evaluation, Insights and Potential Impact}
-On 165 evaluation dates (Table~\ref{tab:eval}), MS-VAR outperforms every evaluated Gaussian HMM. Its advantage over the primary HMM is $+4.26$ per date (Newey--West SE 0.21; better on 160 of 165 dates), and over VAR(1) is $+1.68$ (SE 0.55). Regime switching also improves the original Gaussian baseline: primary HMM $K=3$ beats refitted $K=1$ by $+1.26$ per date (SE 0.27). Thus multiple states add predictive value both with and without explicit dynamics, but modeling persistence produces the larger gain.
+On 165 evaluation dates (Table~\ref{tab:eval}), MS-VAR outperforms every evaluated Gaussian HMM. Its advantage over the primary HMM is $+4.26$ per date (Newey--West SE 0.21; better on 160 of 165 dates), and over VAR(1) is $+1.68$ (SE 0.55). Regime switching also improves the original Gaussian baseline: primary HMM $K=3$ beats refitted $K=1$ by $+1.26$ per date (SE 0.27). Thus multiple states add predictive value both with and without explicit dynamics, but modeling persistence produces the larger gain: HMM $K=3$ trails the regime-free VAR(1) by 2.60 per date (3.4 SE), and exploratory HMM $K=4$ is not detectably better than $K=3$ ($+0.21$, 0.9 SE). MS-VAR's gain over VAR(1) is concentrated on shock days: on the worst April 2025 day VAR(1) scored $-61.5$ because it expected calm-sized moves, while MS-VAR's worst day was $-10.1$. Its filtered 2025 shares (calm 74.5\%, turbulent 21.8\%, crisis 3.6\%; 26 switches in 165 dates) stayed close to development.
 
 \begin{table}[htbp]\centering\small
 \begin{tabular}{lrr}\toprule
